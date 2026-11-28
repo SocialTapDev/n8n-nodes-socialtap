@@ -1,0 +1,41 @@
+{
+  "name": "n8n-nodes-socialtap",
+  "version": "1.607.41",
+  "description": "n8n node for SocialTap, the social media data API for AI agents. Get public profiles, posts, comments, transcripts and ads from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 29 more platforms.",
+  "license": "MIT",
+  "homepage": "https://socialtap.dev/docs/integrations/#n8n",
+  "keywords": ["n8n-community-node-package","n8n","socialtap","social media","social media data","transcripts","amazon","applemusic","bluesky","facebook","github","google","hackernews","instagram","kick","komi","kwai","linkbio","linkedin","linkme","linktree","pillar","pinterest","reddit","rumble","snapchat","soundcloud","spotify","telegram","threads","tiktok","tiktokshop","truthsocial","twitch","x","youtube"],
+  "author": {
+    "name": "SocialTap",
+    "email": "support@socialtap.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SocialTapDev/n8n-nodes-socialtap.git"
+  },
+  "bugs": {
+    "email": "support@socialtap.dev"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/SocialTapApi.credentials.js"],
+    "nodes": ["dist/nodes/SocialTap/SocialTap.node.js","dist/nodes/SocialTap/SocialTapTrigger.node.js"]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.58.8",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
