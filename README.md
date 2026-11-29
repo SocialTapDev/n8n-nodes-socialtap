@@ -95,4 +95,4 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 Docs: https://socialtap.dev/docs/integrations/. Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.621.42); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.621.43); its source is published here, issues are welcome.

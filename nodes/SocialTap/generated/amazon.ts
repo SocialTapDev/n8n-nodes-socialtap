@@ -137,7 +137,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Today\'s Deals with deal price, badge and end time. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/deal-products/',
+		displayName: 'Today\'s Deals with deal price, badge and end time. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/deal-products/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -180,7 +180,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Every seller\'s price, condition and delivery for an ASIN. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/offers/',
+		displayName: 'Every seller\'s price, condition and delivery for an ASIN. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/offers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -230,7 +230,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Price, rating, monthly sales and specs by ASIN. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/product/',
+		displayName: 'Price, rating, monthly sales and specs by ASIN. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/product/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -280,7 +280,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Top customer reviews of a product, by marketplace. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/reviews/',
+		displayName: 'Top customer reviews of a product, by marketplace. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/reviews/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -346,7 +346,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Products by keyword with price, rating and sales. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/search-products/',
+		displayName: 'Products by keyword with price, rating and sales. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/search-products/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -425,7 +425,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Seller ratings, feedback counts and business details. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/seller/',
+		displayName: 'Seller ratings, feedback counts and business details. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/seller/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -475,7 +475,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Influencer storefront profiles, curations and picks. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/shop/',
+		displayName: 'Influencer storefront profiles, curations and picks. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -525,7 +525,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Influencer idea lists with product counts and products. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/shop-lists/',
+		displayName: 'Influencer idea lists with product counts and products. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop-lists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -575,7 +575,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Storefront videos and photos with tagged products. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/shop-posts/',
+		displayName: 'Storefront videos and photos with tagged products. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -646,7 +646,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Top 100 products of any category, ranked. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/amazon/top-products/',
+		displayName: 'Top 100 products of any category, ranked. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/top-products/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

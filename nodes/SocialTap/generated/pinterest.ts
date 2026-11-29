@@ -125,7 +125,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Board with exact pins, followers and collaborators. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/board/',
+		displayName: 'Board with exact pins, followers and collaborators. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/board/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -152,7 +152,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Pins saved to a board, page by page. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/board-pins/',
+		displayName: 'Pins saved to a board, page by page. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/board-pins/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -179,7 +179,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Account\'s boards with pin counts, covers and links. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/boards/',
+		displayName: 'Account\'s boards with pin counts, covers and links. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/boards/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -206,7 +206,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Pin with saves, reactions, media and its link. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/pin/',
+		displayName: 'Pin with saves, reactions, media and its link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/pin/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -233,7 +233,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Every pin an account saved or created, page by page. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/pins/',
+		displayName: 'Every pin an account saved or created, page by page. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/pins/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -308,7 +308,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact followers, pins, boards and monthly views. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/profile/',
+		displayName: 'Exact followers, pins, boards and monthly views. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -335,7 +335,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Pins matching a keyword, with pictures and pinners. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/search-pins/',
+		displayName: 'Pins matching a keyword, with pictures and pinners. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/search-pins/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -362,7 +362,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Top, rising and seasonal searches by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/top-trends/',
+		displayName: 'Top, rising and seasonal searches by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/top-trends/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -601,7 +601,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Ideas page with related topics and search count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/topic/',
+		displayName: 'Ideas page with related topics and search count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/topic/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -628,7 +628,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact Pinterest saves of any web page\'s link. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pinterest/web-page/',
+		displayName: 'Exact Pinterest saves of any web page\'s link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/web-page/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

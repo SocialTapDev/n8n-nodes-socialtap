@@ -71,7 +71,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Subscribers, bio and links of channels and groups. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/telegram/channel/',
+		displayName: 'Subscribers, bio and links of channels and groups. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/channel/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -98,7 +98,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Full history with views and reactions. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/telegram/channel-posts/',
+		displayName: 'Full history with views and reactions. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/channel-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -164,7 +164,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Views, reactions, media and forwards. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/telegram/post/',
+		displayName: 'Views, reactions, media and forwards. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -191,7 +191,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Channels for any topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/telegram/search-channels/',
+		displayName: 'Channels for any topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/search-channels/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

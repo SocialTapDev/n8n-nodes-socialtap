@@ -95,7 +95,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Creative, advertiser, regions and dates. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/ad/',
+		displayName: 'Creative, advertiser, regions and dates. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/ad/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -122,7 +122,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Ads by format and date range. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/ads/',
+		displayName: 'Ads by format and date range. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -280,7 +280,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Name, verification and ad count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/advertiser/',
+		displayName: 'Name, verification and ad count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/advertiser/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -330,7 +330,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Ads that link to a website. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/search-ads/',
+		displayName: 'Ads that link to a website. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -488,7 +488,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertisers by name. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/search-advertisers/',
+		displayName: 'Advertisers by name. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-advertisers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -555,7 +555,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertiser autocomplete. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/google/search-suggestions/',
+		displayName: 'Advertiser autocomplete. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-suggestions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

@@ -149,7 +149,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'One comment with its story, parent and thread depth. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/comment/',
+		displayName: 'One comment with its story, parent and thread depth. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/comment/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -175,7 +175,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Comments and replies on a story, in thread order. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/comments/',
+		displayName: 'Comments and replies on a story, in thread order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -253,7 +253,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Front page, new, best, Ask HN, Show HN and jobs. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/feed-stories/',
+		displayName: 'Front page, new, best, Ask HN, Show HN and jobs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/feed-stories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -329,7 +329,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Comments by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/search-comments/',
+		displayName: 'Comments by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/search-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -437,7 +437,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Stories by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/search-stories/',
+		displayName: 'Stories by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/search-stories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -613,7 +613,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Story, job or poll with exact points and comment count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/story/',
+		displayName: 'Story, job or poll with exact points and comment count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/story/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -639,7 +639,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact karma, about text and submission count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/user/',
+		displayName: 'Exact karma, about text and submission count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -666,7 +666,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Every comment a user wrote, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/user-comments/',
+		displayName: 'Every comment a user wrote, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -724,7 +724,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Stories a user saved, with points and comments. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/user-favorites/',
+		displayName: 'Stories a user saved, with points and comments. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-favorites/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -751,7 +751,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Every story a user posted, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/user-stories/',
+		displayName: 'Every story a user posted, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-stories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -846,7 +846,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Jobs from a month\'s Who is hiring thread. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/hackernews/whoishiring-jobs/',
+		displayName: 'Jobs from a month\'s Who is hiring thread. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/whoishiring-jobs/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

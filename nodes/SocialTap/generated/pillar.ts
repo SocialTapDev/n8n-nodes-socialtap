@@ -26,7 +26,7 @@ export const operation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Links with click counts, products and audience. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/pillar/page/',
+		displayName: 'Links with click counts, products and audience. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pillar/page/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

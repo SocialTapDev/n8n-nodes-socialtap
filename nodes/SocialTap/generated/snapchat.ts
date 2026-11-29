@@ -59,7 +59,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Spotlight comments and replies with like counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/snapchat/comments/',
+		displayName: 'Spotlight comments and replies with like counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -125,7 +125,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Subscribers, bio, Story and Spotlights. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/snapchat/profile/',
+		displayName: 'Subscribers, bio, Story and Spotlights. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -152,7 +152,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Video or image with exact views and likes. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/snapchat/spotlight/',
+		displayName: 'Video or image with exact views and likes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/spotlight/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

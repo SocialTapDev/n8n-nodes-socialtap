@@ -161,7 +161,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Post comments and replies, in thread order. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/comments/',
+		displayName: 'Post comments and replies, in thread order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -269,7 +269,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Upvotes per post, posting cadence and top posts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/engagement/',
+		displayName: 'Upvotes per post, posting cadence and top posts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -296,7 +296,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Upvotes, comment count, media and flair. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/post/',
+		displayName: 'Upvotes, comment count, media and flair. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -323,7 +323,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Submissions sorted New, Top or Hot, with scores. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/posts/',
+		displayName: 'Submissions sorted New, Top or Hot, with scores. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -406,7 +406,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Karma, cake day, trophies and moderated subreddits. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/profile/',
+		displayName: 'Karma, cake day, trophies and moderated subreddits. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -433,7 +433,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Comment history of a user, sorted New or Top. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/profile-comments/',
+		displayName: 'Comment history of a user, sorted New or Top. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/profile-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -516,7 +516,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Comments by keyword, sitewide or in a subreddit. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/search-comments/',
+		displayName: 'Comments by keyword, sitewide or in a subreddit. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -603,7 +603,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Posts by keyword, with Reddit\'s search operators. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/search-posts/',
+		displayName: 'Posts by keyword, with Reddit\'s search operators. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -726,7 +726,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Users by name, with karma and avatar. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/search-profiles/',
+		displayName: 'Users by name, with karma and avatar. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -753,7 +753,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Subreddits by keyword, with weekly visitors. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/search-subreddits/',
+		displayName: 'Subreddits by keyword, with weekly visitors. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-subreddits/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -780,7 +780,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Rules, description and weekly visitors. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/subreddit/',
+		displayName: 'Rules, description and weekly visitors. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/subreddit/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -807,7 +807,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Hot, New, Top or Rising, with exact scores. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/subreddit-posts/',
+		displayName: 'Hot, New, Top or Rising, with exact scores. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/subreddit-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -898,7 +898,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/reddit/transcript/',
+		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

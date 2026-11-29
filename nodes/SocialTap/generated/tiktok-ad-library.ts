@@ -65,7 +65,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Targeting, reach by country and takedowns. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/ad/',
+		displayName: 'Targeting, reach by country and takedowns. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/ad/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -92,7 +92,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Ads by keyword or advertiser, with reach. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-ads/',
+		displayName: 'Ads by keyword or advertiser, with reach. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -229,7 +229,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Best-performing ads by country, period and industry. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/top-ads/',
+		displayName: 'Best-performing ads by country, period and industry. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/top-ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

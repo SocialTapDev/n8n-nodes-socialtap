@@ -77,7 +77,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Channel with exact followers and live status. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/twitch/profile/',
+		displayName: 'Channel with exact followers and live status. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -104,7 +104,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Upcoming streams a channel has announced. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/twitch/schedule/',
+		displayName: 'Upcoming streams a channel has announced. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/schedule/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -131,7 +131,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Clip transcript with timestamps, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/twitch/transcript/',
+		displayName: 'Clip transcript with timestamps, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -198,7 +198,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Video or clip with exact views and its video files. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/twitch/video/',
+		displayName: 'Video or clip with exact views and its video files. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/video/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -225,7 +225,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Past broadcasts, highlights and uploads of a channel. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/twitch/videos/',
+		displayName: 'Past broadcasts, highlights and uploads of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/videos/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

@@ -26,7 +26,7 @@ export const operation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Products, discount codes, music, events and links. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/komi/page/',
+		displayName: 'Products, discount codes, music, events and links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/komi/page/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

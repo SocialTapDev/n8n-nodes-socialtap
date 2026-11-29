@@ -77,7 +77,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Date, venue, hosts and exact RSVP counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/event/',
+		displayName: 'Date, venue, hosts and exact RSVP counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/event/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -104,7 +104,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Upcoming and past events a Page or person hosts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/events/',
+		displayName: 'Upcoming and past events a Page or person hosts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/events/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -179,7 +179,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'By date window, with going and interested counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/place-events/',
+		displayName: 'By date window, with going and interested counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/place-events/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -266,7 +266,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Events by keyword, anywhere or in one city. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-events/',
+		displayName: 'Events by keyword, anywhere or in one city. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-events/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

@@ -83,7 +83,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Replies to a post, nested ones included. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/bluesky/comments/',
+		displayName: 'Replies to a post, nested ones included. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -162,7 +162,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact likes, replies, reposts and quotes. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/bluesky/post/',
+		displayName: 'Exact likes, replies, reposts and quotes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -189,7 +189,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Posts and reposts with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/bluesky/posts/',
+		displayName: 'Posts and reposts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -272,7 +272,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio, links and DID. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/bluesky/profile/',
+		displayName: 'Exact follower counts, bio, links and DID. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -299,7 +299,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Posts by keyword, hashtag, author or link. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/bluesky/search-posts/',
+		displayName: 'Posts by keyword, hashtag, author or link. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

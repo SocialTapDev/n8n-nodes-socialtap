@@ -245,7 +245,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Community posts of a channel: text, images, polls. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/channel-posts/',
+		displayName: 'Community posts of a channel: text, images, polls. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/channel-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -303,7 +303,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Newest or top first, with likes and reply counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/comments/',
+		displayName: 'Newest or top first, with likes and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -378,7 +378,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Views per upload, cadence and outlier videos. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/engagement/',
+		displayName: 'Views per upload, cadence and outlier videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -437,7 +437,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos and shorts under a hashtag with exact views. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/hashtag-posts/',
+		displayName: 'Videos and shorts under a hashtag with exact views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/hashtag-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -512,7 +512,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Owner, video count and exact views of any playlist. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlist/',
+		displayName: 'Owner, video count and exact views of any playlist. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlist/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -539,7 +539,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos of any playlist with channel and views. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlist-posts/',
+		displayName: 'Videos of any playlist with channel and views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlist-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -566,7 +566,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Playlists, podcasts and shows of a channel. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlists/',
+		displayName: 'Playlists, podcasts and shows of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -625,7 +625,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Video, short or community post with exact counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/post/',
+		displayName: 'Video, short or community post with exact counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -652,7 +652,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
+		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -710,7 +710,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
+		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -810,7 +810,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Subscribers, exact view counts and social links. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/profile/',
+		displayName: 'Subscribers, exact view counts and social links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -837,7 +837,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Replies under a comment, with likes and authors. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/replies/',
+		displayName: 'Replies under a comment, with likes and authors. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/replies/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -903,7 +903,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists, podcasts and courses by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-playlists/',
+		displayName: 'Playlists, podcasts and courses by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -970,7 +970,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos, shorts and live streams by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-posts/',
+		displayName: 'Videos, shorts and live streams by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1099,7 +1099,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Channels by keyword, with subscribers and handles. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-profiles/',
+		displayName: 'Channels by keyword, with subscribers and handles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1126,7 +1126,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Search box autocomplete for a partial query. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-suggestions/',
+		displayName: 'Search box autocomplete for a partial query. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-suggestions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1184,7 +1184,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Shorts that use a sound, with views and channels. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/sound-posts/',
+		displayName: 'Shorts that use a sound, with views and channels. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/sound-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1211,7 +1211,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Trending and top music videos by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/top-posts/',
+		displayName: 'Trending and top music videos by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/top-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1347,7 +1347,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Timed transcript from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/transcript/',
+		displayName: 'Timed transcript from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1414,7 +1414,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'The Shorts feed a new visitor sees, by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/trending-posts/',
+		displayName: 'The Shorts feed a new visitor sees, by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/trending-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

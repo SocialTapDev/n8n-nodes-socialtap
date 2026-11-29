@@ -53,7 +53,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Creative, payer and EU targeting, in any format. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/ad/',
+		displayName: 'Creative, payer and EU targeting, in any format. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/ad/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -80,7 +80,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Ads by keyword, advertiser or payer. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/search-ads/',
+		displayName: 'Ads by keyword, advertiser or payer. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

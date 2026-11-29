@@ -233,7 +233,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Comments and replies on a post or article. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/comments/',
+		displayName: 'Comments and replies on a post or article. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -260,7 +260,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'People who work at a company, with their headlines. Price: 5 credits per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/employees/',
+		displayName: 'People who work at a company, with their headlines. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/employees/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -310,7 +310,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit (public page) or 15 credits (data partner) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/engagement/',
+		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit (public page) or 15 credits (data partner) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -337,7 +337,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Companies, schools, Top Voices a member follows. Price: 5 credits per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/following/',
+		displayName: 'Companies, schools, Top Voices a member follows. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/following/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -404,7 +404,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Job posting with pay, applicants and hiring team. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/job/',
+		displayName: 'Job posting with pay, applicants and hiring team. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/job/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -431,7 +431,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Similar and also-viewed jobs for any job posting. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/job-related-jobs/',
+		displayName: 'Similar and also-viewed jobs for any job posting. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/job-related-jobs/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -490,7 +490,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A company\'s open jobs on LinkedIn. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/jobs/',
+		displayName: 'A company\'s open jobs on LinkedIn. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/jobs/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -563,7 +563,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Posts a member liked or reacted to, latest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/liked-posts/',
+		displayName: 'Posts a member liked or reacted to, latest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/liked-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -621,7 +621,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post or article with exact reactions and comments. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/post/',
+		displayName: 'Post or article with exact reactions and comments. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -648,7 +648,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Who reacted to a post, and how. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/post-reactions/',
+		displayName: 'Who reacted to a post, and how. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post-reactions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -743,7 +743,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Who reposted a post, with their commentary. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/post-reposts/',
+		displayName: 'Who reposted a post, with their commentary. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post-reposts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -801,7 +801,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A company\'s or a person\'s posts, newest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/posts/',
+		displayName: 'A company\'s or a person\'s posts, newest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -880,7 +880,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Company size and industry, or a member\'s career. Price: 1 credit (public page or web search) or 5 credits (data partner) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/profile/',
+		displayName: 'Company size and industry, or a member\'s career. Price: 1 credit (public page or web search) or 5 credits (data partner) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -907,7 +907,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Comments a member wrote, with the post each is on. Price: 10 credits per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/profile-comments/',
+		displayName: 'Comments a member wrote, with the post each is on. Price: 10 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -965,7 +965,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Groups a member joined, with exact member counts. Price: 5 credits per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/profile-groups/',
+		displayName: 'Groups a member joined, with exact member counts. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile-groups/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -992,7 +992,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Job listings by keyword, place, company and date. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/search-jobs/',
+		displayName: 'Job listings by keyword, place, company and date. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-jobs/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1085,7 +1085,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Public posts by keyword or hashtag. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/search-posts/',
+		displayName: 'Public posts by keyword or hashtag. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1305,7 +1305,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Companies, schools and people by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/search-profiles/',
+		displayName: 'Companies, schools and people by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1550,7 +1550,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Timed transcript of any public video post. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkedin/transcript/',
+		displayName: 'Timed transcript of any public video post. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

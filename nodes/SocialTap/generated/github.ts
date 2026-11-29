@@ -245,7 +245,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Pushes, pull requests, issues, reviews, releases and stars. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/activity/',
+		displayName: 'Pushes, pull requests, issues, reviews, releases and stars. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/activity/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -303,7 +303,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A user\'s daily contribution counts for a year. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/contributions/',
+		displayName: 'A user\'s daily contribution counts for a year. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/contributions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -356,7 +356,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Followers of any user or organization, with IDs. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/followers/',
+		displayName: 'Followers of any user or organization, with IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/followers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -383,7 +383,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Accounts a user follows, with permanent IDs. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/following/',
+		displayName: 'Accounts a user follows, with permanent IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/following/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -410,7 +410,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Issue or pull request with state, branches and changes. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/issue/',
+		displayName: 'Issue or pull request with state, branches and changes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issue/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -437,7 +437,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Issue and PR comments with reactions and roles. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/issue-comments/',
+		displayName: 'Issue and PR comments with reactions and roles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issue-comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -495,7 +495,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A repository\'s issues and pull requests. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/issues/',
+		displayName: 'A repository\'s issues and pull requests. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issues/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -628,7 +628,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Repos a user or organization pinned, in order. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/pinned-repositories/',
+		displayName: 'Repos a user or organization pinned, in order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/pinned-repositories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -655,7 +655,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Bio, company, links and exact follower counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/profile/',
+		displayName: 'Bio, company, links and exact follower counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -682,7 +682,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Pull requests a user opened, with merge state. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/profile-pull-requests/',
+		displayName: 'Pull requests a user opened, with merge state. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/profile-pull-requests/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -790,7 +790,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A repository\'s README text, format and branch. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/readme/',
+		displayName: 'A repository\'s README text, format and branch. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/readme/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -817,7 +817,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Release notes, files and exact download counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/releases/',
+		displayName: 'Release notes, files and exact download counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/releases/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -875,7 +875,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Every public repo of a user or org, with stars. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/repositories/',
+		displayName: 'Every public repo of a user or org, with stars. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repositories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -975,7 +975,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Stars, forks, watchers, open issues and license. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/repository/',
+		displayName: 'Stars, forks, watchers, open issues and license. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repository/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1002,7 +1002,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Repository contributors with commit counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/repository-contributors/',
+		displayName: 'Repository contributors with commit counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repository-contributors/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1029,7 +1029,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Issues and pull requests across GitHub by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/search-issues/',
+		displayName: 'Issues and pull requests across GitHub by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-issues/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1162,7 +1162,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Developers and organizations by keyword or location. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/search-profiles/',
+		displayName: 'Developers and organizations by keyword or location. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1229,7 +1229,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Repos by keyword, with exact star and fork counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/search-repositories/',
+		displayName: 'Repos by keyword, with exact star and fork counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-repositories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1308,7 +1308,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Top developers by language, day, week or month. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/trending-profiles/',
+		displayName: 'Top developers by language, day, week or month. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/trending-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1364,7 +1364,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Repos ranked by stars gained, by language. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/github/trending-repositories/',
+		displayName: 'Repos ranked by stars gained, by language. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/trending-repositories/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

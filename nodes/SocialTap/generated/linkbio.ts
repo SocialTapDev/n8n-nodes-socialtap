@@ -26,7 +26,7 @@ export const operation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Link list, social icons, emails and phone numbers. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/linkbio/profile/',
+		displayName: 'Link list, social icons, emails and phone numbers. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkbio/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

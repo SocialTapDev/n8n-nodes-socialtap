@@ -95,7 +95,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Replies to a public post, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/comments/',
+		displayName: 'Replies to a public post, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -153,7 +153,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post or reply with exact likes and reposts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/post/',
+		displayName: 'Post or reply with exact likes and reposts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -180,7 +180,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Pinned first, with exact likes, replies and reposts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/posts/',
+		displayName: 'Pinned first, with exact likes, replies and reposts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -238,7 +238,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower count, bio and bio links. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/profile/',
+		displayName: 'Exact follower count, bio and bio links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -265,7 +265,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Public posts by keyword, best match or newest. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/search-posts/',
+		displayName: 'Public posts by keyword, best match or newest. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -340,7 +340,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts by name or username, with bios. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/threads/search-profiles/',
+		displayName: 'Accounts by name or username, with bios. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

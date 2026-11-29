@@ -65,7 +65,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Item for sale with price, photos and seller. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/listing/',
+		displayName: 'Item for sale with price, photos and seller. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/listing/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -92,7 +92,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Listings by keyword and location, with prices. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-listings/',
+		displayName: 'Listings by keyword and location, with prices. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-listings/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -301,7 +301,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Location IDs for a city or postal code. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-places/',
+		displayName: 'Location IDs for a city or postal code. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-places/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

@@ -191,7 +191,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Top replies to a post, with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/comments/',
+		displayName: 'Top replies to a post, with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -249,7 +249,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Rules, admin and exact member count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/community/',
+		displayName: 'Rules, admin and exact member count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/community/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -276,7 +276,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Top posts and media with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/community-posts/',
+		displayName: 'Top posts and media with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/community-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -355,7 +355,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, views per post and posting cadence. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/engagement/',
+		displayName: 'Engagement rate, views per post and posting cadence. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -382,7 +382,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Does one account follow another, and back. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/friendship/',
+		displayName: 'Does one account follow another, and back. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/friendship/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -424,7 +424,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'List name, owner, exact member and follower counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/list/',
+		displayName: 'List name, owner, exact member and follower counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/list/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -451,7 +451,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Accounts that follow an X List, as full profiles. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/list-followers/',
+		displayName: 'Accounts that follow an X List, as full profiles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/list-followers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -478,7 +478,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Full text, media and exact view counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/post/',
+		displayName: 'Full text, media and exact view counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -505,7 +505,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Latest or most liked posts with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/posts/',
+		displayName: 'Latest or most liked posts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -601,7 +601,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio and verification. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/profile/',
+		displayName: 'Exact follower counts, bio and verification. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -628,7 +628,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Posts by others that @mention an account. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/profile-mentions/',
+		displayName: 'Posts by others that @mention an account. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/profile-mentions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -686,7 +686,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Communities by topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/search-communities/',
+		displayName: 'Communities by topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-communities/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -906,7 +906,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Hashtags related to a keyword or topic. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/search-hashtags/',
+		displayName: 'Hashtags related to a keyword or topic. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-hashtags/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1109,7 +1109,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Posts by keyword, hashtag or @mention. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/search-posts/',
+		displayName: 'Posts by keyword, hashtag or @mention. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1345,7 +1345,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts by name, keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/search-profiles/',
+		displayName: 'Accounts by name, keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1565,7 +1565,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Live audio room with host, listeners and replay. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/space/',
+		displayName: 'Live audio room with host, listeners and replay. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/space/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1614,7 +1614,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/x/transcript/',
+		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

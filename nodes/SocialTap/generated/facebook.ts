@@ -173,7 +173,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Top-level, with exact reactions and reply counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/comments/',
+		displayName: 'Top-level, with exact reactions and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -248,7 +248,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/engagement/',
+		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -275,7 +275,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Member count, rules, admins and activity. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/group/',
+		displayName: 'Member count, rules, admins and activity. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/group/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -302,7 +302,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Public group posts with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/group-posts/',
+		displayName: 'Public group posts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/group-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -369,7 +369,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Full-size photos, uploaded or tagged. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/photos/',
+		displayName: 'Full-size photos, uploaded or tagged. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/photos/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -444,7 +444,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post, photo, video or reel with exact counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/post/',
+		displayName: 'Post, photo, video or reel with exact counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -471,7 +471,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Newest first, with exact reactions and shares. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/posts/',
+		displayName: 'Newest first, with exact reactions and shares. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -529,7 +529,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower count, contact info and hours. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/profile/',
+		displayName: 'Exact follower count, contact info and hours. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -556,7 +556,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Newest first, with views and video files. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/reels/',
+		displayName: 'Newest first, with views and video files. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/reels/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -614,7 +614,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Thread under a comment, both levels. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/replies/',
+		displayName: 'Thread under a comment, both levels. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/replies/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -680,7 +680,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Groups by topic, place or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-groups/',
+		displayName: 'Groups by topic, place or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-groups/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -900,7 +900,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Public posts and videos by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-posts/',
+		displayName: 'Public posts and videos by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1149,7 +1149,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Pages and people by name, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-profiles/',
+		displayName: 'Pages and people by name, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1386,7 +1386,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Timed transcript of a video or reel. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/transcript/',
+		displayName: 'Timed transcript of a video or reel. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

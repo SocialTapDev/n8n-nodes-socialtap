@@ -59,7 +59,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Truth or ReTruth with exact reply and like counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/truthsocial/post/',
+		displayName: 'Truth or ReTruth with exact reply and like counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -86,7 +86,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Truths and ReTruths of any account, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/truthsocial/posts/',
+		displayName: 'Truths and ReTruths of any account, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -144,7 +144,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio, links and join date. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/truthsocial/profile/',
+		displayName: 'Exact follower counts, bio, links and join date. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

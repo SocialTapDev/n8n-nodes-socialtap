@@ -32,7 +32,7 @@ export const operation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Exact views, channel and playback link. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/kick/post/',
+		displayName: 'Exact views, channel and playback link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kick/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -59,7 +59,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Timed transcript of a clip, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/kick/transcript/',
+		displayName: 'Timed transcript of a clip, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kick/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

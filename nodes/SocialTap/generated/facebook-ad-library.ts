@@ -89,7 +89,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Creatives, run dates, placements and EU reach. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/ad/',
+		displayName: 'Creatives, run dates, placements and EU reach. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ad/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -115,7 +115,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Timed transcript of what a video ad says. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/ad-transcript/',
+		displayName: 'Timed transcript of what a video ad says. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ad-transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -181,7 +181,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Active and past ads of one Page. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/ads/',
+		displayName: 'Active and past ads of one Page. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -322,7 +322,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertiser profile and linked Instagram. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/advertiser/',
+		displayName: 'Advertiser profile and linked Instagram. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/advertiser/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -349,7 +349,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Ads by keyword, with creatives and run dates. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-ads/',
+		displayName: 'Ads by keyword, with creatives and run dates. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-ads/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -444,7 +444,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertisers by name, with Page IDs. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/facebook/search-advertisers/',
+		displayName: 'Advertisers by name, with Page IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-advertisers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

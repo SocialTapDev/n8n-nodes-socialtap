@@ -77,7 +77,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Price, variants, stock and units sold. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktokshop/product/',
+		displayName: 'Price, variants, stock and units sold. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/product/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -104,7 +104,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Products a store sells, best sellers first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktokshop/products/',
+		displayName: 'Products a store sells, best sellers first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/products/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -131,7 +131,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Star ratings, text and photos for a product. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktokshop/reviews/',
+		displayName: 'Star ratings, text and photos for a product. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/reviews/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -158,7 +158,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Products by keyword, with price and units sold. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktokshop/search-products/',
+		displayName: 'Products by keyword, with price and units sold. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/search-products/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

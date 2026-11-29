@@ -149,7 +149,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Full tracklist with plays, label and UPC. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/album/',
+		displayName: 'Full tracklist with plays, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/album/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -176,7 +176,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Monthly listeners, top cities and releases. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/artist/',
+		displayName: 'Monthly listeners, top cities and releases. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/artist/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -203,7 +203,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact followers, owner and last update. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/playlist/',
+		displayName: 'Exact followers, owner and last update. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/playlist/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -230,7 +230,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Plays, BPM, Camelot key and date added. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/playlist-tracks/',
+		displayName: 'Plays, BPM, Camelot key and date added. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/playlist-tracks/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -257,7 +257,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact rating, episode count and topics. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/podcast/',
+		displayName: 'Exact rating, episode count and topics. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/podcast/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -284,7 +284,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Full descriptions and exact release times. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/podcast-episodes/',
+		displayName: 'Full descriptions and exact release times. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/podcast-episodes/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -342,7 +342,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Albums by keyword, artist or UPC. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/search-albums/',
+		displayName: 'Albums by keyword, artist or UPC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-albums/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -392,7 +392,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Artists and listener accounts by name. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/search-artists/',
+		displayName: 'Artists and listener accounts by name. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-artists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -459,7 +459,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists and their curators by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/search-playlists/',
+		displayName: 'Playlists and their curators by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -509,7 +509,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Podcasts by keyword, publisher or topic. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/search-podcasts/',
+		displayName: 'Podcasts by keyword, publisher or topic. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-podcasts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -559,7 +559,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Tracks by keyword, artist or ISRC. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/search-tracks/',
+		displayName: 'Tracks by keyword, artist or ISRC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-tracks/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -626,7 +626,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Song with exact plays, ISRC and songwriter credits. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/spotify/track/',
+		displayName: 'Song with exact plays, ISRC and songwriter credits. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/track/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

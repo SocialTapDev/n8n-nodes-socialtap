@@ -59,7 +59,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Short video file with exact views and likes. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/kwai/post/',
+		displayName: 'Short video file with exact views and likes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -86,7 +86,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'User videos with exact views, likes and shares. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/kwai/posts/',
+		displayName: 'User videos with exact views, likes and shares. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -144,7 +144,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower, like and post counts, and bio. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/kwai/profile/',
+		displayName: 'Exact follower, like and post counts, and bio. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

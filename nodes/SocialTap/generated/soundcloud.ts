@@ -59,7 +59,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Exact followers, bio and social links. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/soundcloud/artist/',
+		displayName: 'Exact followers, bio and social links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/artist/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -86,7 +86,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact plays, likes, reposts and ISRC. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/soundcloud/track/',
+		displayName: 'Exact plays, likes, reposts and ISRC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/track/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -113,7 +113,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Newest first, with exact plays and ISRC. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/soundcloud/tracks/',
+		displayName: 'Newest first, with exact plays and ISRC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/tracks/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

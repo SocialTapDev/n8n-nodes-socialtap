@@ -137,7 +137,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Tracklist with ISRCs, label and UPC. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/album/',
+		displayName: 'Tracklist with ISRCs, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/album/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -195,7 +195,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Bio, origin, genres, top songs and albums. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/artist/',
+		displayName: 'Bio, origin, genres, top songs and albums. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/artist/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -253,7 +253,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Albums, singles and EPs by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/search-albums/',
+		displayName: 'Albums, singles and EPs by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-albums/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -311,7 +311,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Artists by name, with bio and origin. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/search-artists/',
+		displayName: 'Artists by name, with bio and origin. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-artists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -369,7 +369,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists and radio stations by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/search-playlists/',
+		displayName: 'Playlists and radio stations by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -444,7 +444,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Songs, music videos and radio episodes by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/search-tracks/',
+		displayName: 'Songs, music videos and radio episodes by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-tracks/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -523,7 +523,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Most played albums chart by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/top-albums/',
+		displayName: 'Most played albums chart by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-albums/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -582,7 +582,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Most played playlists chart by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/top-playlists/',
+		displayName: 'Most played playlists chart by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -625,7 +625,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Most played songs and music videos by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/top-tracks/',
+		displayName: 'Most played songs and music videos by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-tracks/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -701,7 +701,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Song with ISRC, composer and audio formats. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/applemusic/track/',
+		displayName: 'Song with ISRC, composer and audio formats. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/track/',
 		name: 'notice',
 		type: 'notice',
 		default: '',

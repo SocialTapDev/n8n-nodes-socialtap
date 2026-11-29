@@ -347,7 +347,7 @@ export const triggerOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Comment or reply with its likes and author. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/comment/',
+		displayName: 'Comment or reply with its likes and author. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/comment/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -397,7 +397,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Top-level comments with exact like and reply counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/comments/',
+		displayName: 'Top-level comments with exact like and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/comments/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -455,7 +455,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Watermark-free video files and slideshow photos. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/download/',
+		displayName: 'Watermark-free video files and slideshow photos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/download/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -482,7 +482,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Effect or filter with exact post and view counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/effect/',
+		displayName: 'Effect or filter with exact post and view counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/effect/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -509,7 +509,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos and photo posts made with an effect. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/effect-posts/',
+		displayName: 'Videos and photo posts made with an effect. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/effect-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -567,7 +567,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, views per post and posting cadence. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/engagement/',
+		displayName: 'Engagement rate, views per post and posting cadence. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/engagement/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -594,7 +594,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Followers of an account with exact counts, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/followers/',
+		displayName: 'Followers of an account with exact counts, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/followers/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -621,7 +621,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Accounts an account follows, with exact counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/following/',
+		displayName: 'Accounts an account follows, with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/following/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -648,7 +648,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact post and view counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/hashtag/',
+		displayName: 'Exact post and view counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/hashtag/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -675,7 +675,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Top videos and photo posts under a hashtag. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/hashtag-posts/',
+		displayName: 'Top videos and photo posts under a hashtag. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/hashtag-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -733,7 +733,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'What an account liked, most recent like first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/liked-posts/',
+		displayName: 'What an account liked, most recent like first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/liked-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -791,7 +791,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'On-air status, viewer count and stream links. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/live/',
+		displayName: 'On-air status, viewer count and stream links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/live/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -818,7 +818,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos and photo posts tagged at a place. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/place-posts/',
+		displayName: 'Videos and photo posts tagged at a place. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/place-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -876,7 +876,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos in a playlist or collection, in its order. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/playlist-posts/',
+		displayName: 'Videos in a playlist or collection, in its order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/playlist-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -934,7 +934,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Account playlists and public collections. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/playlists/',
+		displayName: 'Account playlists and public collections. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/playlists/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -961,7 +961,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Video or photo post with views, likes and media. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/post/',
+		displayName: 'Video or photo post with views, likes and media. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -988,7 +988,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Account videos and photo posts, newest first. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/posts/',
+		displayName: 'Account videos and photo posts, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1046,7 +1046,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower and like counts, bio and country. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/profile/',
+		displayName: 'Exact follower and like counts, bio and country. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/profile/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1073,7 +1073,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Thread under a comment, with likes and authors. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/replies/',
+		displayName: 'Thread under a comment, with likes and authors. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/replies/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1123,7 +1123,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Hashtags for a keyword, topic or niche. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-hashtags/',
+		displayName: 'Hashtags for a keyword, topic or niche. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-hashtags/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1343,7 +1343,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos for a keyword, by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-posts/',
+		displayName: 'Videos for a keyword, by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1409,7 +1409,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts by keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-profiles/',
+		displayName: 'Accounts by keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-profiles/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1629,7 +1629,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Sounds and songs by title, artist or keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-sounds/',
+		displayName: 'Sounds and songs by title, artist or keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-sounds/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1849,7 +1849,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Search box autocomplete for a partial query. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-suggestions/',
+		displayName: 'Search box autocomplete for a partial query. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-suggestions/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -1899,7 +1899,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts, videos, hashtags and sounds in one search. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/search-top/',
+		displayName: 'Accounts, videos, hashtags and sounds in one search. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-top/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2119,7 +2119,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Sound or song with its artists and post count. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/sound/',
+		displayName: 'Sound or song with its artists and post count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/sound/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2146,7 +2146,7 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos and photo posts that use a sound. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/sound-posts/',
+		displayName: 'Videos and photo posts that use a sound. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/sound-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2204,7 +2204,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Ranked by country, period and metric. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/top-posts/',
+		displayName: 'Ranked by country, period and metric. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/top-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2326,7 +2326,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Timed transcript from captions or the audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/transcript/',
+		displayName: 'Timed transcript from captions or the audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/transcript/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2393,7 +2393,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Ranked by country, period and industry. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/trending-hashtags/',
+		displayName: 'Ranked by country, period and industry. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/trending-hashtags/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2518,7 +2518,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'What the explore page shows now, by topic. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/tiktok/trending-posts/',
+		displayName: 'What the explore page shows now, by topic. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/trending-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
