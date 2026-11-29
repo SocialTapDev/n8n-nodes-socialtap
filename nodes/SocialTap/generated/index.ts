@@ -541,12 +541,21 @@ export const listOperations: string[] = [
 	'x.search_hashtags',
 	'x.search_posts',
 	'x.search_profiles',
+	'youtube.channel_posts',
 	'youtube.comments',
 	'youtube.hashtag_posts',
+	'youtube.playlist_posts',
+	'youtube.playlists',
+	'youtube.post_related_posts',
 	'youtube.posts',
+	'youtube.replies',
+	'youtube.search_playlists',
 	'youtube.search_posts',
 	'youtube.search_profiles',
 	'youtube.search_suggestions',
+	'youtube.sound_posts',
+	'youtube.top_posts',
+	'youtube.trending_posts',
 ];
 
 /** The options every operation takes. */

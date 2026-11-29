@@ -2608,6 +2608,16 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 300000,
 	},
+	'youtube.channel_posts': {
+		path: '/v1/youtube/channel_posts',
+		params: {
+			handle: 'handle',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 10,
+		timeoutMs: 60000,
+	},
 	'youtube.comments': {
 		path: '/v1/youtube/comments',
 		params: {
@@ -2639,12 +2649,47 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 36,
 		timeoutMs: 60000,
 	},
+	'youtube.playlist': {
+		path: '/v1/youtube/playlist',
+		params: {
+			url: 'url',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'youtube.playlist_posts': {
+		path: '/v1/youtube/playlist_posts',
+		params: {
+			url: 'url',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'youtube.playlists': {
+		path: '/v1/youtube/playlists',
+		params: {
+			handle: 'handle',
+			sort: 'sort',
+		},
+		pageMax: 30,
+		timeoutMs: 60000,
+	},
 	'youtube.post': {
 		path: '/v1/youtube/post',
 		params: {
 			url: 'url',
 		},
 		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'youtube.post_related_posts': {
+		path: '/v1/youtube/post_related_posts',
+		params: {
+			url: 'url',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 50,
 		timeoutMs: 60000,
 	},
 	'youtube.posts': {
@@ -2665,6 +2710,27 @@ export const OPERATIONS: Record<string, Operation> = {
 			handle: 'handle',
 		},
 		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'youtube.replies': {
+		path: '/v1/youtube/replies',
+		params: {
+			url: 'url',
+			commentId: 'comment_id',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'youtube.search_playlists': {
+		path: '/v1/youtube/search_playlists',
+		params: {
+			query: 'query',
+			sort: 'sort',
+			country: 'country',
+		},
+		pageMax: 20,
 		timeoutMs: 60000,
 	},
 	'youtube.search_posts': {
@@ -2699,6 +2765,25 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 14,
 		timeoutMs: 60000,
 	},
+	'youtube.sound_posts': {
+		path: '/v1/youtube/sound_posts',
+		params: {
+			url: 'url',
+		},
+		pageMax: 24,
+		timeoutMs: 60000,
+	},
+	'youtube.top_posts': {
+		path: '/v1/youtube/top_posts',
+		params: {
+			country: 'country',
+			chart: 'chart',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
 	'youtube.transcript': {
 		path: '/v1/youtube/transcript',
 		params: {
@@ -2708,5 +2793,16 @@ export const OPERATIONS: Record<string, Operation> = {
 		},
 		pageMax: null,
 		timeoutMs: 300000,
+	},
+	'youtube.trending_posts': {
+		path: '/v1/youtube/trending_posts',
+		params: {
+			country: 'country',
+			lang: 'lang',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 12,
+		timeoutMs: 60000,
 	},
 };

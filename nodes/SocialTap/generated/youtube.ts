@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get channel',
 		},
 		{
+			name: 'Channel Playlists',
+			value: 'youtube.playlists',
+			description: 'Playlists, podcasts and shows of a channel',
+			action: 'Get channel playlists',
+		},
+		{
 			name: 'Channel Search',
 			value: 'youtube.search_profiles',
 			description: 'Channels by keyword, with subscribers and handles',
@@ -33,10 +39,22 @@ export const operation: INodeProperties = {
 			action: 'Get channel videos',
 		},
 		{
+			name: 'Comment Replies',
+			value: 'youtube.replies',
+			description: 'Replies under a comment, with likes and authors',
+			action: 'Get comment replies',
+		},
+		{
 			name: 'Comments',
 			value: 'youtube.comments',
 			description: 'Newest or top first, with likes and reply counts',
 			action: 'Get comments',
+		},
+		{
+			name: 'Community Posts',
+			value: 'youtube.channel_posts',
+			description: 'Community posts of a channel: text, images, polls',
+			action: 'Get community posts',
 		},
 		{
 			name: 'Engagement',
@@ -51,6 +69,30 @@ export const operation: INodeProperties = {
 			action: 'Get hashtag videos',
 		},
 		{
+			name: 'Playlist',
+			value: 'youtube.playlist',
+			description: 'Owner, video count and exact views of any playlist',
+			action: 'Get playlist',
+		},
+		{
+			name: 'Playlist Search',
+			value: 'youtube.search_playlists',
+			description: 'Playlists, podcasts and courses by keyword',
+			action: 'Search playlists',
+		},
+		{
+			name: 'Playlist Videos',
+			value: 'youtube.playlist_posts',
+			description: 'Videos of any playlist with channel and views',
+			action: 'Get playlist videos',
+		},
+		{
+			name: 'Related Videos',
+			value: 'youtube.post_related_posts',
+			description: 'Videos YouTube recommends next, with views',
+			action: 'Get related videos',
+		},
+		{
 			name: 'Search',
 			value: 'youtube.search_posts',
 			description: 'Videos, shorts and live streams by keyword',
@@ -63,15 +105,33 @@ export const operation: INodeProperties = {
 			action: 'Search suggestions',
 		},
 		{
+			name: 'Sound Shorts',
+			value: 'youtube.sound_posts',
+			description: 'Shorts that use a sound, with views and channels',
+			action: 'Get sound shorts',
+		},
+		{
 			name: 'Transcript',
 			value: 'youtube.transcript',
 			description: 'Timed transcript from captions or audio',
 			action: 'Get transcript',
 		},
 		{
+			name: 'Trending Shorts',
+			value: 'youtube.trending_posts',
+			description: 'The Shorts feed a new visitor sees, by country',
+			action: 'Get trending shorts',
+		},
+		{
+			name: 'Trending Videos',
+			value: 'youtube.top_posts',
+			description: 'Trending and top music videos by country',
+			action: 'Get trending videos',
+		},
+		{
 			name: 'Video',
 			value: 'youtube.post',
-			description: 'Video or short with exact view, like and comment counts',
+			description: 'Video, short or community post with exact counts',
 			action: 'Get video',
 		},
 	],
@@ -90,6 +150,12 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Channel Playlists',
+			value: 'youtube.playlists',
+			description: 'Playlists, podcasts and shows of a channel',
+			action: 'Get channel playlists',
+		},
+		{
 			name: 'Channel Search',
 			value: 'youtube.search_profiles',
 			description: 'Channels by keyword, with subscribers and handles',
@@ -102,16 +168,46 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get channel videos',
 		},
 		{
+			name: 'Comment Replies',
+			value: 'youtube.replies',
+			description: 'Replies under a comment, with likes and authors',
+			action: 'Get comment replies',
+		},
+		{
 			name: 'Comments',
 			value: 'youtube.comments',
 			description: 'Newest or top first, with likes and reply counts',
 			action: 'Get comments',
 		},
 		{
+			name: 'Community Posts',
+			value: 'youtube.channel_posts',
+			description: 'Community posts of a channel: text, images, polls',
+			action: 'Get community posts',
+		},
+		{
 			name: 'Hashtag Videos',
 			value: 'youtube.hashtag_posts',
 			description: 'Videos and shorts under a hashtag with exact views',
 			action: 'Get hashtag videos',
+		},
+		{
+			name: 'Playlist Search',
+			value: 'youtube.search_playlists',
+			description: 'Playlists, podcasts and courses by keyword',
+			action: 'Search playlists',
+		},
+		{
+			name: 'Playlist Videos',
+			value: 'youtube.playlist_posts',
+			description: 'Videos of any playlist with channel and views',
+			action: 'Get playlist videos',
+		},
+		{
+			name: 'Related Videos',
+			value: 'youtube.post_related_posts',
+			description: 'Videos YouTube recommends next, with views',
+			action: 'Get related videos',
 		},
 		{
 			name: 'Search',
@@ -125,11 +221,87 @@ export const triggerOperation: INodeProperties = {
 			description: 'Search box autocomplete for a partial query',
 			action: 'Search suggestions',
 		},
+		{
+			name: 'Sound Shorts',
+			value: 'youtube.sound_posts',
+			description: 'Shorts that use a sound, with views and channels',
+			action: 'Get sound shorts',
+		},
+		{
+			name: 'Trending Shorts',
+			value: 'youtube.trending_posts',
+			description: 'The Shorts feed a new visitor sees, by country',
+			action: 'Get trending shorts',
+		},
+		{
+			name: 'Trending Videos',
+			value: 'youtube.top_posts',
+			description: 'Trending and top music videos by country',
+			action: 'Get trending videos',
+		},
 	],
-	default: 'youtube.search_profiles',
+	default: 'youtube.playlists',
 };
 
 export const fields: INodeProperties[] = [
+	{
+		displayName: 'Community posts of a channel: text, images, polls. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/channel-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. @MrBeast',
+		required: true,
+		description: 'A YouTube channel: a handle (MrBeast, @MrBeast, in any case), a channel link on any tab (youtube.com/@MrBeast/posts, /channel/UC…, legacy /c/&lt;name&gt;, /user/&lt;name&gt;, /&lt;name&gt;; m. and music. hosts), a UC… channel ID, or c/&lt;name&gt;, user/&lt;name&gt;, vanity/&lt;name&gt;. A merged channel\'s old ID lists the channel it became.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_posts'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. published_at comes from a relative label ("3 weeks ago"), so it is compared by day: send a date. Posts up to one label unit older can come back.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+		],
+	},
 	{
 		displayName: 'Newest or top first, with likes and reply counts. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/comments/',
 		name: 'notice',
@@ -340,7 +512,120 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Video or short with exact view, like and comment counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/post/',
+		displayName: 'Owner, video count and exact views of any playlist. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlist/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlist'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+		required: true,
+		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlist'],
+			},
+		},
+	},
+	{
+		displayName: 'Videos of any playlist with channel and views. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlist-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlist_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+		required: true,
+		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlist_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Playlists, podcasts and shows of a channel. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/playlists/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlists'],
+			},
+		},
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. @NASA',
+		required: true,
+		description: 'A YouTube channel: a handle (NASA, @NASA, in any case), a channel link on any tab (youtube.com/@NASA/playlists, /channel/UC…, legacy /c/&lt;name&gt;, /user/&lt;name&gt;, /&lt;name&gt;; m. and music. hosts), a UC… channel ID, or c/&lt;name&gt;, user/&lt;name&gt;, vanity/&lt;name&gt;. A merged channel\'s old ID lists the channel it became.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlists'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.playlists'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				options: [
+					{
+						name: 'Newest',
+						value: 'newest',
+					},
+					{
+						name: 'Recent Activity',
+						value: 'recent_activity',
+					},
+				],
+				default: 'newest',
+				description: 'Order of the results. newest: the playlists the channel created or added most recently first. recent_activity: the playlists a video was most recently added to first.',
+			},
+		],
+	},
+	{
+		displayName: 'Video, short or community post with exact counts. Price: 1 credit per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/post/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -358,13 +643,71 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ',
 		required: true,
-		description: 'A YouTube video, short or live link (youtube.com/watch?v=&lt;&#105;d&gt;, youtu.be/&lt;&#105;d&gt;, /shorts/&lt;&#105;d&gt;, /live/&lt;&#105;d&gt;, /embed/&lt;&#105;d&gt;, /v/&lt;&#105;d&gt;, /e/&lt;&#105;d&gt;, an attribution_link; m., music., gaming. or youtube-nocookie.com hosts) or an 11-character video ID.',
+		description: 'A YouTube video, short or live link (youtube.com/watch?v=&lt;&#105;d&gt;, youtu.be/&lt;&#105;d&gt;, /shorts/, /live/, /embed/, /v/ or /e/&lt;&#105;d&gt;, an attribution_link; m., music., gaming. or youtube-nocookie.com hosts) or 11-character video ID; or a community post link (/post/&lt;&#105;d&gt;, or a Posts tab\'s ?lb=&lt;&#105;d&gt;).',
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
 				operation: ['youtube.post'],
 			},
 		},
+	},
+	{
+		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.post_related_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+		required: true,
+		description: 'A YouTube video, short or live link (youtube.com/watch?v=&lt;&#105;d&gt;, youtu.be/&lt;&#105;d&gt;, /shorts/&lt;&#105;d&gt;, /live/&lt;&#105;d&gt;, /embed/&lt;&#105;d&gt;; m., music. or youtube-nocookie.com hosts) or an 11-character video ID.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.post_related_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.post_related_posts'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. Only videos uploaded at or after this time; each page is filtered. YouTube dates videos by a relative label ("2 years ago"), so videos up to one label unit older can come back.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC). Only videos uploaded before this time (exclusive); each page is filtered.',
+			},
+		],
 	},
 	{
 		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
@@ -492,6 +835,139 @@ export const fields: INodeProperties[] = [
 				operation: ['youtube.profile'],
 			},
 		},
+	},
+	{
+		displayName: 'Replies under a comment, with likes and authors. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/replies/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.replies'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ&lc=UgwPwTibxdgqCHZxktd4AaABAg',
+		required: true,
+		description: 'A YouTube comment link (youtube.com/watch?v=&lt;&#105;d&gt;&lc=&lt;comment&gt;, /shorts/&lt;&#105;d&gt;?lc=…, youtu.be/&lt;&#105;d&gt;?lc=…: what a comment\'s time links to), or the video\'s link or 11-character ID with comment_id',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.replies'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.replies'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Comment ID',
+				name: 'commentId',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. UgwPwTibxdgqCHZxktd4AaABAg',
+				description: 'The ID of the top-level comment whose replies to list, as the YouTube Comments API returns it. A reply\'s ID (&lt;comment&gt;.&lt;reply&gt;) lists the thread it is in. Required unless URL has lc=.',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. YouTube dates replies by a relative label ("2 days ago"), so replies up to one label unit older can come back.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC). The list is oldest first, so the walk stops at the first reply at or after it.',
+			},
+		],
+	},
+	{
+		displayName: 'Playlists, podcasts and courses by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-playlists/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.search_playlists'],
+			},
+		},
+	},
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. lofi hip hop',
+		required: true,
+		description: 'Words or a name, in any language, matched by YouTube\'s playlist search as on youtube.com against playlists\' titles, descriptions and channels; its operators ("exact phrase", -word) pass through',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.search_playlists'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.search_playlists'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. BR',
+				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The region YouTube ranks the results for, by its country code: US, GB, BR, DE, JP, IN, MX and the other countries YouTube offers as a region (a country it doesn\'t, such as CN, returns invalid_input listing them). Default: US.',
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				options: [
+					{
+						name: 'Popular',
+						value: 'popular',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+				],
+				default: 'relevance',
+				description: 'Order of the results. relevance: YouTube\'s best match. popular: its Popularity ranking.',
+			},
+		],
 	},
 	{
 		displayName: 'Videos, shorts and live streams by keyword. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/search-posts/',
@@ -708,6 +1184,169 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Shorts that use a sound, with views and channels. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/sound-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.sound_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/source/nmzVcXXOD2g/shorts',
+		required: true,
+		description: 'A YouTube sound link (youtube.com/source/&lt;&#105;d&gt;/shorts, the page a Short\'s sound opens, with or without ?bp=) or the sound\'s ID: the 11-character ID of the video its audio comes from. Not a Short\'s link.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.sound_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Trending and top music videos by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/top-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.top_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.top_posts'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Chart',
+				name: 'chart',
+				type: 'options',
+				options: [
+					{
+						name: 'Bhojpuri',
+						value: 'bhojpuri',
+					},
+					{
+						name: 'Country Americana',
+						value: 'country_americana',
+					},
+					{
+						name: 'Daily',
+						value: 'daily',
+					},
+					{
+						name: 'Dance Electronic',
+						value: 'dance_electronic',
+					},
+					{
+						name: 'Hard Rock Metal',
+						value: 'hard_rock_metal',
+					},
+					{
+						name: 'Haryanvi',
+						value: 'haryanvi',
+					},
+					{
+						name: 'Hindi',
+						value: 'hindi',
+					},
+					{
+						name: 'Hip Hop',
+						value: 'hip_hop',
+					},
+					{
+						name: 'International',
+						value: 'international',
+					},
+					{
+						name: 'Jazz',
+						value: 'jazz',
+					},
+					{
+						name: 'Latin',
+						value: 'latin',
+					},
+					{
+						name: 'Live',
+						value: 'live',
+					},
+					{
+						name: 'Pop',
+						value: 'pop',
+					},
+					{
+						name: 'Punjabi',
+						value: 'punjabi',
+					},
+					{
+						name: 'Rock',
+						value: 'rock',
+					},
+					{
+						name: 'Tamil',
+						value: 'tamil',
+					},
+					{
+						name: 'Telugu',
+						value: 'telugu',
+					},
+					{
+						name: 'Trending',
+						value: 'trending',
+					},
+					{
+						name: 'Weekly',
+						value: 'weekly',
+					},
+				],
+				default: 'trending',
+				description: 'The chart: trending (Trending 20, today\'s hottest songs), daily or weekly (top music videos), live (top live performances, some countries), a US genre or an Indian language. A chart the country lacks returns invalid_input.',
+			},
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. BR',
+				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The country whose charts to read, as YouTube Music\'s charts menu offers them (US, GB, BR, IN, JP, MX, DE, …), or ZZ for the global charts. A country the menu doesn\'t offer returns invalid_input naming the ones it does.',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. Here since and until filter by upload time: an upload time past a video\'s first 15 is read from a relative label (approximate).',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+		],
+	},
+	{
 		displayName: 'Timed transcript from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/transcript/',
 		name: 'notice',
 		type: 'notice',
@@ -771,6 +1410,65 @@ export const fields: INodeProperties[] = [
 				],
 				default: 'false',
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only.',
+			},
+		],
+	},
+	{
+		displayName: 'The Shorts feed a new visitor sees, by country. Price: 1 credit per page; failed requests are free.. Docs: https://socialtap.dev/docs/reference/youtube/trending-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.trending_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.trending_posts'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. JP',
+				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The feed\'s location, as YouTube\'s Location setting: a country it offers there (US, GB, IN, BR, JP, DE, …). Shorts popular there come first.',
+			},
+			{
+				displayName: 'Lang',
+				name: 'lang',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. ja',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The feed\'s language, as YouTube\'s Language setting: one it offers there (en, es, pt, ja, hi, de, fr, ko, zh-TW, …). The feed follows the language most: ja serves mostly Japanese Shorts.',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
 			},
 		],
 	},
