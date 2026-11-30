@@ -5,6 +5,7 @@ import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 import * as amazon from './amazon';
 import * as applemusic from './applemusic';
 import * as bluesky from './bluesky';
+import * as cosmos from './cosmos';
 import * as facebook from './facebook';
 import * as facebookAdLibrary from './facebook-ad-library';
 import * as facebookEvents from './facebook-events';
@@ -51,6 +52,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Bluesky',
 		value: 'bluesky',
+	},
+	{
+		name: 'Cosmos',
+		value: 'cosmos',
 	},
 	{
 		name: 'Facebook',
@@ -197,6 +202,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'bluesky',
 	},
 	{
+		name: 'Cosmos',
+		value: 'cosmos',
+	},
+	{
 		name: 'Facebook',
 		value: 'facebook',
 	},
@@ -310,6 +319,8 @@ export const properties: INodeProperties[] = [
 	...applemusic.fields,
 	bluesky.operation,
 	...bluesky.fields,
+	cosmos.operation,
+	...cosmos.fields,
 	facebook.operation,
 	...facebook.fields,
 	facebookAdLibrary.operation,
@@ -395,6 +406,10 @@ export const listOperations: string[] = [
 	'bluesky.comments',
 	'bluesky.posts',
 	'bluesky.search_posts',
+	'cosmos.collection_posts',
+	'cosmos.collections',
+	'cosmos.posts',
+	'cosmos.search_posts',
 	'facebook.ads',
 	'facebook.comments',
 	'facebook.events',
@@ -606,6 +621,8 @@ export const triggerProperties: INodeProperties[] = [
 	...applemusic.fields,
 	bluesky.triggerOperation,
 	...bluesky.fields,
+	cosmos.triggerOperation,
+	...cosmos.fields,
 	facebook.triggerOperation,
 	...facebook.fields,
 	facebookAdLibrary.triggerOperation,

@@ -274,6 +274,69 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 100,
 		timeoutMs: 60000,
 	},
+	'cosmos.collection': {
+		path: '/v1/cosmos/collection',
+		params: {
+			url: 'url',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'cosmos.collection_posts': {
+		path: '/v1/cosmos/collection_posts',
+		params: {
+			url: 'url',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'cosmos.collections': {
+		path: '/v1/cosmos/collections',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'cosmos.post': {
+		path: '/v1/cosmos/post',
+		params: {
+			url: 'url',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'cosmos.posts': {
+		path: '/v1/cosmos/posts',
+		params: {
+			handle: 'handle',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'cosmos.profile': {
+		path: '/v1/cosmos/profile',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'cosmos.search_posts': {
+		path: '/v1/cosmos/search_posts',
+		params: {
+			query: 'query',
+			kind: 'kind',
+			color: 'color',
+			sort: 'sort',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 50,
+		timeoutMs: 60000,
+	},
 	'facebook.ad': {
 		path: '/v1/facebook/ad',
 		params: {
