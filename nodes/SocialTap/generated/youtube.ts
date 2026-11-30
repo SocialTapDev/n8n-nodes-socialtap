@@ -57,6 +57,12 @@ export const operation: INodeProperties = {
 			action: 'Get community posts',
 		},
 		{
+			name: 'Download',
+			value: 'youtube.download',
+			description: 'MP4 and audio files of shorts and videos',
+			action: 'Get download',
+		},
+		{
 			name: 'Engagement',
 			value: 'youtube.engagement',
 			description: 'Views per upload, cadence and outlier videos',
@@ -378,6 +384,33 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'MP4 and audio files of shorts and videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/download/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.download'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.youtube.com/shorts/3cWm9B_0_kI',
+		required: true,
+		description: 'A YouTube video, short or live link (youtube.com/watch?v=&lt;&#105;d&gt;, youtu.be/&lt;&#105;d&gt;, /shorts/&lt;&#105;d&gt;, /live/&lt;&#105;d&gt;, /embed/&lt;&#105;d&gt;, /v/&lt;&#105;d&gt;, /e/&lt;&#105;d&gt;, an attribution_link; m., music., gaming. or youtube-nocookie.com hosts) or an 11-character video ID.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.download'],
+			},
+		},
+	},
+	{
 		displayName: 'Views per upload, cadence and outlier videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/engagement/',
 		name: 'notice',
 		type: 'notice',
@@ -530,7 +563,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
 		required: true,
-		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
+		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…), a video\'s link opened in it (watch?v=…&list=…, youtu.be/…?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
@@ -557,7 +590,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
 		required: true,
-		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
+		description: 'A YouTube playlist: its link (youtube.com/playlist?list=…, also on m. and music.youtube.com), its embed (youtube.com/embed/videoseries?list=…), a video\'s link opened in it (watch?v=…&list=…, youtu.be/…?list=…) or its list ID (PL…, a channel\'s uploads UU…, an album OLAK5uy_…, YouTube Music\'s RDCLAK5uy_…).',
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
@@ -652,7 +685,30 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.post'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Lang',
+				name: 'lang',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. es',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The title and description in this language, each one the uploader translated; otherwise the video\'s own. One of YouTube\'s languages (en, es, pt, ja, ko, zh-TW, …). language is set to it when the description comes back translated, and is null otherwise.',
+			},
+		],
+	},
+	{
+		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -692,6 +748,23 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Fill',
+				name: 'fill',
+				type: 'options',
+				options: [
+					{
+						name: 'False',
+						value: 'false',
+					},
+					{
+						name: 'True',
+						value: 'true',
+					},
+				],
+				default: 'false',
+				description: 'True reads each video on the page for its exact published_at, views, likes, comments, description, length, category and tags, at a higher price. One it can\'t read stays as listed, named in a partial_data warning.',
+			},
+			{
 				displayName: 'Since',
 				name: 'since',
 				type: 'string',
@@ -710,7 +783,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
+		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -749,6 +822,23 @@ export const fields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Fill',
+				name: 'fill',
+				type: 'options',
+				options: [
+					{
+						name: 'False',
+						value: 'false',
+					},
+					{
+						name: 'True',
+						value: 'true',
+					},
+				],
+				default: 'false',
+				description: 'True reads each video on the page for its exact published_at, views, likes, comments, description, length, category and tags, at a higher price. One it can\'t read stays as listed, named in a partial_data warning.',
+			},
 			{
 				displayName: 'Since',
 				name: 'since',
@@ -1202,7 +1292,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.youtube.com/source/nmzVcXXOD2g/shorts',
 		required: true,
-		description: 'A YouTube sound link (youtube.com/source/&lt;&#105;d&gt;/shorts, the page a Short\'s sound opens, with or without ?bp=) or the sound\'s ID: the 11-character ID of the video its audio comes from. Not a Short\'s link.',
+		description: 'A YouTube sound link (youtube.com/source/&lt;&#105;d&gt;/shorts, with or without ?bp=), its ID, or a Short\'s or video\'s link, read as the sound it uses. A sound\'s ID is its source video\'s 11-character ID.',
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
@@ -1392,7 +1482,7 @@ export const fields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
-				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The caption track\'s language: the creator\'s track in it, else the auto-generated one (en matches en-US). One the video lacks returns no_transcript listing those it has; nothing is translated. Omit for the spoken language.',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The caption track\'s language: the creator\'s track in it, else the auto-generated one (en matches en-US). One the video lacks returns no_transcript listing those it has; nothing is translated. Omit for the original audio\'s language where YouTube marks it, else the uploader\'s default track; never a dub\'s.',
 			},
 			{
 				displayName: 'Transcribe Audio',

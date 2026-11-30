@@ -2629,6 +2629,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 20,
 		timeoutMs: 60000,
 	},
+	'youtube.download': {
+		path: '/v1/youtube/download',
+		params: {
+			url: 'url',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'youtube.engagement': {
 		path: '/v1/youtube/engagement',
 		params: {
@@ -2678,6 +2686,7 @@ export const OPERATIONS: Record<string, Operation> = {
 		path: '/v1/youtube/post',
 		params: {
 			url: 'url',
+			lang: 'lang',
 		},
 		pageMax: null,
 		timeoutMs: 60000,
@@ -2688,6 +2697,7 @@ export const OPERATIONS: Record<string, Operation> = {
 			url: 'url',
 			since: 'since',
 			until: 'until',
+			fill: 'fill',
 		},
 		pageMax: 50,
 		timeoutMs: 60000,
@@ -2700,6 +2710,7 @@ export const OPERATIONS: Record<string, Operation> = {
 			sort: 'sort',
 			since: 'since',
 			until: 'until',
+			fill: 'fill',
 		},
 		pageMax: 48,
 		timeoutMs: 60000,
