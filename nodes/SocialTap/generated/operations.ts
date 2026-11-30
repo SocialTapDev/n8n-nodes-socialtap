@@ -324,6 +324,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'cosmos.search_collections': {
+		path: '/v1/cosmos/search_collections',
+		params: {
+			query: 'query',
+		},
+		pageMax: 100,
+		timeoutMs: 60000,
+	},
 	'cosmos.search_posts': {
 		path: '/v1/cosmos/search_posts',
 		params: {

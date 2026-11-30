@@ -27,6 +27,12 @@ export const operation: INodeProperties = {
 			action: 'Get collection posts',
 		},
 		{
+			name: 'Collection Search',
+			value: 'cosmos.search_collections',
+			description: 'Collections by keyword with exact counts',
+			action: 'Search collections',
+		},
+		{
 			name: 'Collections',
 			value: 'cosmos.collections',
 			description: 'Every public collection of an account',
@@ -76,6 +82,12 @@ export const triggerOperation: INodeProperties = {
 			value: 'cosmos.collection_posts',
 			description: 'Elements in a collection with files and sources',
 			action: 'Get collection posts',
+		},
+		{
+			name: 'Collection Search',
+			value: 'cosmos.search_collections',
+			description: 'Collections by keyword with exact counts',
+			action: 'Search collections',
 		},
 		{
 			name: 'Collections',
@@ -290,6 +302,33 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['cosmos'],
 				operation: ['cosmos.profile'],
+			},
+		},
+	},
+	{
+		displayName: 'Collections by keyword with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/search-collections/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['cosmos'],
+				operation: ['cosmos.search_collections'],
+			},
+		},
+	},
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. architecture',
+		required: true,
+		description: 'Words to find in Cosmos collection titles, such as architecture or mid-century modern; case doesn\'t matter. Or a link to Cosmos\'s collection search (cosmos.so/search/collections/&lt;words&gt;).',
+		displayOptions: {
+			show: {
+				resource: ['cosmos'],
+				operation: ['cosmos.search_collections'],
 			},
 		},
 	},

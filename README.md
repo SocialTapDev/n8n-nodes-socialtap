@@ -3,7 +3,7 @@
 
 The [SocialTap](https://socialtap.dev/?ref=n8n) node for [n8n](https://n8n.io): public social media data from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 32 more platforms, in one schema. Send a public link, a handle or a search; get profiles, posts, comments, transcripts, ads and more back as n8n items. Failed requests are free.
 
-- **SocialTap** node: 309 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
+- **SocialTap** node: 310 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
 - **SocialTap Trigger** node: polls any list (an account's posts, a post's comments, a search) and starts the workflow for each new item.
 
 ## Install
@@ -47,7 +47,7 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 **Bluesky:** [Comments](https://socialtap.dev/docs/reference/bluesky/comments/), [Post](https://socialtap.dev/docs/reference/bluesky/post/), [User Posts](https://socialtap.dev/docs/reference/bluesky/posts/), [Profile](https://socialtap.dev/docs/reference/bluesky/profile/), [Post Search](https://socialtap.dev/docs/reference/bluesky/search-posts/)
 
-**Cosmos:** [Collection](https://socialtap.dev/docs/reference/cosmos/collection/), [Collection Posts](https://socialtap.dev/docs/reference/cosmos/collection-posts/), [Collections](https://socialtap.dev/docs/reference/cosmos/collections/), [Post](https://socialtap.dev/docs/reference/cosmos/post/), [Posts](https://socialtap.dev/docs/reference/cosmos/posts/), [Profile](https://socialtap.dev/docs/reference/cosmos/profile/), [Search](https://socialtap.dev/docs/reference/cosmos/search-posts/)
+**Cosmos:** [Collection](https://socialtap.dev/docs/reference/cosmos/collection/), [Collection Posts](https://socialtap.dev/docs/reference/cosmos/collection-posts/), [Collections](https://socialtap.dev/docs/reference/cosmos/collections/), [Post](https://socialtap.dev/docs/reference/cosmos/post/), [Posts](https://socialtap.dev/docs/reference/cosmos/posts/), [Profile](https://socialtap.dev/docs/reference/cosmos/profile/), [Collection Search](https://socialtap.dev/docs/reference/cosmos/search-collections/), [Search](https://socialtap.dev/docs/reference/cosmos/search-posts/)
 
 **Fandom:** [Discussions Replies](https://socialtap.dev/docs/reference/fandom/comments/), [Post](https://socialtap.dev/docs/reference/fandom/post/), [Wiki Search](https://socialtap.dev/docs/reference/fandom/search-wiki-pages/), [Wiki](https://socialtap.dev/docs/reference/fandom/wiki/), [Recent Changes](https://socialtap.dev/docs/reference/fandom/wiki-activity/), [Wiki Page](https://socialtap.dev/docs/reference/fandom/wiki-page/), [Article Comments](https://socialtap.dev/docs/reference/fandom/wiki-page-comments/), [Wiki Pages](https://socialtap.dev/docs/reference/fandom/wiki-pages/), [Discussions](https://socialtap.dev/docs/reference/fandom/wiki-posts/), [Wiki Activity Feed](https://socialtap.dev/docs/reference/fandom/wiki-recent-posts/)
 
@@ -101,4 +101,4 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 Docs: https://socialtap.dev/docs/integrations/. Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.640.45); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.641.45); its source is published here, issues are welcome.

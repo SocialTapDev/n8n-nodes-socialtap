@@ -431,6 +431,7 @@ export const listOperations: string[] = [
 	'cosmos.collection_posts',
 	'cosmos.collections',
 	'cosmos.posts',
+	'cosmos.search_collections',
 	'cosmos.search_posts',
 	'facebook.ads',
 	'facebook.comments',
