@@ -10,6 +10,7 @@ import * as facebook from './facebook';
 import * as facebookAdLibrary from './facebook-ad-library';
 import * as facebookEvents from './facebook-events';
 import * as facebookMarketplace from './facebook-marketplace';
+import * as fandom from './fandom';
 import * as github from './github';
 import * as googleAdsTransparency from './google-ads-transparency';
 import * as hackernews from './hackernews';
@@ -72,6 +73,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Facebook Marketplace',
 		value: 'facebook-marketplace',
+	},
+	{
+		name: 'Fandom',
+		value: 'fandom',
 	},
 	{
 		name: 'GitHub',
@@ -222,6 +227,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'facebook-marketplace',
 	},
 	{
+		name: 'Fandom',
+		value: 'fandom',
+	},
+	{
 		name: 'GitHub',
 		value: 'github',
 	},
@@ -329,6 +338,8 @@ export const properties: INodeProperties[] = [
 	...facebookEvents.fields,
 	facebookMarketplace.operation,
 	...facebookMarketplace.fields,
+	fandom.operation,
+	...fandom.fields,
 	github.operation,
 	...github.fields,
 	googleAdsTransparency.operation,
@@ -427,6 +438,13 @@ export const listOperations: string[] = [
 	'facebook.search_places',
 	'facebook.search_posts',
 	'facebook.search_profiles',
+	'fandom.comments',
+	'fandom.search_wiki_pages',
+	'fandom.wiki_activity',
+	'fandom.wiki_page_comments',
+	'fandom.wiki_pages',
+	'fandom.wiki_posts',
+	'fandom.wiki_recent_posts',
 	'github.activity',
 	'github.followers',
 	'github.following',
@@ -631,6 +649,8 @@ export const triggerProperties: INodeProperties[] = [
 	...facebookEvents.fields,
 	facebookMarketplace.triggerOperation,
 	...facebookMarketplace.fields,
+	fandom.triggerOperation,
+	...fandom.fields,
 	github.triggerOperation,
 	...github.fields,
 	googleAdsTransparency.triggerOperation,

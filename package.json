@@ -1,10 +1,10 @@
 {
   "name": "n8n-nodes-socialtap",
-  "version": "1.633.44",
-  "description": "n8n node for SocialTap, the social media data API for AI agents. Get public profiles, posts, comments, transcripts and ads from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 30 more platforms.",
+  "version": "1.639.45",
+  "description": "n8n node for SocialTap, the social media data API for AI agents. Get public profiles, posts, comments, transcripts and ads from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 31 more platforms.",
   "license": "MIT",
   "homepage": "https://socialtap.dev/docs/integrations/#n8n",
-  "keywords": ["n8n-community-node-package","n8n","socialtap","social media","social media data","transcripts","amazon","applemusic","bluesky","cosmos","facebook","github","google","hackernews","instagram","kick","komi","kwai","linkbio","linkedin","linkme","linktree","pillar","pinterest","reddit","rumble","snapchat","soundcloud","spotify","telegram","threads","tiktok","tiktokshop","truthsocial","twitch","x","youtube"],
+  "keywords": ["n8n-community-node-package","n8n","socialtap","social media","social media data","transcripts","amazon","applemusic","bluesky","cosmos","facebook","fandom","github","google","hackernews","instagram","kick","komi","kwai","linkbio","linkedin","linkme","linktree","pillar","pinterest","reddit","rumble","snapchat","soundcloud","spotify","telegram","threads","tiktok","tiktokshop","truthsocial","twitch","x","youtube"],
   "author": {
     "name": "SocialTap",
     "email": "support@socialtap.dev"
