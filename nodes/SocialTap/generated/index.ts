@@ -38,6 +38,7 @@ import * as tiktokshop from './tiktokshop';
 import * as truthsocial from './truthsocial';
 import * as twitch from './twitch';
 import * as x from './x';
+import * as yelp from './yelp';
 import * as youtube from './youtube';
 
 /** The resources: a platform each, or a part of one listed as its own product. */
@@ -187,6 +188,10 @@ export const resources: INodePropertyOptions[] = [
 		value: 'x',
 	},
 	{
+		name: 'Yelp',
+		value: 'yelp',
+	},
+	{
 		name: 'YouTube',
 		value: 'youtube',
 	},
@@ -315,6 +320,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'x',
 	},
 	{
+		name: 'Yelp',
+		value: 'yelp',
+	},
+	{
 		name: 'YouTube',
 		value: 'youtube',
 	},
@@ -394,6 +403,8 @@ export const properties: INodeProperties[] = [
 	...twitch.fields,
 	x.operation,
 	...x.fields,
+	yelp.operation,
+	...yelp.fields,
 	youtube.operation,
 	...youtube.fields,
 ];
@@ -574,6 +585,7 @@ export const listOperations: string[] = [
 	'x.search_hashtags',
 	'x.search_posts',
 	'x.search_profiles',
+	'yelp.search_businesses',
 	'youtube.channel_posts',
 	'youtube.comments',
 	'youtube.hashtag_posts',
@@ -693,6 +705,8 @@ export const triggerProperties: INodeProperties[] = [
 	...twitch.fields,
 	x.triggerOperation,
 	...x.fields,
+	yelp.triggerOperation,
+	...yelp.fields,
 	youtube.triggerOperation,
 	...youtube.fields,
 ];

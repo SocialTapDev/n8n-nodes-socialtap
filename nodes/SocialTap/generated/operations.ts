@@ -2786,6 +2786,16 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 300000,
 	},
+	'yelp.search_businesses': {
+		path: '/v1/yelp/search_businesses',
+		params: {
+			query: 'query',
+			location: 'location',
+			country: 'country',
+		},
+		pageMax: 50,
+		timeoutMs: 60000,
+	},
 	'youtube.channel_posts': {
 		path: '/v1/youtube/channel_posts',
 		params: {
