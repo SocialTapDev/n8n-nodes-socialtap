@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-socialtap",
-  "version": "1.642.45",
+  "version": "1.643.45",
   "description": "n8n node for SocialTap, the social media data API for AI agents. Get public profiles, posts, comments, transcripts and ads from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 32 more platforms.",
   "license": "MIT",
   "homepage": "https://socialtap.dev/docs/integrations/#n8n",

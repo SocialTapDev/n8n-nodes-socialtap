@@ -2213,6 +2213,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'tiktok.audience': {
+		path: '/v1/tiktok/audience',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'tiktok.comment': {
 		path: '/v1/tiktok/comment',
 		params: {

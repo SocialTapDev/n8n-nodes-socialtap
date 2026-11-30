@@ -15,6 +15,12 @@ export const operation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Audience',
+			value: 'tiktok.audience',
+			description: 'Audience countries of an account, from its followers',
+			action: 'Get audience',
+		},
+		{
 			name: 'Comment',
 			value: 'tiktok.comment',
 			description: 'Comment or reply with its likes and author',
@@ -201,7 +207,7 @@ export const operation: INodeProperties = {
 			action: 'Search web results',
 		},
 	],
-	default: 'tiktok.comment',
+	default: 'tiktok.audience',
 };
 
 export const triggerOperation: INodeProperties = {
@@ -346,6 +352,33 @@ export const triggerOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
+	{
+		displayName: 'Audience countries of an account, from its followers. Price: 5 credits per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/audience/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['tiktok.audience'],
+			},
+		},
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. nasa',
+		required: true,
+		description: 'A TikTok username, with or without the @, a profile link (tiktok.com/@&lt;username&gt;, tiktok.com/share/user/&lt;&#105;d&gt;), a numeric user ID or a secUid (MS4wLjABAAAA…). Not a vm.tiktok.com share link.',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['tiktok.audience'],
+			},
+		},
+	},
 	{
 		displayName: 'Comment or reply with its likes and author. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/comment/',
 		name: 'notice',
