@@ -1009,6 +1009,22 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'googlemaps.place_photos': {
+		path: '/v1/googlemaps/place_photos',
+		params: {
+			url: 'url',
+		},
+		pageMax: 10,
+		timeoutMs: 60000,
+	},
+	'googlemaps.place_posts': {
+		path: '/v1/googlemaps/place_posts',
+		params: {
+			url: 'url',
+		},
+		pageMax: 10,
+		timeoutMs: 60000,
+	},
 	'googlemaps.place_reviews': {
 		path: '/v1/googlemaps/place_reviews',
 		params: {
@@ -1021,6 +1037,20 @@ export const OPERATIONS: Record<string, Operation> = {
 			until: 'until',
 		},
 		pageMax: 5,
+		timeoutMs: 60000,
+	},
+	'googlemaps.search_places': {
+		path: '/v1/googlemaps/search_places',
+		params: {
+			query: 'query',
+			location: 'location',
+			lat: 'lat',
+			lng: 'lng',
+			zoom: 'zoom',
+			lang: 'lang',
+			country: 'country',
+		},
+		pageMax: 20,
 		timeoutMs: 60000,
 	},
 	'hackernews.comment': {

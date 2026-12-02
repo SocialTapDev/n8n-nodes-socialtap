@@ -15,6 +15,12 @@ export const operation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Photos',
+			value: 'googlemaps.place_photos',
+			description: 'Place photos and videos at full size, with dates',
+			action: 'Get photos',
+		},
+		{
 			name: 'Place',
 			value: 'googlemaps.place',
 			description: 'Business details, rating, hours and star counts',
@@ -26,8 +32,20 @@ export const operation: INodeProperties = {
 			description: 'Place reviews with exact dates, photos and replies',
 			action: 'Get reviews',
 		},
+		{
+			name: 'Search',
+			value: 'googlemaps.search_places',
+			description: 'Businesses by keyword and location, with ratings',
+			action: 'Search places',
+		},
+		{
+			name: 'Updates',
+			value: 'googlemaps.place_posts',
+			description: 'A business\'s owner posts, events and offers',
+			action: 'Get updates',
+		},
 	],
-	default: 'googlemaps.place',
+	default: 'googlemaps.place_photos',
 };
 
 export const triggerOperation: INodeProperties = {
@@ -42,13 +60,31 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Photos',
+			value: 'googlemaps.place_photos',
+			description: 'Place photos and videos at full size, with dates',
+			action: 'Get photos',
+		},
+		{
 			name: 'Reviews',
 			value: 'googlemaps.place_reviews',
 			description: 'Place reviews with exact dates, photos and replies',
 			action: 'Get reviews',
 		},
+		{
+			name: 'Search',
+			value: 'googlemaps.search_places',
+			description: 'Businesses by keyword and location, with ratings',
+			action: 'Search places',
+		},
+		{
+			name: 'Updates',
+			value: 'googlemaps.place_posts',
+			description: 'A business\'s owner posts, events and offers',
+			action: 'Get updates',
+		},
 	],
-	default: 'googlemaps.place_reviews',
+	default: 'googlemaps.place_photos',
 };
 
 export const monitorOperation: INodeProperties = {
@@ -63,6 +99,12 @@ export const monitorOperation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Photos',
+			value: 'googlemaps.place_photos',
+			description: 'Place photos and videos at full size, with dates',
+			action: 'Get photos',
+		},
+		{
 			name: 'Place',
 			value: 'googlemaps.place',
 			description: 'Business details, rating, hours and star counts',
@@ -74,8 +116,20 @@ export const monitorOperation: INodeProperties = {
 			description: 'Place reviews with exact dates, photos and replies',
 			action: 'Get reviews',
 		},
+		{
+			name: 'Search',
+			value: 'googlemaps.search_places',
+			description: 'Businesses by keyword and location, with ratings',
+			action: 'Search places',
+		},
+		{
+			name: 'Updates',
+			value: 'googlemaps.place_posts',
+			description: 'A business\'s owner posts, events and offers',
+			action: 'Get updates',
+		},
 	],
-	default: 'googlemaps.place',
+	default: 'googlemaps.place_photos',
 };
 
 export const fields: INodeProperties[] = [
@@ -136,6 +190,60 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The language of the place\'s categories, hours, description and attributes: a BCP-47 tag such as en, de or pt-BR (Google\'s hl). Default: en.',
 			},
 		],
+	},
+	{
+		displayName: 'Place photos and videos at full size, with dates. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-photos/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.place_photos'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://maps.google.com/?cid=3545819340560108778',
+		required: true,
+		description: 'A Google Maps place link (google.com/maps/place/…, maps.app.goo.gl/… share links, maps.google.com/?cid=…, g.page/…), or the place\'s ID: a place ID (ChIJ…), feature ID (0x…:0x…) or CID',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.place_photos'],
+			},
+		},
+	},
+	{
+		displayName: 'A business\'s owner posts, events and offers. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-posts/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.place_posts'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. ChIJYaVdffBYwokRnTOoCzCq9mE',
+		required: true,
+		description: 'A Google Maps place link (google.com/maps/place/…, maps.app.goo.gl/… share links, maps.google.com/?cid=…, g.page/…), or the place\'s ID: a place ID (ChIJ…), feature ID (0x…:0x…) or CID',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.place_posts'],
+			},
+		},
 	},
 	{
 		displayName: 'Place reviews with exact dates, photos and replies. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-reviews/',
@@ -241,6 +349,106 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+		],
+	},
+	{
+		displayName: 'Businesses by keyword and location, with ratings. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/search-places/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.search_places'],
+			},
+		},
+	},
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. pizza',
+		required: true,
+		description: 'What to look for, as typed into Google Maps: a kind of place (pizza, dentist), a business\'s name or an address. Or a Maps search link (google.com/maps/search/&lt;query&gt;/@&lt;lat&gt;,&lt;lng&gt;,&lt;zoom&gt;z, /maps/search/?api=1&query=&lt;query&gt;).',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.search_places'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.search_places'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. US',
+				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The country Google answers for (its gl): an ISO 3166-1 alpha-2 code such as US or DE. Default: US.',
+			},
+			{
+				displayName: 'Lang',
+				name: 'lang',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. en',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The language of the places\' categories, hours and attributes: a BCP-47 tag such as en, de or ja (Google\'s hl). Default: en.',
+			},
+			{
+				displayName: 'Lat',
+				name: 'lat',
+				type: 'number',
+				typeOptions: {
+					minValue: -90,
+					maxValue: 90,
+				},
+				default: -90,
+				description: 'Latitude of the map\'s center, in degrees, with lng: Google ranks places on that map. Instead of location.',
+			},
+			{
+				displayName: 'Lng',
+				name: 'lng',
+				type: 'number',
+				typeOptions: {
+					minValue: -180,
+					maxValue: 180,
+				},
+				default: -180,
+				description: 'Longitude of the map\'s center, in degrees, with lat',
+			},
+			{
+				displayName: 'Location',
+				name: 'location',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. Austin, TX',
+				description: 'Where to search, as you would name it on a map: a city, neighborhood, postcode or address (Austin, TX; Milano, Italy). Every search needs location, or lat and lng.',
+			},
+			{
+				displayName: 'Zoom',
+				name: 'zoom',
+				type: 'number',
+				typeOptions: {
+					minValue: 3,
+					maxValue: 21,
+					numberPrecision: 0,
+				},
+				default: 3,
+				description: 'The map\'s zoom around lat and lng, as in Maps links: 10 a city, 14 a district, 17 a few streets. A smaller map lists places closer to its center.',
 			},
 		],
 	},

@@ -3,7 +3,7 @@
 
 The [SocialTap](https://socialtap.dev/?ref=n8n) node for [n8n](https://n8n.io): public social media data from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 33 more platforms, in one schema. Send a public link, a handle or a search; get profiles, posts, comments, transcripts, ads and more back as n8n items. Failed requests are free.
 
-- **SocialTap** node: 313 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
+- **SocialTap** node: 316 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
 - **SocialTap Trigger** node: polls any list (an account's posts, a post's comments, a search) and starts the workflow for each new item.
 - **SocialTap Monitor Trigger** node: starts the workflow as soon as a SocialTap monitor finds a new item in a list or a change to a field you watch (a follower count, a view count). Activating the workflow creates the monitor, and deactivating it deletes the monitor.
 
@@ -56,7 +56,7 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 **Google Ads Transparency Center:** [Ad](https://socialtap.dev/docs/reference/google/ad/), [Advertiser Ads](https://socialtap.dev/docs/reference/google/ads/), [Advertiser](https://socialtap.dev/docs/reference/google/advertiser/), [Ads by Website](https://socialtap.dev/docs/reference/google/search-ads/), [Advertiser Search](https://socialtap.dev/docs/reference/google/search-advertisers/), [Search Suggestions](https://socialtap.dev/docs/reference/google/search-suggestions/)
 
-**Google Maps:** [Place](https://socialtap.dev/docs/reference/googlemaps/place/), [Reviews](https://socialtap.dev/docs/reference/googlemaps/place-reviews/)
+**Google Maps:** [Place](https://socialtap.dev/docs/reference/googlemaps/place/), [Photos](https://socialtap.dev/docs/reference/googlemaps/place-photos/), [Updates](https://socialtap.dev/docs/reference/googlemaps/place-posts/), [Reviews](https://socialtap.dev/docs/reference/googlemaps/place-reviews/), [Search](https://socialtap.dev/docs/reference/googlemaps/search-places/)
 
 **Hacker News:** [Comment](https://socialtap.dev/docs/reference/hackernews/comment/), [Comments](https://socialtap.dev/docs/reference/hackernews/comments/), [Feed](https://socialtap.dev/docs/reference/hackernews/feed-stories/), [Comment Search](https://socialtap.dev/docs/reference/hackernews/search-comments/), [Search](https://socialtap.dev/docs/reference/hackernews/search-stories/), [Story](https://socialtap.dev/docs/reference/hackernews/story/), [User](https://socialtap.dev/docs/reference/hackernews/user/), [User Comments](https://socialtap.dev/docs/reference/hackernews/user-comments/), [User Favorites](https://socialtap.dev/docs/reference/hackernews/user-favorites/), [User Stories](https://socialtap.dev/docs/reference/hackernews/user-stories/), [Who Is Hiring](https://socialtap.dev/docs/reference/hackernews/whoishiring-jobs/)
 
@@ -104,4 +104,4 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 Docs: https://socialtap.dev/docs/integrations/. Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.666.59); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.672.59); its source is published here, issues are welcome.
