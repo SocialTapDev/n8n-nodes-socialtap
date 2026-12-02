@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-socialtap",
-  "version": "1.665.57",
+  "version": "1.666.59",
   "description": "n8n node for SocialTap, the social media data API for AI agents. Get public profiles, posts, comments, transcripts and ads from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 33 more platforms.",
   "license": "MIT",
   "homepage": "https://socialtap.dev/docs/integrations/#n8n",
@@ -27,7 +27,7 @@
     "n8nNodesApiVersion": 1,
     "strict": true,
     "credentials": ["dist/credentials/SocialTapApi.credentials.js"],
-    "nodes": ["dist/nodes/SocialTap/SocialTap.node.js","dist/nodes/SocialTap/SocialTapTrigger.node.js"]
+    "nodes": ["dist/nodes/SocialTap/SocialTap.node.js","dist/nodes/SocialTap/SocialTapTrigger.node.js","dist/nodes/SocialTap/SocialTapMonitorTrigger.node.js"]
   },
   "devDependencies": {
     "@n8n/node-cli": "0.58.8",

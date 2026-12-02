@@ -309,6 +309,183 @@ export const triggerOperation: INodeProperties = {
 	default: 'instagram.sound_posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['instagram'],
+		},
+	},
+	options: [
+		{
+			name: 'Audio',
+			value: 'instagram.sound',
+			description: 'Song or original audio with its reel count',
+			action: 'Get audio',
+		},
+		{
+			name: 'Audio Reels',
+			value: 'instagram.sound_posts',
+			description: 'Reels that use a song or original audio',
+			action: 'Get audio reels',
+		},
+		{
+			name: 'Audio Search',
+			value: 'instagram.search_sounds',
+			description: 'Songs and original audio by name or artist',
+			action: 'Search web results',
+		},
+		{
+			name: 'Comment',
+			value: 'instagram.comment',
+			description: 'Text, exact likes and author, from its link',
+			action: 'Get comment',
+		},
+		{
+			name: 'Comments',
+			value: 'instagram.comments',
+			description: 'On a post or reel, newest first, with likes',
+			action: 'Get comments',
+		},
+		{
+			name: 'Engagement',
+			value: 'instagram.engagement',
+			description: 'Engagement rate over an account\'s latest posts',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Hashtag',
+			value: 'instagram.hashtag',
+			description: 'Exact post count, tag ID and restricted status',
+			action: 'Get hashtag',
+		},
+		{
+			name: 'Hashtag Posts',
+			value: 'instagram.hashtag_posts',
+			description: 'Top reels that carry a hashtag',
+			action: 'Get hashtag posts',
+		},
+		{
+			name: 'Hashtag Search',
+			value: 'instagram.search_hashtags',
+			description: 'Hashtags matching a word, with exact post counts',
+			action: 'Search hashtags',
+		},
+		{
+			name: 'Highlight Stories',
+			value: 'instagram.playlist_stories',
+			description: 'Stories saved to a highlight, with media links',
+			action: 'Get highlight stories',
+		},
+		{
+			name: 'Highlights',
+			value: 'instagram.highlights',
+			description: 'Story highlights on a profile, with covers',
+			action: 'Get highlights',
+		},
+		{
+			name: 'Location',
+			value: 'instagram.place',
+			description: 'Address, coordinates and exact post count',
+			action: 'Get location',
+		},
+		{
+			name: 'Location Posts',
+			value: 'instagram.place_posts',
+			description: 'Recent or top posts tagged at a location',
+			action: 'Get location posts',
+		},
+		{
+			name: 'Location Search',
+			value: 'instagram.search_places',
+			description: 'Locations by name, kind of place or city',
+			action: 'Search web results',
+		},
+		{
+			name: 'Post',
+			value: 'instagram.post',
+			description: 'Post, reel or carousel with media, likes and views',
+			action: 'Get post',
+		},
+		{
+			name: 'Posts',
+			value: 'instagram.posts',
+			description: 'Posts, reels and carousels from a profile',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'instagram.profile',
+			description: 'Exact follower counts, bio and bio links',
+			action: 'Get profile',
+		},
+		{
+			name: 'Reels',
+			value: 'instagram.reels',
+			description: 'Pinned then newest, with play counts',
+			action: 'Get reels',
+		},
+		{
+			name: 'Search',
+			value: 'instagram.search_posts',
+			description: 'Reels matching a keyword, with plays and likes',
+			action: 'Search posts',
+		},
+		{
+			name: 'Search Suggestions',
+			value: 'instagram.search_suggestions',
+			description: 'Accounts and hashtags matching a query',
+			action: 'Search suggestions',
+		},
+		{
+			name: 'Similar Accounts',
+			value: 'instagram.similar_profiles',
+			description: 'Lookalike accounts suggested for a profile',
+			action: 'Get similar accounts',
+		},
+		{
+			name: 'Story',
+			value: 'instagram.story',
+			description: 'Image or video file, from the story\'s link',
+			action: 'Get story',
+		},
+		{
+			name: 'Topic',
+			value: 'instagram.topic',
+			description: 'Generated summary, related searches and reel count',
+			action: 'Get topic',
+		},
+		{
+			name: 'Trending Reels',
+			value: 'instagram.trending_posts',
+			description: 'Recommended reels, a fresh batch each time',
+			action: 'Get trending reels',
+		},
+		{
+			name: 'Trending Searches',
+			value: 'instagram.popular_trends',
+			description: 'Promoted searches with exact post counts',
+			action: 'Get trending searches',
+		},
+		{
+			name: 'User Search',
+			value: 'instagram.search_profiles',
+			description: 'Accounts by keyword, niche or place',
+			action: 'Search web results',
+		},
+		{
+			name: 'Username Availability',
+			value: 'instagram.username',
+			description: 'Free or taken, with suggested alternatives',
+			action: 'Get username availability',
+		},
+	],
+	default: 'instagram.sound',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Text, exact likes and author, from its link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/comment/',

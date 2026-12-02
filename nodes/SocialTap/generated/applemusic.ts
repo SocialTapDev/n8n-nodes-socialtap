@@ -135,6 +135,81 @@ export const triggerOperation: INodeProperties = {
 	default: 'applemusic.search_albums',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['applemusic'],
+		},
+	},
+	options: [
+		{
+			name: 'Album',
+			value: 'applemusic.album',
+			description: 'Tracklist with ISRCs, label and UPC',
+			action: 'Get album',
+		},
+		{
+			name: 'Album Search',
+			value: 'applemusic.search_albums',
+			description: 'Albums, singles and EPs by keyword',
+			action: 'Search albums',
+		},
+		{
+			name: 'Artist',
+			value: 'applemusic.artist',
+			description: 'Bio, origin, genres, top songs and albums',
+			action: 'Get artist',
+		},
+		{
+			name: 'Artist Search',
+			value: 'applemusic.search_artists',
+			description: 'Artists by name, with bio and origin',
+			action: 'Search artists',
+		},
+		{
+			name: 'Playlist Search',
+			value: 'applemusic.search_playlists',
+			description: 'Playlists and radio stations by keyword',
+			action: 'Search playlists',
+		},
+		{
+			name: 'Top Albums',
+			value: 'applemusic.top_albums',
+			description: 'Most played albums chart by country',
+			action: 'Get top albums',
+		},
+		{
+			name: 'Top Playlists',
+			value: 'applemusic.top_playlists',
+			description: 'Most played playlists chart by country',
+			action: 'Get top playlists',
+		},
+		{
+			name: 'Top Tracks',
+			value: 'applemusic.top_tracks',
+			description: 'Most played songs and music videos by country',
+			action: 'Get top tracks',
+		},
+		{
+			name: 'Track',
+			value: 'applemusic.track',
+			description: 'Song with ISRC, composer and audio formats',
+			action: 'Get track',
+		},
+		{
+			name: 'Track Search',
+			value: 'applemusic.search_tracks',
+			description: 'Songs, music videos and radio episodes by keyword',
+			action: 'Search tracks',
+		},
+	],
+	default: 'applemusic.album',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Tracklist with ISRCs, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/album/',

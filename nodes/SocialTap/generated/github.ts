@@ -243,6 +243,129 @@ export const triggerOperation: INodeProperties = {
 	default: 'github.activity',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['github'],
+		},
+	},
+	options: [
+		{
+			name: 'Activity',
+			value: 'github.activity',
+			description: 'Pushes, pull requests, issues, reviews, releases and stars',
+			action: 'Get activity',
+		},
+		{
+			name: 'Contributors',
+			value: 'github.repository_contributors',
+			description: 'Repository contributors with commit counts',
+			action: 'Get contributors',
+		},
+		{
+			name: 'Followers',
+			value: 'github.followers',
+			description: 'Followers of any user or organization, with IDs',
+			action: 'Get followers',
+		},
+		{
+			name: 'Following',
+			value: 'github.following',
+			description: 'Accounts a user follows, with permanent IDs',
+			action: 'Get following',
+		},
+		{
+			name: 'Issue',
+			value: 'github.issue',
+			description: 'Issue or pull request with state, branches and changes',
+			action: 'Get issue',
+		},
+		{
+			name: 'Issue Comments',
+			value: 'github.issue_comments',
+			description: 'Issue and PR comments with reactions and roles',
+			action: 'Get issue comments',
+		},
+		{
+			name: 'Issue Search',
+			value: 'github.search_issues',
+			description: 'Issues and pull requests across GitHub by keyword',
+			action: 'Search issues',
+		},
+		{
+			name: 'Issues',
+			value: 'github.issues',
+			description: 'A repository\'s issues and pull requests',
+			action: 'Get issues',
+		},
+		{
+			name: 'Pinned Repositories',
+			value: 'github.pinned_repositories',
+			description: 'Repos a user or organization pinned, in order',
+			action: 'Get pinned repositories',
+		},
+		{
+			name: 'Profile',
+			value: 'github.profile',
+			description: 'Bio, company, links and exact follower counts',
+			action: 'Get profile',
+		},
+		{
+			name: 'Pull Requests',
+			value: 'github.profile_pull_requests',
+			description: 'Pull requests a user opened, with merge state',
+			action: 'Get pull requests',
+		},
+		{
+			name: 'Releases',
+			value: 'github.releases',
+			description: 'Release notes, files and exact download counts',
+			action: 'Get releases',
+		},
+		{
+			name: 'Repositories',
+			value: 'github.repositories',
+			description: 'Every public repo of a user or org, with stars',
+			action: 'Get repositories',
+		},
+		{
+			name: 'Repository',
+			value: 'github.repository',
+			description: 'Stars, forks, watchers, open issues and license',
+			action: 'Get repository',
+		},
+		{
+			name: 'Repository Search',
+			value: 'github.search_repositories',
+			description: 'Repos by keyword, with exact star and fork counts',
+			action: 'Search repositories',
+		},
+		{
+			name: 'Trending Developers',
+			value: 'github.trending_profiles',
+			description: 'Top developers by language, day, week or month',
+			action: 'Get trending developers',
+		},
+		{
+			name: 'Trending Repositories',
+			value: 'github.trending_repositories',
+			description: 'Repos ranked by stars gained, by language',
+			action: 'Get trending repositories',
+		},
+		{
+			name: 'User Search',
+			value: 'github.search_profiles',
+			description: 'Developers and organizations by keyword or location',
+			action: 'Search profiles',
+		},
+	],
+	default: 'github.activity',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Pushes, pull requests, issues, reviews, releases and stars. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/activity/',

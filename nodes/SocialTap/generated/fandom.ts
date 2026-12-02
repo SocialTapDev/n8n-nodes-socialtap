@@ -135,6 +135,81 @@ export const triggerOperation: INodeProperties = {
 	default: 'fandom.wiki_page_comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['fandom'],
+		},
+	},
+	options: [
+		{
+			name: 'Article Comments',
+			value: 'fandom.wiki_page_comments',
+			description: 'Comments on a wiki page with replies and upvotes',
+			action: 'Get article comments',
+		},
+		{
+			name: 'Discussions',
+			value: 'fandom.wiki_posts',
+			description: 'Discussions threads with text, images, polls and replies',
+			action: 'Get discussions',
+		},
+		{
+			name: 'Discussions Replies',
+			value: 'fandom.comments',
+			description: 'Thread replies with text, author and upvotes',
+			action: 'Get discussions replies',
+		},
+		{
+			name: 'Post',
+			value: 'fandom.post',
+			description: 'Discussions thread with text, images, poll and upvotes',
+			action: 'Get post',
+		},
+		{
+			name: 'Recent Changes',
+			value: 'fandom.wiki_activity',
+			description: 'A wiki\'s edits, new pages, uploads and log entries',
+			action: 'Get recent changes',
+		},
+		{
+			name: 'Wiki',
+			value: 'fandom.wiki',
+			description: 'Wiki stats, admins, language and Discussions activity',
+			action: 'Get wiki',
+		},
+		{
+			name: 'Wiki Activity Feed',
+			value: 'fandom.wiki_recent_posts',
+			description: 'New posts, replies, article comments, wall posts',
+			action: 'Get wiki activity feed',
+		},
+		{
+			name: 'Wiki Page',
+			value: 'fandom.wiki_page',
+			description: 'Article text, wikitext and infoboxes as fields',
+			action: 'Get wiki page',
+		},
+		{
+			name: 'Wiki Pages',
+			value: 'fandom.wiki_pages',
+			description: 'Every page of a wiki, or a category\'s members',
+			action: 'Get wiki pages',
+		},
+		{
+			name: 'Wiki Search',
+			value: 'fandom.search_wiki_pages',
+			description: 'Search one wiki\'s pages by keyword',
+			action: 'Search wiki pages',
+		},
+	],
+	default: 'fandom.wiki_page_comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Thread replies with text, author and upvotes. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/comments/',

@@ -30,6 +30,27 @@ export const operation: INodeProperties = {
 	default: 'kick.post',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['kick'],
+		},
+	},
+	options: [
+		{
+			name: 'Clip',
+			value: 'kick.post',
+			description: 'Exact views, channel and playback link',
+			action: 'Get clip',
+		},
+	],
+	default: 'kick.post',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Exact views, channel and playback link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kick/post/',

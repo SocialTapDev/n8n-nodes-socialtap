@@ -57,6 +57,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'snapchat.comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['snapchat'],
+		},
+	},
+	options: [
+		{
+			name: 'Comments',
+			value: 'snapchat.comments',
+			description: 'Spotlight comments and replies with like counts',
+			action: 'Get comments',
+		},
+		{
+			name: 'Profile',
+			value: 'snapchat.profile',
+			description: 'Subscribers, bio, Story and Spotlights',
+			action: 'Get profile',
+		},
+		{
+			name: 'Spotlight',
+			value: 'snapchat.spotlight',
+			description: 'Video or image with exact views and likes',
+			action: 'Get spotlight',
+		},
+	],
+	default: 'snapchat.comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Spotlight comments and replies with like counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/comments/',

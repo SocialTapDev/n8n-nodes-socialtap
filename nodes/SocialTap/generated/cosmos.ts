@@ -111,6 +111,69 @@ export const triggerOperation: INodeProperties = {
 	default: 'cosmos.collection_posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['cosmos'],
+		},
+	},
+	options: [
+		{
+			name: 'Collection',
+			value: 'cosmos.collection',
+			description: 'Collection with exact elements and followers',
+			action: 'Get collection',
+		},
+		{
+			name: 'Collection Posts',
+			value: 'cosmos.collection_posts',
+			description: 'Elements in a collection with files and sources',
+			action: 'Get collection posts',
+		},
+		{
+			name: 'Collection Search',
+			value: 'cosmos.search_collections',
+			description: 'Collections by keyword with exact counts',
+			action: 'Search collections',
+		},
+		{
+			name: 'Collections',
+			value: 'cosmos.collections',
+			description: 'Every public collection of an account',
+			action: 'Get collections',
+		},
+		{
+			name: 'Post',
+			value: 'cosmos.post',
+			description: 'Saved element with every file, source and saves',
+			action: 'Get post',
+		},
+		{
+			name: 'Posts',
+			value: 'cosmos.posts',
+			description: 'Every saved image, video and link of an account',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'cosmos.profile',
+			description: 'Exact followers, elements and collections',
+			action: 'Get profile',
+		},
+		{
+			name: 'Search',
+			value: 'cosmos.search_posts',
+			description: 'Saved pictures, videos and products by keyword',
+			action: 'Search posts',
+		},
+	],
+	default: 'cosmos.collection',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Collection with exact elements and followers. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/collection/',

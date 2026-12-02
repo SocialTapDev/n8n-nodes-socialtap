@@ -57,6 +57,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'soundcloud.tracks',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['soundcloud'],
+		},
+	},
+	options: [
+		{
+			name: 'Artist',
+			value: 'soundcloud.artist',
+			description: 'Exact followers, bio and social links',
+			action: 'Get artist',
+		},
+		{
+			name: 'Artist Tracks',
+			value: 'soundcloud.tracks',
+			description: 'Newest first, with exact plays and ISRC',
+			action: 'Get artist tracks',
+		},
+		{
+			name: 'Track',
+			value: 'soundcloud.track',
+			description: 'Exact plays, likes, reposts and ISRC',
+			action: 'Get track',
+		},
+	],
+	default: 'soundcloud.artist',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Exact followers, bio and social links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/artist/',

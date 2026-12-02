@@ -93,6 +93,57 @@ export const triggerOperation: INodeProperties = {
 	default: 'google.search_ads',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['google-ads-transparency'],
+		},
+	},
+	options: [
+		{
+			name: 'Ad',
+			value: 'google.ad',
+			description: 'Creative, advertiser, regions and dates',
+			action: 'Get ad',
+		},
+		{
+			name: 'Ads by Website',
+			value: 'google.search_ads',
+			description: 'Ads that link to a website',
+			action: 'Search ads',
+		},
+		{
+			name: 'Advertiser',
+			value: 'google.advertiser',
+			description: 'Name, verification and ad count',
+			action: 'Get advertiser',
+		},
+		{
+			name: 'Advertiser Ads',
+			value: 'google.ads',
+			description: 'Ads by format and date range',
+			action: 'Get advertiser ads',
+		},
+		{
+			name: 'Advertiser Search',
+			value: 'google.search_advertisers',
+			description: 'Advertisers by name',
+			action: 'Search advertisers',
+		},
+		{
+			name: 'Search Suggestions',
+			value: 'google.search_suggestions',
+			description: 'Advertiser autocomplete',
+			action: 'Search suggestions',
+		},
+	],
+	default: 'google.ad',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Creative, advertiser, regions and dates. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/ad/',

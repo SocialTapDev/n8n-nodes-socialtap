@@ -69,6 +69,45 @@ export const triggerOperation: INodeProperties = {
 	default: 'telegram.channel_posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['telegram'],
+		},
+	},
+	options: [
+		{
+			name: 'Channel',
+			value: 'telegram.channel',
+			description: 'Subscribers, bio and links of channels and groups',
+			action: 'Get channel',
+		},
+		{
+			name: 'Channel Posts',
+			value: 'telegram.channel_posts',
+			description: 'Full history with views and reactions',
+			action: 'Get channel posts',
+		},
+		{
+			name: 'Channel Search',
+			value: 'telegram.search_channels',
+			description: 'Channels for any topic, niche or name',
+			action: 'Search web results',
+		},
+		{
+			name: 'Post',
+			value: 'telegram.post',
+			description: 'Views, reactions, media and forwards',
+			action: 'Get post',
+		},
+	],
+	default: 'telegram.channel',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Subscribers, bio and links of channels and groups. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/channel/',

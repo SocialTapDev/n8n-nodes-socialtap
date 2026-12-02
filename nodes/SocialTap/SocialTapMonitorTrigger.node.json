@@ -1,0 +1,21 @@
+{
+	"categories": [
+		"Marketing \u0026 Content",
+		"Data \u0026 Storage"
+	],
+	"codexVersion": "1.0",
+	"node": "n8n-nodes-socialtap.socialTapMonitorTrigger",
+	"nodeVersion": "1.0",
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://socialtap.dev/docs/integrations/#n8n"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://socialtap.dev/docs/integrations/#n8n"
+			}
+		]
+	}
+}

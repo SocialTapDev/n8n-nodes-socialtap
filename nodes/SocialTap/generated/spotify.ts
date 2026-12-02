@@ -147,6 +147,93 @@ export const triggerOperation: INodeProperties = {
 	default: 'spotify.search_albums',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['spotify'],
+		},
+	},
+	options: [
+		{
+			name: 'Album',
+			value: 'spotify.album',
+			description: 'Full tracklist with plays, label and UPC',
+			action: 'Get album',
+		},
+		{
+			name: 'Album Search',
+			value: 'spotify.search_albums',
+			description: 'Albums by keyword, artist or UPC',
+			action: 'Search albums',
+		},
+		{
+			name: 'Artist',
+			value: 'spotify.artist',
+			description: 'Monthly listeners, top cities and releases',
+			action: 'Get artist',
+		},
+		{
+			name: 'Artist Search',
+			value: 'spotify.search_artists',
+			description: 'Artists and listener accounts by name',
+			action: 'Search artists',
+		},
+		{
+			name: 'Playlist',
+			value: 'spotify.playlist',
+			description: 'Exact followers, owner and last update',
+			action: 'Get playlist',
+		},
+		{
+			name: 'Playlist Search',
+			value: 'spotify.search_playlists',
+			description: 'Playlists and their curators by keyword',
+			action: 'Search playlists',
+		},
+		{
+			name: 'Playlist Tracks',
+			value: 'spotify.playlist_tracks',
+			description: 'Plays, BPM, Camelot key and date added',
+			action: 'Get playlist tracks',
+		},
+		{
+			name: 'Podcast',
+			value: 'spotify.podcast',
+			description: 'Exact rating, episode count and topics',
+			action: 'Get podcast',
+		},
+		{
+			name: 'Podcast Episodes',
+			value: 'spotify.podcast_episodes',
+			description: 'Full descriptions and exact release times',
+			action: 'Get podcast episodes',
+		},
+		{
+			name: 'Podcast Search',
+			value: 'spotify.search_podcasts',
+			description: 'Podcasts by keyword, publisher or topic',
+			action: 'Search podcasts',
+		},
+		{
+			name: 'Track',
+			value: 'spotify.track',
+			description: 'Song with exact plays, ISRC and songwriter credits',
+			action: 'Get track',
+		},
+		{
+			name: 'Track Search',
+			value: 'spotify.search_tracks',
+			description: 'Tracks by keyword, artist or ISRC',
+			action: 'Search tracks',
+		},
+	],
+	default: 'spotify.album',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Full tracklist with plays, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/album/',

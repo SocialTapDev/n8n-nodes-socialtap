@@ -93,6 +93,57 @@ export const triggerOperation: INodeProperties = {
 	default: 'rumble.posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['rumble'],
+		},
+	},
+	options: [
+		{
+			name: 'Channel',
+			value: 'rumble.profile',
+			description: 'Follower, video and view counts of channels and users',
+			action: 'Get channel',
+		},
+		{
+			name: 'Channel Videos',
+			value: 'rumble.posts',
+			description: 'Videos, shorts and live streams of any channel',
+			action: 'Get channel videos',
+		},
+		{
+			name: 'Comments',
+			value: 'rumble.comments',
+			description: 'Comments and replies on a video or live stream',
+			action: 'Get comments',
+		},
+		{
+			name: 'Engagement',
+			value: 'rumble.engagement',
+			description: 'Engagement rate from a channel\'s latest videos',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Search',
+			value: 'rumble.search_posts',
+			description: 'Videos, shorts and live streams for any keyword',
+			action: 'Search posts',
+		},
+		{
+			name: 'Video',
+			value: 'rumble.post',
+			description: 'Video, short or stream with views, likes and dislikes',
+			action: 'Get video',
+		},
+	],
+	default: 'rumble.profile',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Comments and replies on a video or live stream. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/comments/',

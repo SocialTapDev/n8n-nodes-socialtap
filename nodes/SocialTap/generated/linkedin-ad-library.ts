@@ -51,6 +51,33 @@ export const triggerOperation: INodeProperties = {
 	default: 'linkedin.search_ads',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['linkedin-ad-library'],
+		},
+	},
+	options: [
+		{
+			name: 'Ad',
+			value: 'linkedin.ad',
+			description: 'Creative, payer and EU targeting, in any format',
+			action: 'Get ad',
+		},
+		{
+			name: 'Search',
+			value: 'linkedin.search_ads',
+			description: 'Ads by keyword, advertiser or payer',
+			action: 'Search ads',
+		},
+	],
+	default: 'linkedin.ad',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Creative, payer and EU targeting, in any format. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/ad/',

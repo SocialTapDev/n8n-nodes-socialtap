@@ -81,6 +81,51 @@ export const triggerOperation: INodeProperties = {
 	default: 'bluesky.comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['bluesky'],
+		},
+	},
+	options: [
+		{
+			name: 'Comments',
+			value: 'bluesky.comments',
+			description: 'Replies to a post, nested ones included',
+			action: 'Get comments',
+		},
+		{
+			name: 'Post',
+			value: 'bluesky.post',
+			description: 'Exact likes, replies, reposts and quotes',
+			action: 'Get post',
+		},
+		{
+			name: 'Post Search',
+			value: 'bluesky.search_posts',
+			description: 'Posts by keyword, hashtag, author or link',
+			action: 'Search posts',
+		},
+		{
+			name: 'Profile',
+			value: 'bluesky.profile',
+			description: 'Exact follower counts, bio, links and DID',
+			action: 'Get profile',
+		},
+		{
+			name: 'User Posts',
+			value: 'bluesky.posts',
+			description: 'Posts and reposts with exact counts',
+			action: 'Get user posts',
+		},
+	],
+	default: 'bluesky.comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Replies to a post, nested ones included. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/comments/',

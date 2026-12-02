@@ -57,6 +57,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'kwai.posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['kwai'],
+		},
+	},
+	options: [
+		{
+			name: 'Post',
+			value: 'kwai.post',
+			description: 'Short video file with exact views and likes',
+			action: 'Get post',
+		},
+		{
+			name: 'Profile',
+			value: 'kwai.profile',
+			description: 'Exact follower, like and post counts, and bio',
+			action: 'Get profile',
+		},
+		{
+			name: 'User Posts',
+			value: 'kwai.posts',
+			description: 'User videos with exact views, likes and shares',
+			action: 'Get user posts',
+		},
+	],
+	default: 'kwai.post',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Short video file with exact views and likes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/post/',

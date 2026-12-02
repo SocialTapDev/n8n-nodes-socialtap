@@ -51,6 +51,33 @@ export const triggerOperation: INodeProperties = {
 	default: 'googlemaps.place_reviews',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['googlemaps'],
+		},
+	},
+	options: [
+		{
+			name: 'Place',
+			value: 'googlemaps.place',
+			description: 'Business details, rating, hours and star counts',
+			action: 'Get place',
+		},
+		{
+			name: 'Reviews',
+			value: 'googlemaps.place_reviews',
+			description: 'Place reviews with exact dates, photos and replies',
+			action: 'Get reviews',
+		},
+	],
+	default: 'googlemaps.place',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Business details, rating, hours and star counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place/',

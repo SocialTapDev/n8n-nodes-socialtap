@@ -351,6 +351,201 @@ export const triggerOperation: INodeProperties = {
 	default: 'tiktok.replies',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['tiktok'],
+		},
+	},
+	options: [
+		{
+			name: 'Audience',
+			value: 'tiktok.audience',
+			description: 'Audience countries of an account, from its followers',
+			action: 'Get audience',
+		},
+		{
+			name: 'Comment',
+			value: 'tiktok.comment',
+			description: 'Comment or reply with its likes and author',
+			action: 'Get comment',
+		},
+		{
+			name: 'Comment Replies',
+			value: 'tiktok.replies',
+			description: 'Thread under a comment, with likes and authors',
+			action: 'Get comment replies',
+		},
+		{
+			name: 'Comments',
+			value: 'tiktok.comments',
+			description: 'Top-level comments with exact like and reply counts',
+			action: 'Get comments',
+		},
+		{
+			name: 'Effect',
+			value: 'tiktok.effect',
+			description: 'Effect or filter with exact post and view counts',
+			action: 'Get effect',
+		},
+		{
+			name: 'Effect Posts',
+			value: 'tiktok.effect_posts',
+			description: 'Videos and photo posts made with an effect',
+			action: 'Get effect posts',
+		},
+		{
+			name: 'Engagement',
+			value: 'tiktok.engagement',
+			description: 'Engagement rate, views per post and posting cadence',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Followers',
+			value: 'tiktok.followers',
+			description: 'Followers of an account with exact counts, newest first',
+			action: 'Get followers',
+		},
+		{
+			name: 'Following',
+			value: 'tiktok.following',
+			description: 'Accounts an account follows, with exact counts',
+			action: 'Get following',
+		},
+		{
+			name: 'Hashtag',
+			value: 'tiktok.hashtag',
+			description: 'Exact post and view counts',
+			action: 'Get hashtag',
+		},
+		{
+			name: 'Hashtag Posts',
+			value: 'tiktok.hashtag_posts',
+			description: 'Top videos and photo posts under a hashtag',
+			action: 'Get hashtag posts',
+		},
+		{
+			name: 'Hashtag Search',
+			value: 'tiktok.search_hashtags',
+			description: 'Hashtags for a keyword, topic or niche',
+			action: 'Search web results',
+		},
+		{
+			name: 'Liked Posts',
+			value: 'tiktok.liked_posts',
+			description: 'What an account liked, most recent like first',
+			action: 'Get liked posts',
+		},
+		{
+			name: 'Live',
+			value: 'tiktok.live',
+			description: 'On-air status, viewer count and stream links',
+			action: 'Get live',
+		},
+		{
+			name: 'Place Posts',
+			value: 'tiktok.place_posts',
+			description: 'Videos and photo posts tagged at a place',
+			action: 'Get place posts',
+		},
+		{
+			name: 'Playlist Posts',
+			value: 'tiktok.playlist_posts',
+			description: 'Videos in a playlist or collection, in its order',
+			action: 'Get playlist posts',
+		},
+		{
+			name: 'Playlists',
+			value: 'tiktok.playlists',
+			description: 'Account playlists and public collections',
+			action: 'Get playlists',
+		},
+		{
+			name: 'Post',
+			value: 'tiktok.post',
+			description: 'Video or photo post with views, likes and media',
+			action: 'Get post',
+		},
+		{
+			name: 'Posts',
+			value: 'tiktok.posts',
+			description: 'Account videos and photo posts, newest first',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'tiktok.profile',
+			description: 'Exact follower and like counts, bio and country',
+			action: 'Get profile',
+		},
+		{
+			name: 'Search',
+			value: 'tiktok.search_posts',
+			description: 'Videos for a keyword, by country',
+			action: 'Search posts',
+		},
+		{
+			name: 'Search Suggestions',
+			value: 'tiktok.search_suggestions',
+			description: 'Search box autocomplete for a partial query',
+			action: 'Search suggestions',
+		},
+		{
+			name: 'Sound',
+			value: 'tiktok.sound',
+			description: 'Sound or song with its artists and post count',
+			action: 'Get sound',
+		},
+		{
+			name: 'Sound Posts',
+			value: 'tiktok.sound_posts',
+			description: 'Videos and photo posts that use a sound',
+			action: 'Get sound posts',
+		},
+		{
+			name: 'Sound Search',
+			value: 'tiktok.search_sounds',
+			description: 'Sounds and songs by title, artist or keyword',
+			action: 'Search web results',
+		},
+		{
+			name: 'Top Search',
+			value: 'tiktok.search_top',
+			description: 'Accounts, videos, hashtags and sounds in one search',
+			action: 'Search web results',
+		},
+		{
+			name: 'Top Videos',
+			value: 'tiktok.top_posts',
+			description: 'Ranked by country, period and metric',
+			action: 'Get top videos',
+		},
+		{
+			name: 'Trending Hashtags',
+			value: 'tiktok.trending_hashtags',
+			description: 'Ranked by country, period and industry',
+			action: 'Get trending hashtags',
+		},
+		{
+			name: 'Trending Videos',
+			value: 'tiktok.trending_posts',
+			description: 'What the explore page shows now, by topic',
+			action: 'Get trending videos',
+		},
+		{
+			name: 'User Search',
+			value: 'tiktok.search_profiles',
+			description: 'Accounts by keyword, niche or place',
+			action: 'Search web results',
+		},
+	],
+	default: 'tiktok.audience',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Audience countries of an account, from its followers. Price: 5 credits per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/audience/',

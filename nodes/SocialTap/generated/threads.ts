@@ -93,6 +93,57 @@ export const triggerOperation: INodeProperties = {
 	default: 'threads.comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['threads'],
+		},
+	},
+	options: [
+		{
+			name: 'Comments',
+			value: 'threads.comments',
+			description: 'Replies to a public post, newest first',
+			action: 'Get comments',
+		},
+		{
+			name: 'Post',
+			value: 'threads.post',
+			description: 'Post or reply with exact likes and reposts',
+			action: 'Get post',
+		},
+		{
+			name: 'Posts',
+			value: 'threads.posts',
+			description: 'Pinned first, with exact likes, replies and reposts',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'threads.profile',
+			description: 'Exact follower count, bio and bio links',
+			action: 'Get profile',
+		},
+		{
+			name: 'Search',
+			value: 'threads.search_posts',
+			description: 'Public posts by keyword, best match or newest',
+			action: 'Search posts',
+		},
+		{
+			name: 'User Search',
+			value: 'threads.search_profiles',
+			description: 'Accounts by name or username, with bios',
+			action: 'Search profiles',
+		},
+	],
+	default: 'threads.comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Replies to a public post, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/comments/',

@@ -87,6 +87,51 @@ export const triggerOperation: INodeProperties = {
 	default: 'facebook.ads',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['facebook-ad-library'],
+		},
+	},
+	options: [
+		{
+			name: 'Ad',
+			value: 'facebook.ad',
+			description: 'Creatives, run dates, placements and EU reach',
+			action: 'Get ad',
+		},
+		{
+			name: 'Advertiser',
+			value: 'facebook.advertiser',
+			description: 'Advertiser profile and linked Instagram',
+			action: 'Get advertiser',
+		},
+		{
+			name: 'Advertiser Ads',
+			value: 'facebook.ads',
+			description: 'Active and past ads of one Page',
+			action: 'Get advertiser ads',
+		},
+		{
+			name: 'Advertiser Search',
+			value: 'facebook.search_advertisers',
+			description: 'Advertisers by name, with Page IDs',
+			action: 'Search advertisers',
+		},
+		{
+			name: 'Search',
+			value: 'facebook.search_ads',
+			description: 'Ads by keyword, with creatives and run dates',
+			action: 'Search ads',
+		},
+	],
+	default: 'facebook.ad',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Creatives, run dates, placements and EU reach. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ad/',

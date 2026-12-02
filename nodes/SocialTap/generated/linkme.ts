@@ -24,6 +24,27 @@ export const operation: INodeProperties = {
 	default: 'linkme.profile',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['linkme'],
+		},
+	},
+	options: [
+		{
+			name: 'Profile',
+			value: 'linkme.profile',
+			description: 'Total followers, social handles and every link',
+			action: 'Get profile',
+		},
+	],
+	default: 'linkme.profile',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Total followers, social handles and every link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkme/profile/',

@@ -189,6 +189,117 @@ export const triggerOperation: INodeProperties = {
 	default: 'x.comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['x'],
+		},
+	},
+	options: [
+		{
+			name: 'Comments',
+			value: 'x.comments',
+			description: 'Top replies to a post, with exact counts',
+			action: 'Get comments',
+		},
+		{
+			name: 'Community',
+			value: 'x.community',
+			description: 'Rules, admin and exact member count',
+			action: 'Get community',
+		},
+		{
+			name: 'Community Posts',
+			value: 'x.community_posts',
+			description: 'Top posts and media with exact counts',
+			action: 'Get community posts',
+		},
+		{
+			name: 'Community Search',
+			value: 'x.search_communities',
+			description: 'Communities by topic, niche or name',
+			action: 'Search web results',
+		},
+		{
+			name: 'Engagement',
+			value: 'x.engagement',
+			description: 'Engagement rate, views per post and posting cadence',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Friendship',
+			value: 'x.friendship',
+			description: 'Does one account follow another, and back',
+			action: 'Get friendship',
+		},
+		{
+			name: 'Hashtag Search',
+			value: 'x.search_hashtags',
+			description: 'Hashtags related to a keyword or topic',
+			action: 'Search web results',
+		},
+		{
+			name: 'List',
+			value: 'x.list',
+			description: 'List name, owner, exact member and follower counts',
+			action: 'Get list',
+		},
+		{
+			name: 'List Followers',
+			value: 'x.list_followers',
+			description: 'Accounts that follow an X List, as full profiles',
+			action: 'Get list followers',
+		},
+		{
+			name: 'Mentions',
+			value: 'x.profile_mentions',
+			description: 'Posts by others that @mention an account',
+			action: 'Get mentions',
+		},
+		{
+			name: 'Post',
+			value: 'x.post',
+			description: 'Full text, media and exact view counts',
+			action: 'Get post',
+		},
+		{
+			name: 'Post Search',
+			value: 'x.search_posts',
+			description: 'Posts by keyword, hashtag or @mention',
+			action: 'Search web results',
+		},
+		{
+			name: 'Profile',
+			value: 'x.profile',
+			description: 'Exact follower counts, bio and verification',
+			action: 'Get profile',
+		},
+		{
+			name: 'Spaces',
+			value: 'x.space',
+			description: 'Live audio room with host, listeners and replay',
+			action: 'Get spaces',
+		},
+		{
+			name: 'User Posts',
+			value: 'x.posts',
+			description: 'Latest or most liked posts with exact counts',
+			action: 'Get user posts',
+		},
+		{
+			name: 'User Search',
+			value: 'x.search_profiles',
+			description: 'Accounts by name, keyword, niche or place',
+			action: 'Search web results',
+		},
+	],
+	default: 'x.comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Top replies to a post, with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/comments/',

@@ -75,6 +75,45 @@ export const triggerOperation: INodeProperties = {
 	default: 'facebook.place_events',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['facebook-events'],
+		},
+	},
+	options: [
+		{
+			name: 'City Events',
+			value: 'facebook.place_events',
+			description: 'By date window, with going and interested counts',
+			action: 'Get city events',
+		},
+		{
+			name: 'Event',
+			value: 'facebook.event',
+			description: 'Date, venue, hosts and exact RSVP counts',
+			action: 'Get event',
+		},
+		{
+			name: 'Event Search',
+			value: 'facebook.search_events',
+			description: 'Events by keyword, anywhere or in one city',
+			action: 'Search events',
+		},
+		{
+			name: 'Page Events',
+			value: 'facebook.events',
+			description: 'Upcoming and past events a Page or person hosts',
+			action: 'Get page events',
+		},
+	],
+	default: 'facebook.place_events',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Date, venue, hosts and exact RSVP counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/event/',

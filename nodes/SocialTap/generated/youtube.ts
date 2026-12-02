@@ -249,6 +249,135 @@ export const triggerOperation: INodeProperties = {
 	default: 'youtube.playlists',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['youtube'],
+		},
+	},
+	options: [
+		{
+			name: 'Channel',
+			value: 'youtube.profile',
+			description: 'Subscribers, exact view counts and social links',
+			action: 'Get channel',
+		},
+		{
+			name: 'Channel Playlists',
+			value: 'youtube.playlists',
+			description: 'Playlists, podcasts and shows of a channel',
+			action: 'Get channel playlists',
+		},
+		{
+			name: 'Channel Search',
+			value: 'youtube.search_profiles',
+			description: 'Channels by keyword, with subscribers and handles',
+			action: 'Search profiles',
+		},
+		{
+			name: 'Channel Videos',
+			value: 'youtube.posts',
+			description: 'Videos, shorts and live streams of a channel',
+			action: 'Get channel videos',
+		},
+		{
+			name: 'Comment Replies',
+			value: 'youtube.replies',
+			description: 'Replies under a comment, with likes and authors',
+			action: 'Get comment replies',
+		},
+		{
+			name: 'Comments',
+			value: 'youtube.comments',
+			description: 'Newest or top first, with likes and reply counts',
+			action: 'Get comments',
+		},
+		{
+			name: 'Community Posts',
+			value: 'youtube.channel_posts',
+			description: 'Community posts of a channel: text, images, polls',
+			action: 'Get community posts',
+		},
+		{
+			name: 'Engagement',
+			value: 'youtube.engagement',
+			description: 'Views per upload, cadence and outlier videos',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Hashtag Videos',
+			value: 'youtube.hashtag_posts',
+			description: 'Videos and shorts under a hashtag with exact views',
+			action: 'Get hashtag videos',
+		},
+		{
+			name: 'Playlist',
+			value: 'youtube.playlist',
+			description: 'Owner, video count and exact views of any playlist',
+			action: 'Get playlist',
+		},
+		{
+			name: 'Playlist Search',
+			value: 'youtube.search_playlists',
+			description: 'Playlists, podcasts and courses by keyword',
+			action: 'Search playlists',
+		},
+		{
+			name: 'Playlist Videos',
+			value: 'youtube.playlist_posts',
+			description: 'Videos of any playlist with channel and views',
+			action: 'Get playlist videos',
+		},
+		{
+			name: 'Related Videos',
+			value: 'youtube.post_related_posts',
+			description: 'Videos YouTube recommends next, with views',
+			action: 'Get related videos',
+		},
+		{
+			name: 'Search',
+			value: 'youtube.search_posts',
+			description: 'Videos, shorts and live streams by keyword',
+			action: 'Search posts',
+		},
+		{
+			name: 'Search Suggestions',
+			value: 'youtube.search_suggestions',
+			description: 'Search box autocomplete for a partial query',
+			action: 'Search suggestions',
+		},
+		{
+			name: 'Sound Shorts',
+			value: 'youtube.sound_posts',
+			description: 'Shorts that use a sound, with views and channels',
+			action: 'Get sound shorts',
+		},
+		{
+			name: 'Trending Shorts',
+			value: 'youtube.trending_posts',
+			description: 'The Shorts feed a new visitor sees, by country',
+			action: 'Get trending shorts',
+		},
+		{
+			name: 'Trending Videos',
+			value: 'youtube.top_posts',
+			description: 'Trending and top music videos by country',
+			action: 'Get trending videos',
+		},
+		{
+			name: 'Video',
+			value: 'youtube.post',
+			description: 'Video, short or community post with exact counts',
+			action: 'Get video',
+		},
+	],
+	default: 'youtube.profile',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Community posts of a channel: text, images, polls. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/channel-posts/',

@@ -123,6 +123,81 @@ export const triggerOperation: INodeProperties = {
 	default: 'pinterest.board_pins',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['pinterest'],
+		},
+	},
+	options: [
+		{
+			name: 'Board',
+			value: 'pinterest.board',
+			description: 'Board with exact pins, followers and collaborators',
+			action: 'Get board',
+		},
+		{
+			name: 'Board Pins',
+			value: 'pinterest.board_pins',
+			description: 'Pins saved to a board, page by page',
+			action: 'Get board pins',
+		},
+		{
+			name: 'Boards',
+			value: 'pinterest.boards',
+			description: 'Account\'s boards with pin counts, covers and links',
+			action: 'Get boards',
+		},
+		{
+			name: 'Pin',
+			value: 'pinterest.pin',
+			description: 'Pin with saves, reactions, media and its link',
+			action: 'Get pin',
+		},
+		{
+			name: 'Profile',
+			value: 'pinterest.profile',
+			description: 'Exact followers, pins, boards and monthly views',
+			action: 'Get profile',
+		},
+		{
+			name: 'Profile Pins',
+			value: 'pinterest.pins',
+			description: 'Every pin an account saved or created, page by page',
+			action: 'Get profile pins',
+		},
+		{
+			name: 'Search',
+			value: 'pinterest.search_pins',
+			description: 'Pins matching a keyword, with pictures and pinners',
+			action: 'Search pins',
+		},
+		{
+			name: 'Topic',
+			value: 'pinterest.topic',
+			description: 'Ideas page with related topics and search count',
+			action: 'Get topic',
+		},
+		{
+			name: 'Trends',
+			value: 'pinterest.top_trends',
+			description: 'Top, rising and seasonal searches by country',
+			action: 'Get trends',
+		},
+		{
+			name: 'URL Save Count',
+			value: 'pinterest.web_page',
+			description: 'Exact Pinterest saves of any web page\'s link',
+			action: 'Get URL save count',
+		},
+	],
+	default: 'pinterest.board',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Board with exact pins, followers and collaborators. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pinterest/board/',

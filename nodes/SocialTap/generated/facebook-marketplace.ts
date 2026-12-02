@@ -63,6 +63,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'facebook.search_places',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['facebook-marketplace'],
+		},
+	},
+	options: [
+		{
+			name: 'Listing',
+			value: 'facebook.listing',
+			description: 'Item for sale with price, photos and seller',
+			action: 'Get listing',
+		},
+		{
+			name: 'Location Search',
+			value: 'facebook.search_places',
+			description: 'Location IDs for a city or postal code',
+			action: 'Search places',
+		},
+		{
+			name: 'Search',
+			value: 'facebook.search_listings',
+			description: 'Listings by keyword and location, with prices',
+			action: 'Search listings',
+		},
+	],
+	default: 'facebook.listing',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Item for sale with price, photos and seller. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/listing/',

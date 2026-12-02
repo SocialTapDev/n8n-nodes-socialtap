@@ -159,6 +159,93 @@ export const triggerOperation: INodeProperties = {
 	default: 'reddit.search_comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['reddit'],
+		},
+	},
+	options: [
+		{
+			name: 'Comment Search',
+			value: 'reddit.search_comments',
+			description: 'Comments by keyword, sitewide or in a subreddit',
+			action: 'Search comments',
+		},
+		{
+			name: 'Comments',
+			value: 'reddit.comments',
+			description: 'Post comments and replies, in thread order',
+			action: 'Get comments',
+		},
+		{
+			name: 'Engagement',
+			value: 'reddit.engagement',
+			description: 'Upvotes per post, posting cadence and top posts',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Post',
+			value: 'reddit.post',
+			description: 'Upvotes, comment count, media and flair',
+			action: 'Get post',
+		},
+		{
+			name: 'Profile',
+			value: 'reddit.profile',
+			description: 'Karma, cake day, trophies and moderated subreddits',
+			action: 'Get profile',
+		},
+		{
+			name: 'Search',
+			value: 'reddit.search_posts',
+			description: 'Posts by keyword, with Reddit\'s search operators',
+			action: 'Search posts',
+		},
+		{
+			name: 'Subreddit',
+			value: 'reddit.subreddit',
+			description: 'Rules, description and weekly visitors',
+			action: 'Get subreddit',
+		},
+		{
+			name: 'Subreddit Posts',
+			value: 'reddit.subreddit_posts',
+			description: 'Hot, New, Top or Rising, with exact scores',
+			action: 'Get subreddit posts',
+		},
+		{
+			name: 'Subreddit Search',
+			value: 'reddit.search_subreddits',
+			description: 'Subreddits by keyword, with weekly visitors',
+			action: 'Search subreddits',
+		},
+		{
+			name: 'User Comments',
+			value: 'reddit.profile_comments',
+			description: 'Comment history of a user, sorted New or Top',
+			action: 'Get user comments',
+		},
+		{
+			name: 'User Posts',
+			value: 'reddit.posts',
+			description: 'Submissions sorted New, Top or Hot, with scores',
+			action: 'Get user posts',
+		},
+		{
+			name: 'User Search',
+			value: 'reddit.search_profiles',
+			description: 'Users by name, with karma and avatar',
+			action: 'Search profiles',
+		},
+	],
+	default: 'reddit.search_comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Post comments and replies, in thread order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/comments/',

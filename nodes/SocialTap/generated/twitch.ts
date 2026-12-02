@@ -75,6 +75,45 @@ export const triggerOperation: INodeProperties = {
 	default: 'twitch.schedule',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['twitch'],
+		},
+	},
+	options: [
+		{
+			name: 'Profile',
+			value: 'twitch.profile',
+			description: 'Channel with exact followers and live status',
+			action: 'Get profile',
+		},
+		{
+			name: 'Schedule',
+			value: 'twitch.schedule',
+			description: 'Upcoming streams a channel has announced',
+			action: 'Get schedule',
+		},
+		{
+			name: 'Video and Clip',
+			value: 'twitch.video',
+			description: 'Video or clip with exact views and its video files',
+			action: 'Get video and clip',
+		},
+		{
+			name: 'Videos',
+			value: 'twitch.videos',
+			description: 'Past broadcasts, highlights and uploads of a channel',
+			action: 'Get videos',
+		},
+	],
+	default: 'twitch.profile',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Channel with exact followers and live status. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/profile/',

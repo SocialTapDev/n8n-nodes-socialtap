@@ -63,6 +63,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'tiktok.search_ads',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['tiktok-ad-library'],
+		},
+	},
+	options: [
+		{
+			name: 'Ad',
+			value: 'tiktok.ad',
+			description: 'Targeting, reach by country and takedowns',
+			action: 'Get ad',
+		},
+		{
+			name: 'Search',
+			value: 'tiktok.search_ads',
+			description: 'Ads by keyword or advertiser, with reach',
+			action: 'Search ads',
+		},
+		{
+			name: 'Top Ads',
+			value: 'tiktok.top_ads',
+			description: 'Best-performing ads by country, period and industry',
+			action: 'Get top ads',
+		},
+	],
+	default: 'tiktok.ad',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Targeting, reach by country and takedowns. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/ad/',

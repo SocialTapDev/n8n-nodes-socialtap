@@ -135,6 +135,81 @@ export const triggerOperation: INodeProperties = {
 	default: 'amazon.top_products',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['amazon'],
+		},
+	},
+	options: [
+		{
+			name: 'Best Sellers',
+			value: 'amazon.top_products',
+			description: 'Top 100 products of any category, ranked',
+			action: 'Get best sellers',
+		},
+		{
+			name: 'Deals',
+			value: 'amazon.deal_products',
+			description: 'Today\'s Deals with deal price, badge and end time',
+			action: 'Get deals',
+		},
+		{
+			name: 'Offers',
+			value: 'amazon.offers',
+			description: 'Every seller\'s price, condition and delivery for an ASIN',
+			action: 'Get offers',
+		},
+		{
+			name: 'Product',
+			value: 'amazon.product',
+			description: 'Price, rating, monthly sales and specs by ASIN',
+			action: 'Get product',
+		},
+		{
+			name: 'Product Search',
+			value: 'amazon.search_products',
+			description: 'Products by keyword with price, rating and sales',
+			action: 'Search products',
+		},
+		{
+			name: 'Reviews',
+			value: 'amazon.reviews',
+			description: 'Top customer reviews of a product, by marketplace',
+			action: 'Get reviews',
+		},
+		{
+			name: 'Seller',
+			value: 'amazon.seller',
+			description: 'Seller ratings, feedback counts and business details',
+			action: 'Get seller',
+		},
+		{
+			name: 'Shop',
+			value: 'amazon.shop',
+			description: 'Influencer storefront profiles, curations and picks',
+			action: 'Get shop',
+		},
+		{
+			name: 'Shop Lists',
+			value: 'amazon.shop_lists',
+			description: 'Influencer idea lists with product counts and products',
+			action: 'Get shop lists',
+		},
+		{
+			name: 'Shop Posts',
+			value: 'amazon.shop_posts',
+			description: 'Storefront videos and photos with tagged products',
+			action: 'Get shop posts',
+		},
+	],
+	default: 'amazon.top_products',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Today\'s Deals with deal price, badge and end time. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/deal-products/',

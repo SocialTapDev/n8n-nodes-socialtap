@@ -57,6 +57,39 @@ export const triggerOperation: INodeProperties = {
 	default: 'truthsocial.posts',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['truthsocial'],
+		},
+	},
+	options: [
+		{
+			name: 'Post',
+			value: 'truthsocial.post',
+			description: 'Truth or ReTruth with exact reply and like counts',
+			action: 'Get post',
+		},
+		{
+			name: 'Posts',
+			value: 'truthsocial.posts',
+			description: 'Truths and ReTruths of any account, newest first',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'truthsocial.profile',
+			description: 'Exact follower counts, bio, links and join date',
+			action: 'Get profile',
+		},
+	],
+	default: 'truthsocial.post',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Truth or ReTruth with exact reply and like counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/post/',

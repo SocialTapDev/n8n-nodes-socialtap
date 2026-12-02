@@ -147,6 +147,87 @@ export const triggerOperation: INodeProperties = {
 	default: 'hackernews.search_comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['hackernews'],
+		},
+	},
+	options: [
+		{
+			name: 'Comment',
+			value: 'hackernews.comment',
+			description: 'One comment with its story, parent and thread depth',
+			action: 'Get comment',
+		},
+		{
+			name: 'Comment Search',
+			value: 'hackernews.search_comments',
+			description: 'Comments by keyword, ranked or newest first',
+			action: 'Search comments',
+		},
+		{
+			name: 'Comments',
+			value: 'hackernews.comments',
+			description: 'Comments and replies on a story, in thread order',
+			action: 'Get comments',
+		},
+		{
+			name: 'Feed',
+			value: 'hackernews.feed_stories',
+			description: 'Front page, new, best, Ask HN, Show HN and jobs',
+			action: 'Get feed',
+		},
+		{
+			name: 'Search',
+			value: 'hackernews.search_stories',
+			description: 'Stories by keyword, ranked or newest first',
+			action: 'Search stories',
+		},
+		{
+			name: 'Story',
+			value: 'hackernews.story',
+			description: 'Story, job or poll with exact points and comment count',
+			action: 'Get story',
+		},
+		{
+			name: 'User',
+			value: 'hackernews.user',
+			description: 'Exact karma, about text and submission count',
+			action: 'Get user',
+		},
+		{
+			name: 'User Comments',
+			value: 'hackernews.user_comments',
+			description: 'Every comment a user wrote, newest first',
+			action: 'Get user comments',
+		},
+		{
+			name: 'User Favorites',
+			value: 'hackernews.user_favorites',
+			description: 'Stories a user saved, with points and comments',
+			action: 'Get user favorites',
+		},
+		{
+			name: 'User Stories',
+			value: 'hackernews.user_stories',
+			description: 'Every story a user posted, newest first',
+			action: 'Get user stories',
+		},
+		{
+			name: 'Who Is Hiring',
+			value: 'hackernews.whoishiring_jobs',
+			description: 'Jobs from a month\'s Who is hiring thread',
+			action: 'Get who is hiring',
+		},
+	],
+	default: 'hackernews.comment',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'One comment with its story, parent and thread depth. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/comment/',

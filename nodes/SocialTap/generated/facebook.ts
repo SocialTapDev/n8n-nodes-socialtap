@@ -171,6 +171,99 @@ export const triggerOperation: INodeProperties = {
 	default: 'facebook.replies',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['facebook'],
+		},
+	},
+	options: [
+		{
+			name: 'Comment Replies',
+			value: 'facebook.replies',
+			description: 'Thread under a comment, both levels',
+			action: 'Get comment replies',
+		},
+		{
+			name: 'Comments',
+			value: 'facebook.comments',
+			description: 'Top-level, with exact reactions and reply counts',
+			action: 'Get comments',
+		},
+		{
+			name: 'Engagement',
+			value: 'facebook.engagement',
+			description: 'Engagement rate, cadence and top posts',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Group',
+			value: 'facebook.group',
+			description: 'Member count, rules, admins and activity',
+			action: 'Get group',
+		},
+		{
+			name: 'Group Posts',
+			value: 'facebook.group_posts',
+			description: 'Public group posts with exact counts',
+			action: 'Get group posts',
+		},
+		{
+			name: 'Group Search',
+			value: 'facebook.search_groups',
+			description: 'Groups by topic, place or name',
+			action: 'Search web results',
+		},
+		{
+			name: 'Page and People Search',
+			value: 'facebook.search_profiles',
+			description: 'Pages and people by name, niche or place',
+			action: 'Search web results',
+		},
+		{
+			name: 'Post',
+			value: 'facebook.post',
+			description: 'Post, photo, video or reel with exact counts',
+			action: 'Get post',
+		},
+		{
+			name: 'Post Search',
+			value: 'facebook.search_posts',
+			description: 'Public posts and videos by keyword',
+			action: 'Search web results',
+		},
+		{
+			name: 'Profile',
+			value: 'facebook.profile',
+			description: 'Exact follower count, contact info and hours',
+			action: 'Get profile',
+		},
+		{
+			name: 'Profile Photos',
+			value: 'facebook.photos',
+			description: 'Full-size photos, uploaded or tagged',
+			action: 'Get profile photos',
+		},
+		{
+			name: 'Profile Posts',
+			value: 'facebook.posts',
+			description: 'Newest first, with exact reactions and shares',
+			action: 'Get profile posts',
+		},
+		{
+			name: 'Reels',
+			value: 'facebook.reels',
+			description: 'Newest first, with views and video files',
+			action: 'Get reels',
+		},
+	],
+	default: 'facebook.replies',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Top-level, with exact reactions and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/comments/',

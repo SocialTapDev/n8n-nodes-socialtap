@@ -231,6 +231,129 @@ export const triggerOperation: INodeProperties = {
 	default: 'linkedin.comments',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['linkedin'],
+		},
+	},
+	options: [
+		{
+			name: 'Comments',
+			value: 'linkedin.comments',
+			description: 'Comments and replies on a post or article',
+			action: 'Get comments',
+		},
+		{
+			name: 'Company and People Search',
+			value: 'linkedin.search_profiles',
+			description: 'Companies, schools and people by keyword',
+			action: 'Search web results',
+		},
+		{
+			name: 'Company Jobs',
+			value: 'linkedin.jobs',
+			description: 'A company\'s open jobs on LinkedIn',
+			action: 'Get company jobs',
+		},
+		{
+			name: 'Employees',
+			value: 'linkedin.employees',
+			description: 'People who work at a company, with their headlines',
+			action: 'Get employees',
+		},
+		{
+			name: 'Engagement',
+			value: 'linkedin.engagement',
+			description: 'Engagement rate, cadence and top posts',
+			action: 'Get engagement',
+		},
+		{
+			name: 'Following',
+			value: 'linkedin.following',
+			description: 'Companies, schools, Top Voices a member follows',
+			action: 'Get following',
+		},
+		{
+			name: 'Job',
+			value: 'linkedin.job',
+			description: 'Job posting with pay, applicants and hiring team',
+			action: 'Get job',
+		},
+		{
+			name: 'Job Search',
+			value: 'linkedin.search_jobs',
+			description: 'Job listings by keyword, place, company and date',
+			action: 'Search jobs',
+		},
+		{
+			name: 'Post',
+			value: 'linkedin.post',
+			description: 'Post or article with exact reactions and comments',
+			action: 'Get post',
+		},
+		{
+			name: 'Post Reactions',
+			value: 'linkedin.post_reactions',
+			description: 'Who reacted to a post, and how',
+			action: 'Get post reactions',
+		},
+		{
+			name: 'Post Search',
+			value: 'linkedin.search_posts',
+			description: 'Public posts by keyword or hashtag',
+			action: 'Search web results',
+		},
+		{
+			name: 'Posts',
+			value: 'linkedin.posts',
+			description: 'A company\'s or a person\'s posts, newest first',
+			action: 'Get posts',
+		},
+		{
+			name: 'Profile',
+			value: 'linkedin.profile',
+			description: 'Company size and industry, or a member\'s career',
+			action: 'Get profile',
+		},
+		{
+			name: 'Profile Comments',
+			value: 'linkedin.profile_comments',
+			description: 'Comments a member wrote, with the post each is on',
+			action: 'Get profile comments',
+		},
+		{
+			name: 'Profile Groups',
+			value: 'linkedin.profile_groups',
+			description: 'Groups a member joined, with exact member counts',
+			action: 'Get profile groups',
+		},
+		{
+			name: 'Reactions',
+			value: 'linkedin.liked_posts',
+			description: 'Posts a member liked or reacted to, latest first',
+			action: 'Get reactions',
+		},
+		{
+			name: 'Reposts',
+			value: 'linkedin.post_reposts',
+			description: 'Who reposted a post, with their commentary',
+			action: 'Get reposts',
+		},
+		{
+			name: 'Similar Jobs',
+			value: 'linkedin.job_related_jobs',
+			description: 'Similar and also-viewed jobs for any job posting',
+			action: 'Get similar jobs',
+		},
+	],
+	default: 'linkedin.comments',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Comments and replies on a post or article. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/comments/',

@@ -75,6 +75,45 @@ export const triggerOperation: INodeProperties = {
 	default: 'tiktokshop.reviews',
 };
 
+export const monitorOperation: INodeProperties = {
+	displayName: 'Operation',
+	name: 'operation',
+	type: 'options',
+	noDataExpression: true,
+	displayOptions: {
+		show: {
+			resource: ['tiktokshop'],
+		},
+	},
+	options: [
+		{
+			name: 'Product',
+			value: 'tiktokshop.product',
+			description: 'Price, variants, stock and units sold',
+			action: 'Get product',
+		},
+		{
+			name: 'Reviews',
+			value: 'tiktokshop.reviews',
+			description: 'Star ratings, text and photos for a product',
+			action: 'Get reviews',
+		},
+		{
+			name: 'Search',
+			value: 'tiktokshop.search_products',
+			description: 'Products by keyword, with price and units sold',
+			action: 'Search products',
+		},
+		{
+			name: 'Store Products',
+			value: 'tiktokshop.products',
+			description: 'Products a store sells, best sellers first',
+			action: 'Get store products',
+		},
+	],
+	default: 'tiktokshop.product',
+};
+
 export const fields: INodeProperties[] = [
 	{
 		displayName: 'Price, variants, stock and units sold. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/product/',

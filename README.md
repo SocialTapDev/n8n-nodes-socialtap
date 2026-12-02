@@ -5,6 +5,7 @@ The [SocialTap](https://socialtap.dev/?ref=n8n) node for [n8n](https://n8n.io): 
 
 - **SocialTap** node: 313 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
 - **SocialTap Trigger** node: polls any list (an account's posts, a post's comments, a search) and starts the workflow for each new item.
+- **SocialTap Monitor Trigger** node: starts the workflow as soon as a SocialTap monitor finds a new item in a list or a change to a field you watch (a follower count, a view count). Activating the workflow creates the monitor, and deactivating it deletes the monitor.
 
 ## Install
 
@@ -103,4 +104,4 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 Docs: https://socialtap.dev/docs/integrations/. Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.665.57); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.666.59); its source is published here, issues are welcome.
