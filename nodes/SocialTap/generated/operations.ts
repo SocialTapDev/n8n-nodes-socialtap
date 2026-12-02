@@ -999,6 +999,30 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 20,
 		timeoutMs: 60000,
 	},
+	'googlemaps.place': {
+		path: '/v1/googlemaps/place',
+		params: {
+			url: 'url',
+			lang: 'lang',
+			country: 'country',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'googlemaps.place_reviews': {
+		path: '/v1/googlemaps/place_reviews',
+		params: {
+			url: 'url',
+			sort: 'sort',
+			contains: 'contains',
+			topic: 'topic',
+			lang: 'lang',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 5,
+		timeoutMs: 60000,
+	},
 	'hackernews.comment': {
 		path: '/v1/hackernews/comment',
 		params: {

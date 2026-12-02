@@ -13,6 +13,7 @@ import * as facebookMarketplace from './facebook-marketplace';
 import * as fandom from './fandom';
 import * as github from './github';
 import * as googleAdsTransparency from './google-ads-transparency';
+import * as googlemaps from './googlemaps';
 import * as hackernews from './hackernews';
 import * as instagram from './instagram';
 import * as kick from './kick';
@@ -86,6 +87,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Google Ads Transparency Center',
 		value: 'google-ads-transparency',
+	},
+	{
+		name: 'Google Maps',
+		value: 'googlemaps',
 	},
 	{
 		name: 'Hacker News',
@@ -244,6 +249,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'google-ads-transparency',
 	},
 	{
+		name: 'Google Maps',
+		value: 'googlemaps',
+	},
+	{
 		name: 'Hacker News',
 		value: 'hackernews',
 	},
@@ -353,6 +362,8 @@ export const properties: INodeProperties[] = [
 	...github.fields,
 	googleAdsTransparency.operation,
 	...googleAdsTransparency.fields,
+	googlemaps.operation,
+	...googlemaps.fields,
 	hackernews.operation,
 	...hackernews.fields,
 	instagram.operation,
@@ -476,6 +487,7 @@ export const listOperations: string[] = [
 	'google.search_ads',
 	'google.search_advertisers',
 	'google.search_suggestions',
+	'googlemaps.place_reviews',
 	'hackernews.comments',
 	'hackernews.feed_stories',
 	'hackernews.search_comments',
@@ -668,6 +680,8 @@ export const triggerProperties: INodeProperties[] = [
 	...github.fields,
 	googleAdsTransparency.triggerOperation,
 	...googleAdsTransparency.fields,
+	googlemaps.triggerOperation,
+	...googlemaps.fields,
 	hackernews.triggerOperation,
 	...hackernews.fields,
 	instagram.triggerOperation,
