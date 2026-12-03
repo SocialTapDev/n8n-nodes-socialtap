@@ -1732,7 +1732,7 @@ export const OPERATIONS: Record<string, Operation> = {
 			query: 'query',
 			where: 'where',
 		},
-		pageMax: 55,
+		pageMax: 50,
 		timeoutMs: 60000,
 	},
 	'instagram.search_places': {

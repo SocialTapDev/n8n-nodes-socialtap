@@ -71,7 +71,7 @@ export const operation: INodeProperties = {
 		{
 			name: 'Hashtag Search',
 			value: 'instagram.search_hashtags',
-			description: 'Hashtags matching a word, with exact post counts',
+			description: 'Hashtags that contain a word, with their links',
 			action: 'Search hashtags',
 		},
 		{
@@ -230,7 +230,7 @@ export const triggerOperation: INodeProperties = {
 		{
 			name: 'Hashtag Search',
 			value: 'instagram.search_hashtags',
-			description: 'Hashtags matching a word, with exact post counts',
+			description: 'Hashtags that contain a word, with their links',
 			action: 'Search hashtags',
 		},
 		{
@@ -371,7 +371,7 @@ export const monitorOperation: INodeProperties = {
 		{
 			name: 'Hashtag Search',
 			value: 'instagram.search_hashtags',
-			description: 'Hashtags matching a word, with exact post counts',
+			description: 'Hashtags that contain a word, with their links',
 			action: 'Search hashtags',
 		},
 		{
@@ -2244,7 +2244,7 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Hashtags matching a word, with exact post counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-hashtags/',
+		displayName: 'Hashtags that contain a word, with their links. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-hashtags/',
 		name: 'notice',
 		type: 'notice',
 		default: '',
@@ -2260,9 +2260,9 @@ export const fields: INodeProperties[] = [
 		name: 'query',
 		type: 'string',
 		default: '',
-		placeholder: 'e.g. cooking',
+		placeholder: 'e.g. coffee',
 		required: true,
-		description: 'A word or the start of a hashtag, with or without the # (cooking, #sourdough, 料理, ❤). Instagram also returns lookalikes (accents, case, emoji variants) and ignores spaces.',
+		description: 'A word the hashtags\' names contain, with or without the # (coffee, #sourdough, 料理). Case, accents and spaces are ignored: home cooking finds #homecooking.',
 		displayOptions: {
 			show: {
 				resource: ['instagram'],

@@ -151,4 +151,4 @@ When a check finds the change, the **Changes** output gets one item per change: 
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.681.63); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.682.63); its source is published here, issues are welcome.
