@@ -290,6 +290,76 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['spotify'],
+				operation: ['spotify.artist'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Account Kind',
+						value: 'account_kind',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Niches',
+						value: 'niches',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+		],
+	},
+	{
 		displayName: 'Exact followers, owner and last update. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/playlist/',
 		name: 'notice',
 		type: 'notice',
@@ -342,6 +412,142 @@ export const fields: INodeProperties[] = [
 				operation: ['spotify.playlist_tracks'],
 			},
 		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['spotify'],
+				operation: ['spotify.playlist_tracks'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
+		],
 	},
 	{
 		displayName: 'Exact rating, episode count and topics. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/podcast/',
@@ -411,6 +617,120 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+			{
 				displayName: 'Since',
 				name: 'since',
 				type: 'string',
@@ -425,6 +745,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -476,6 +803,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. en',
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks which of a name\'s versions comes back where Spotify holds several (Japanese or Latin letters). Results can reorder a little.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -519,6 +853,54 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Account Kind',
+						value: 'account_kind',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Niches',
+						value: 'niches',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
 				displayName: 'Kind',
 				name: 'kind',
 				type: 'options',
@@ -536,12 +918,26 @@ export const fields: INodeProperties[] = [
 				description: 'Listener: the people, brands and labels that own playlists, matched closely by name. A listener page often holds only a few accounts while next_cursor goes on.',
 			},
 			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+			{
 				displayName: 'Lang',
 				name: 'lang',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks which of a name\'s versions comes back where Spotify holds several (Japanese or Latin letters). Results can reorder a little.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -593,6 +989,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. en',
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks the language of titles and descriptions Spotify holds in several, as on its own lists (Dance Pop Mix, ダンス・ポップMix). A listener\'s playlist stays as written. Results can reorder a little.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -643,6 +1046,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. en',
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks the language of categories Spotify holds in several (True crime, 言語). Results can reorder a little.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -686,6 +1096,113 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
 				displayName: 'Kind',
 				name: 'kind',
 				type: 'options',
@@ -703,12 +1220,26 @@ export const fields: INodeProperties[] = [
 				description: 'Episode: podcast episodes, in the Spotify Podcast Episodes API\'s shape: platform_type episode, the show as author (name and cover only), with description, exact release time, length and preview',
 			},
 			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+			{
 				displayName: 'Lang',
 				name: 'lang',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks which of a name\'s versions comes back where Spotify holds several (Japanese or Latin letters). Results can reorder a little.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -738,5 +1269,134 @@ export const fields: INodeProperties[] = [
 				operation: ['spotify.track'],
 			},
 		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['spotify'],
+				operation: ['spotify.track'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+		],
 	},
 ];

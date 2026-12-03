@@ -252,6 +252,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, JP, IN, … Prices are its own, in its currency. Default: the category link\'s marketplace, else US; another country than the link\'s returns invalid_input.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -301,6 +308,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, JP, IN, … Offers, prices and delivery are that marketplace\'s. Default: the link\'s marketplace, else US.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -395,12 +409,86 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Aspects',
+						value: 'aspects',
+					},
+					{
+						name: 'Authenticity Risk',
+						value: 'authenticity_risk',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers aspects, authenticity_risk, brand_mentions, criteria, entities, image_safety_labels, labels, language, near_duplicate_of, sentiment, topics.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
 				displayName: 'Country',
 				name: 'country',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. GB',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: GB (amazon.co.uk), DE, FR, IT, ES, CA, JP, IN, AU, … Default: the link\'s marketplace, else US.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 			{
 				displayName: 'Since',
@@ -417,6 +505,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -497,6 +592,13 @@ export const fields: INodeProperties[] = [
 				default: 'relevance',
 				description: 'Order of the results. relevance: Amazon\'s Featured order, sponsored results among them. price_asc, price_desc: the lowest or the highest price first. newest: Amazon\'s Newest Arrivals, the most recently listed first. popular: Amazon\'s Best Sellers, the most bought first.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -540,12 +642,67 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Account Kind',
+						value: 'account_kind',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Niches',
+						value: 'niches',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+			},
+			{
 				displayName: 'Country',
 				name: 'country',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, JP, IN, … A seller\'s ratings and details are that marketplace\'s, and another marketplace can have no page for it. Default: the link\'s marketplace, else US.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
 	},
@@ -590,12 +747,67 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Account Kind',
+						value: 'account_kind',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Niches',
+						value: 'niches',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+			},
+			{
 				displayName: 'Country',
 				name: 'country',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, CA, IN, … Amazon shows a creator\'s storefront on other marketplaces too, with their prices. Default: the link\'s marketplace, else US.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
 	},
@@ -647,6 +859,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, CA, IN, … Amazon shows a creator\'s storefront on other marketplaces too, with their prices. Default: the link\'s marketplace, else US.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -690,12 +909,126 @@ export const fields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
 				displayName: 'Country',
 				name: 'country',
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, CA, IN, … Amazon shows a creator\'s storefront on other marketplaces too. Default: the link\'s marketplace, else US.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 			{
 				displayName: 'Type',
@@ -717,6 +1050,13 @@ export const fields: INodeProperties[] = [
 				],
 				default: 'all',
 				description: 'All: every video, then every photo. video: the Videos tab. photo: the Photos tab.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
@@ -796,6 +1136,13 @@ export const fields: INodeProperties[] = [
 				],
 				default: 'best_sellers',
 				description: 'Best_sellers: most sold. new_releases: best-selling new and upcoming products. movers_and_shakers: biggest sales rank gains in a day. most_wished_for: most added to wish lists. gift_ideas: most bought as gifts. Default: the link\'s list, else best_sellers.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},

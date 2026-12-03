@@ -107,6 +107,80 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['linkedin-ad-library'],
+				operation: ['linkedin.ad'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers criteria, entities, format, image_safety_labels, labels, language, near_duplicate_of, topics, video_safety_labels.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+		],
+	},
+	{
 		displayName: 'Ads by keyword, advertiser or payer. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-ads/',
 		name: 'notice',
 		type: 'notice',
@@ -162,6 +236,51 @@ export const fields: INodeProperties[] = [
 				description: 'Only these companies\' ads, for a keyword or payer search: numeric IDs with commas, or a link by ID (linkedin.com/company/1035, the LinkedIn Ad Library Ad API\'s advertiser.URL). The LinkedIn Profile API returns a company\'s ID.',
 			},
 			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers criteria, entities, format, image_safety_labels, labels, language, near_duplicate_of, topics, video_safety_labels.',
+			},
+			{
 				displayName: 'Countries',
 				name: 'countries',
 				type: 'string',
@@ -176,6 +295,20 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. US',
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). Only ads shown in this country. Omit it for every country.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 			{
 				displayName: 'Search By',
@@ -234,6 +367,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC). LinkedIn\'s dates end yesterday or the day before: a later until reads as that day, so the newest ads appear only without since and until. Alone, until starts the window about a year back.',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},

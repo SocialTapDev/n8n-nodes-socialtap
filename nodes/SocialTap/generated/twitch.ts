@@ -143,6 +143,76 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['twitch'],
+				operation: ['twitch.profile'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Account Kind',
+						value: 'account_kind',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Niches',
+						value: 'niches',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+		],
+	},
+	{
 		displayName: 'Upcoming streams a channel has announced. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/schedule/',
 		name: 'notice',
 		type: 'notice',
@@ -168,6 +238,28 @@ export const fields: INodeProperties[] = [
 				operation: ['twitch.schedule'],
 			},
 		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['twitch'],
+				operation: ['twitch.schedule'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
+		],
 	},
 	{
 		displayName: 'Clip transcript with timestamps, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/transcript/',
@@ -209,6 +301,84 @@ export const fields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Segments',
+						value: 'segments',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, brand_safety, criteria, disclosure, entities, labels, language, near_duplicate_of, promotion_type, segments, sentiment, topics.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
 			{
 				displayName: 'Lang',
 				name: 'lang',
@@ -264,6 +434,135 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['twitch'],
+				operation: ['twitch.video'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+		],
+	},
+	{
 		displayName: 'Past broadcasts, highlights and uploads of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/videos/',
 		name: 'notice',
 		type: 'notice',
@@ -303,6 +602,120 @@ export const fields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
 			{
 				displayName: 'Since',
 				name: 'since',
@@ -360,6 +773,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},

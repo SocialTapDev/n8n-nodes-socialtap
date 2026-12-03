@@ -215,6 +215,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -302,6 +309,13 @@ export const fields: INodeProperties[] = [
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -367,6 +381,13 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-08',
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},

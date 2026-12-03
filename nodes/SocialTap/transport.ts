@@ -43,6 +43,12 @@ export function query(param: Param, op: Operation, withOptions: boolean): IDataO
 	const qs: IDataObject = {};
 	const put = (wire: string, value: unknown) => {
 		if (value === undefined || value === null || value === '') return;
+		if (Array.isArray(value)) {
+			// A multi-select (analysis): its values comma-separated, or a JSON array when one holds a comma.
+			if (value.length === 0) return;
+			qs[wire] = value.every((v) => typeof v === 'string' && !v.includes(',')) ? value.join(',') : JSON.stringify(value);
+			return;
+		}
 		qs[wire] = typeof value === 'boolean' ? String(value) : (value as string | number);
 	};
 	const extra = param('additionalFields', {}) as IDataObject;

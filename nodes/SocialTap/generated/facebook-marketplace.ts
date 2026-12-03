@@ -331,6 +331,13 @@ export const fields: INodeProperties[] = [
 				default: 'relevance',
 				description: 'Order of the results. relevance: Marketplace\'s Suggested order. newest: latest listed first, by the day, so a later page can hold newer listings. nearest: closest to the place first. price_asc, price_desc: lowest or highest price first.',
 			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
 		],
 	},
 	{
@@ -402,6 +409,13 @@ export const fields: INodeProperties[] = [
 				},
 				default: -180,
 				description: 'Longitude to rank places near, in degrees, with lat',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
 	},
