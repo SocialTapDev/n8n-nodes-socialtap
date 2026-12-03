@@ -647,6 +647,7 @@ export const listOperations: string[] = [
 	'google.search_ads',
 	'google.search_advertisers',
 	'google.search_suggestions',
+	'googlemaps.contributor_reviews',
 	'googlemaps.place_photos',
 	'googlemaps.place_posts',
 	'googlemaps.place_reviews',

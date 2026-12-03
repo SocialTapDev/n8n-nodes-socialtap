@@ -15,6 +15,24 @@ export const operation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Contributor',
+			value: 'googlemaps.contributor',
+			description: 'Reviewer profile with Local Guide level and points',
+			action: 'Get contributor',
+		},
+		{
+			name: 'Contributor Reviews',
+			value: 'googlemaps.contributor_reviews',
+			description: 'A reviewer\'s latest reviews with each place',
+			action: 'Get contributor reviews',
+		},
+		{
+			name: 'Photo',
+			value: 'googlemaps.post',
+			description: 'A place photo or video with its uploader',
+			action: 'Get photo',
+		},
+		{
 			name: 'Photos',
 			value: 'googlemaps.place_photos',
 			description: 'Place photos and videos at full size, with dates',
@@ -45,7 +63,7 @@ export const operation: INodeProperties = {
 			action: 'Get updates',
 		},
 	],
-	default: 'googlemaps.place_photos',
+	default: 'googlemaps.contributor',
 };
 
 export const triggerOperation: INodeProperties = {
@@ -60,6 +78,12 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
+			name: 'Contributor Reviews',
+			value: 'googlemaps.contributor_reviews',
+			description: 'A reviewer\'s latest reviews with each place',
+			action: 'Get contributor reviews',
+		},
+		{
 			name: 'Photos',
 			value: 'googlemaps.place_photos',
 			description: 'Place photos and videos at full size, with dates',
@@ -84,7 +108,7 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get updates',
 		},
 	],
-	default: 'googlemaps.place_photos',
+	default: 'googlemaps.contributor_reviews',
 };
 
 export const monitorOperation: INodeProperties = {
@@ -98,6 +122,24 @@ export const monitorOperation: INodeProperties = {
 		},
 	},
 	options: [
+		{
+			name: 'Contributor',
+			value: 'googlemaps.contributor',
+			description: 'Reviewer profile with Local Guide level and points',
+			action: 'Get contributor',
+		},
+		{
+			name: 'Contributor Reviews',
+			value: 'googlemaps.contributor_reviews',
+			description: 'A reviewer\'s latest reviews with each place',
+			action: 'Get contributor reviews',
+		},
+		{
+			name: 'Photo',
+			value: 'googlemaps.post',
+			description: 'A place photo or video with its uploader',
+			action: 'Get photo',
+		},
 		{
 			name: 'Photos',
 			value: 'googlemaps.place_photos',
@@ -129,10 +171,103 @@ export const monitorOperation: INodeProperties = {
 			action: 'Get updates',
 		},
 	],
-	default: 'googlemaps.place_photos',
+	default: 'googlemaps.contributor',
 };
 
 export const fields: INodeProperties[] = [
+	{
+		displayName: 'Reviewer profile with Local Guide level and points. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/contributor/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.contributor'],
+			},
+		},
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.google.com/maps/contrib/103582353305368112798',
+		required: true,
+		description: 'A Google Maps contributor: their profile link (google.com/maps/contrib/&lt;&#105;d&gt;, with /reviews, /photos or a map after it, on any Google country domain) or the 21-digit contributor ID',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.contributor'],
+			},
+		},
+	},
+	{
+		displayName: 'A reviewer\'s latest reviews with each place. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/contributor-reviews/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.contributor_reviews'],
+			},
+		},
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.google.com/maps/contrib/103582353305368112798',
+		required: true,
+		description: 'A Google Maps contributor: their profile link (google.com/maps/contrib/&lt;&#105;d&gt;, with /reviews, /photos or a map after it, on any Google country domain) or the 21-digit contributor ID',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.contributor_reviews'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.contributor_reviews'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Lang',
+				name: 'lang',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. en',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The language Google translates reviews and replies into (platform_specific.googlemaps.translated_text; text stays as written), a BCP-47 tag such as en or de. Default: en.',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+		],
+	},
 	{
 		displayName: 'Business details, rating, hours and star counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place/',
 		name: 'notice',
@@ -351,6 +486,33 @@ export const fields: INodeProperties[] = [
 				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
 			},
 		],
+	},
+	{
+		displayName: 'A place photo or video with its uploader. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/post/',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.post'],
+			},
+		},
+	},
+	{
+		displayName: 'URL',
+		name: 'url',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.google.com/maps/place/data=!3m4!1e2!3m2!1sCIABIhDQo5gVNYjr-YaX1R6j5bX2!2e10!4m2!3m1!1s0x89c2598f7ff4aa09:0x313547e757cb8cea',
+		required: true,
+		description: 'A Google Maps photo or video link, as the address bar shows it with the photo open (google.com/maps/place/…/data=…!1sCI…!2e10…), or its ID (CI…, or the older AF1Qip…). The Google Maps Photos API\'s items link here.',
+		displayOptions: {
+			show: {
+				resource: ['googlemaps'],
+				operation: ['googlemaps.post'],
+			},
+		},
 	},
 	{
 		displayName: 'Businesses by keyword and location, with ratings. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/search-places/',

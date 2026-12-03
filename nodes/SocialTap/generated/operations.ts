@@ -999,6 +999,25 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 20,
 		timeoutMs: 60000,
 	},
+	'googlemaps.contributor': {
+		path: '/v1/googlemaps/contributor',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'googlemaps.contributor_reviews': {
+		path: '/v1/googlemaps/contributor_reviews',
+		params: {
+			handle: 'handle',
+			lang: 'lang',
+			since: 'since',
+			until: 'until',
+		},
+		pageMax: 10,
+		timeoutMs: 60000,
+	},
 	'googlemaps.place': {
 		path: '/v1/googlemaps/place',
 		params: {
@@ -1037,6 +1056,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			until: 'until',
 		},
 		pageMax: 5,
+		timeoutMs: 60000,
+	},
+	'googlemaps.post': {
+		path: '/v1/googlemaps/post',
+		params: {
+			url: 'url',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'googlemaps.search_places': {
