@@ -1050,9 +1050,8 @@ export const fields: INodeProperties[] = [
 			{
 				displayName: 'Color',
 				name: 'color',
-				type: 'string',
+				type: 'color',
 				default: '',
-				placeholder: 'e.g. #c0392b',
 				description: 'Only elements in this colour: a hex colour such as #c0392b, ff8800 or #f80. Not with kind text: notes have no colour.',
 			},
 			{

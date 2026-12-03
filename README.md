@@ -20,6 +20,53 @@ In n8n, open **Settings → Community nodes → Install**, enter `n8n-nodes-soci
 
 Each operation shows its price. A list is charged per page; Return All walks at most 100 pages. Failed requests are free, and with **Options → Max Age** a cached answer is free too. Set **Options → Max Credits** to cap what one request may cost. Prices: https://socialtap.dev/pricing/.
 
+## Examples
+
+### Get a TikTok profile
+
+1. Add the **SocialTap** node and choose your **SocialTap API** credential.
+2. Set **Resource** to *TikTok*, **Operation** to *Profile* and **Handle** to `nasa`.
+3. Run the step. The node returns one item, the profile, and costs 1 credit:
+
+```json
+{
+  "platform": "tiktok",
+  "id": "7664638705177150477",
+  "username": "nasa",
+  "display_name": "NASA",
+  "url": "https://www.tiktok.com/@nasa",
+  "type": "organization",
+  "bio": "Making the seemingly impossible, possible.✨",
+  "is_verified": true,
+  "metrics": {
+    "follower_count": 2217556,
+    "following_count": 23,
+    "post_count": 70,
+    "total_like_count": 11877309
+  }
+}
+```
+
+The item has more fields than shown here; the [reference page](https://socialtap.dev/docs/reference/tiktok/profile/) lists every one. A field the platform doesn't show is `null`.
+
+Choose *Posts* instead and each post is an item of its own, newest first. Turn on **Return All** to read every page, or set **Limit** to stop after that many items; each page costs 1 credit.
+
+### Start a workflow for each new TikTok post
+
+1. Add the **SocialTap Trigger** node and set **Poll Times** to *Every Hour*.
+2. Set **Resource** to *TikTok*, **Operation** to *Posts* and **Handle** to `@khaby.lame`.
+3. Click **Fetch Test Event** to see the newest post, then activate the workflow.
+
+The first poll only remembers the posts already there. After that, each poll that finds new ones starts the workflow with one item per new post, in the same fields as the *Posts* operation. Each poll reads the first page and costs 1 credit.
+
+### Hear when a TikTok profile's numbers move
+
+1. Add the **SocialTap Monitor Trigger** node, set **Resource** to *TikTok*, **Operation** to *Profile*, **Handle** to `nasa` and **Check Every (Minutes)** to `60`.
+2. Under **Fields To Watch**, add `metrics.follower_count` with **Report When** set to *Moves By At Least (Percent)* and **Value** `1`.
+3. Activate the workflow. That creates the monitor, and deactivating the workflow deletes it.
+
+When a check finds the change, the **Changes** output gets one item per change: `kind` is `changed`, `item` is the profile as the endpoint returned it, and `fields` lists each watched field with its `before` and `after` values. Each check costs 1 credit.
+
 ## Operations
 
 **TikTok:** [Audience](https://socialtap.dev/docs/reference/tiktok/audience/), [Comment](https://socialtap.dev/docs/reference/tiktok/comment/), [Comments](https://socialtap.dev/docs/reference/tiktok/comments/), [Download](https://socialtap.dev/docs/reference/tiktok/download/), [Effect](https://socialtap.dev/docs/reference/tiktok/effect/), [Effect Posts](https://socialtap.dev/docs/reference/tiktok/effect-posts/), [Engagement](https://socialtap.dev/docs/reference/tiktok/engagement/), [Followers](https://socialtap.dev/docs/reference/tiktok/followers/), [Following](https://socialtap.dev/docs/reference/tiktok/following/), [Hashtag](https://socialtap.dev/docs/reference/tiktok/hashtag/), [Hashtag Posts](https://socialtap.dev/docs/reference/tiktok/hashtag-posts/), [Liked Posts](https://socialtap.dev/docs/reference/tiktok/liked-posts/), [Live](https://socialtap.dev/docs/reference/tiktok/live/), [Place Posts](https://socialtap.dev/docs/reference/tiktok/place-posts/), [Playlist Posts](https://socialtap.dev/docs/reference/tiktok/playlist-posts/), [Playlists](https://socialtap.dev/docs/reference/tiktok/playlists/), [Post](https://socialtap.dev/docs/reference/tiktok/post/), [Posts](https://socialtap.dev/docs/reference/tiktok/posts/), [Profile](https://socialtap.dev/docs/reference/tiktok/profile/), [Comment Replies](https://socialtap.dev/docs/reference/tiktok/replies/), [Hashtag Search](https://socialtap.dev/docs/reference/tiktok/search-hashtags/), [Search](https://socialtap.dev/docs/reference/tiktok/search-posts/), [User Search](https://socialtap.dev/docs/reference/tiktok/search-profiles/), [Sound Search](https://socialtap.dev/docs/reference/tiktok/search-sounds/), [Search Suggestions](https://socialtap.dev/docs/reference/tiktok/search-suggestions/), [Top Search](https://socialtap.dev/docs/reference/tiktok/search-top/), [Sound](https://socialtap.dev/docs/reference/tiktok/sound/), [Sound Posts](https://socialtap.dev/docs/reference/tiktok/sound-posts/), [Top Videos](https://socialtap.dev/docs/reference/tiktok/top-posts/), [Transcript](https://socialtap.dev/docs/reference/tiktok/transcript/), [Trending Hashtags](https://socialtap.dev/docs/reference/tiktok/trending-hashtags/), [Trending Videos](https://socialtap.dev/docs/reference/tiktok/trending-posts/)
@@ -104,4 +151,4 @@ Each operation shows its price. A list is charged per page; Return All walks at 
 
 Docs: https://socialtap.dev/docs/integrations/. Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.678.61); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.678.62); its source is published here, issues are welcome.
