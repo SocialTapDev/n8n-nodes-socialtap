@@ -265,6 +265,20 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'applepodcasts.transcript': {
+		path: '/v1/applepodcasts/transcript',
+		params: {
+			url: 'url',
+			lang: 'lang',
+			transcribeAudio: 'transcribe_audio',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: null,
+		timeoutMs: 300000,
+	},
 	'bluesky.comments': {
 		path: '/v1/bluesky/comments',
 		params: {
@@ -2883,6 +2897,20 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'spotify.transcript': {
+		path: '/v1/spotify/transcript',
+		params: {
+			url: 'url',
+			lang: 'lang',
+			transcribeAudio: 'transcribe_audio',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: null,
+		timeoutMs: 300000,
+	},
 	'telegram.channel': {
 		path: '/v1/telegram/channel',
 		params: {
@@ -3393,6 +3421,21 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 30,
+		timeoutMs: 60000,
+	},
+	'tiktok.stories': {
+		path: '/v1/tiktok/stories',
+		params: {
+			handle: 'handle',
+			since: 'since',
+			until: 'until',
+			where: 'where',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 3,
 		timeoutMs: 60000,
 	},
 	'tiktok.top_ads': {

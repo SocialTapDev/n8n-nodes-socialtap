@@ -4,6 +4,7 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 import * as amazon from './amazon';
 import * as applemusic from './applemusic';
+import * as applepodcasts from './applepodcasts';
 import * as bluesky from './bluesky';
 import * as cosmos from './cosmos';
 import * as facebook from './facebook';
@@ -51,6 +52,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Apple Music',
 		value: 'applemusic',
+	},
+	{
+		name: 'Apple Podcasts',
+		value: 'applepodcasts',
 	},
 	{
 		name: 'Bluesky',
@@ -504,6 +509,8 @@ export const properties: INodeProperties[] = [
 	...amazon.fields,
 	applemusic.operation,
 	...applemusic.fields,
+	applepodcasts.operation,
+	...applepodcasts.fields,
 	bluesky.operation,
 	...bluesky.fields,
 	cosmos.operation,
@@ -743,6 +750,7 @@ export const listOperations: string[] = [
 	'tiktok.search_suggestions',
 	'tiktok.search_top',
 	'tiktok.sound_posts',
+	'tiktok.stories',
 	'tiktok.top_ads',
 	'tiktok.top_posts',
 	'tiktok.trending_hashtags',
