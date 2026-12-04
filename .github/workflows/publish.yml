@@ -3,7 +3,9 @@
 # scripts/sdk-repos.sh pushes this repository from its catalog and tags each new version (<major>.<minor>.<patch>), and
 # the tag runs this workflow. Credentials are npm trusted publishing (OIDC: no token is stored), configured on
 # npmjs.com for this repository and this workflow; it needs a GitHub-hosted runner, npm 11.5.1 or later and Node 22.14
-# or later. A version already on npm is skipped.
+# or later. A version already on npm is skipped. Two jobs, so no dependency's code can mint a publish token: `build`
+# installs from the lockfile, lints, builds and packs with no id-token; `publish` holds id-token and publishes that
+# tarball as it is.
 name: publish
 on:
   push:
@@ -13,27 +15,44 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write # npm trusted publishing and provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+        with: { node-version: 24 }
       - name: The tag is the package's version
         run: test "$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
-      - run: npm install -g --ignore-scripts npm@11.16.0
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run build
+      - run: mkdir dist-npm && npm pack --ignore-scripts --pack-destination dist-npm
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: package, path: dist-npm, if-no-files-found: error, retention-days: 1 }
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: package, path: dist-npm }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: npm install -g --ignore-scripts npm@11.16.0
       - name: Publish
+        working-directory: dist-npm
         run: |
-          name="$(node -p 'require("./package.json").name')"
+          tarball="$(echo ./*.tgz)"
+          name="$(tar -xOzf "$tarball" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).name')"
           if npm view "$name@$GITHUB_REF_NAME" version >/dev/null 2>&1; then
             echo "::notice::$name@$GITHUB_REF_NAME is already on npm"
           else
-            npm publish --provenance --access public --ignore-scripts
+            npm publish "$tarball" --provenance --access public --ignore-scripts
           fi

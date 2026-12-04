@@ -143,6 +143,13 @@ export class SocialTapMonitorTrigger implements INodeType {
 			async checkExists(this: IHookFunctions): Promise<boolean> {
 				const state = this.getWorkflowStaticData('node') as MonitorState;
 				if (!state.monitorId) return false;
+				if (!state.secret) {
+					// A monitor whose secret was never kept (an older version of this node failed between the two):
+					// nothing it delivers can be verified, so it goes, and create makes a new one.
+					await api(this, 'DELETE', monitorPath(state.monitorId), { allow404: true });
+					delete state.monitorId;
+					return false;
+				}
 				const found = await api(this, 'GET', monitorPath(state.monitorId), { allow404: true });
 				const monitor = found?.data as IDataObject | undefined;
 				if (monitor && monitor.webhook_url === this.getNodeWebhookUrl('default')) return true;
@@ -179,10 +186,22 @@ export class SocialTapMonitorTrigger implements INodeType {
 				if (options.reportExisting || testing) body.first_run = 'report';
 				const created = await api(this, 'POST', MONITOR.create, { body });
 				const state = this.getWorkflowStaticData('node') as MonitorState;
+				// The monitor and its secret are kept together, before anything else can fail.
 				state.monitorId = String((created?.data as IDataObject).id);
-				if (testing) await api(this, 'POST', MONITOR.run.replace('{id}', encodeURIComponent(state.monitorId)));
 				state.secret = secret;
 				state.webhookUrl = webhookUrl;
+				if (testing) {
+					try {
+						await api(this, 'POST', MONITOR.run.replace('{id}', encodeURIComponent(state.monitorId)));
+					} catch (error) {
+						// The test can't start: no monitor is left behind to run and charge unseen.
+						await api(this, 'DELETE', monitorPath(state.monitorId), { allow404: true }).catch(() => null);
+						delete state.monitorId;
+						delete state.secret;
+						delete state.webhookUrl;
+						throw error;
+					}
+				}
 				return true;
 			},
 			/** Deletes the monitor (one already deleted is gone as asked). */
@@ -202,7 +221,7 @@ export class SocialTapMonitorTrigger implements INodeType {
 		const raw = (this.getRequestObject() as unknown as { rawBody?: Buffer }).rawBody;
 		let event: IDataObject;
 		try {
-			event = verifyDelivery(raw ? raw.toString('utf8') : '', this.getHeaderData() as IDataObject, state.secret ?? '');
+			event = verifyDelivery(raw ? raw.toString('utf8') : '', this.getHeaderData() as IDataObject, state.secret);
 		} catch (error) {
 			this.getResponseObject().status(401).json({ error: (error as Error).message });
 			return { noWebhookResponse: true };

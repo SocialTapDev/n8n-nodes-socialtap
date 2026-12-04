@@ -7,6 +7,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import {
 	NodeApiError,
+	NodeOperationError,
 	type IDataObject,
 	type IHookFunctions,
 	type IHttpRequestMethods,
@@ -29,7 +30,19 @@ export function monitorPath(id: string): string {
 	return MONITOR.item.replace('{id}', encodeURIComponent(id));
 }
 
-/** One request of the API with the node's credential: a path, or an absolute URL the API gave. */
+/** Whether url is on the API's own origin (base's): the only place the credential is sent. */
+function isApiUrl(base: string, url: string): boolean {
+	try {
+		return new URL(url).origin === new URL(base).origin;
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * One request of the API with the node's credential: a path, or an absolute URL the API gave (an event's url) on its
+ * own origin only, so a delivery can never send the credential to another host.
+ */
 export async function api(
 	ctx: Context,
 	method: IHttpRequestMethods,
@@ -38,9 +51,13 @@ export async function api(
 ): Promise<IDataObject | null> {
 	const credentials = await ctx.getCredentials('socialTapApi');
 	const base = String(credentials.baseUrl || API_URL).replace(/\/+$/, '');
+	const url = /^https?:/i.test(path) ? path : `${base}${path}`;
+	if (!isApiUrl(base, url)) {
+		throw new NodeOperationError(ctx.getNode(), `Refused to send the API key to ${url}: not the SocialTap API (${base})`);
+	}
 	const request: IHttpRequestOptions = {
 		method,
-		url: /^https?:/.test(path) ? path : `${base}${path}`,
+		url,
 		qs: options.qs,
 		body: options.body,
 		json: true,
@@ -73,16 +90,23 @@ function headerOf(headers: IDataObject, name: string): string | undefined {
 
 /**
  * The event a delivery carries, once its signature verifies with the trigger's secret: raw is the body exactly as
- * received. Throws when a header is missing, the timestamp is outside the tolerance (a replay) or no signature matches.
+ * received. Throws when the trigger has no secret (its monitor was never made, or is gone: an empty key is one anyone
+ * can sign with), a header is missing, the timestamp is outside the tolerance (a replay) or no signature matches.
  */
-export function verifyDelivery(raw: string, headers: IDataObject, secret: string, nowS = Date.now() / 1000): IDataObject {
+export function verifyDelivery(
+	raw: string,
+	headers: IDataObject,
+	secret: string | undefined,
+	nowS = Date.now() / 1000,
+): IDataObject {
 	const w = MONITOR.webhook;
+	const key = Buffer.from((secret ?? '').slice(w.secretPrefix.length), 'base64');
+	if (key.length === 0) throw new Error('This trigger has no secret yet: deactivate and activate the workflow');
 	const id = headerOf(headers, w.idHeader);
 	const ts = headerOf(headers, w.timestampHeader);
 	const sigs = headerOf(headers, w.signatureHeader);
 	if (!id || !ts || !sigs) throw new Error('Not a SocialTap delivery: its signature headers are missing');
 	if (!/^\d+$/.test(ts) || Math.abs(nowS - Number(ts)) > w.toleranceS) throw new Error("The delivery's timestamp is too old or in the future");
-	const key = Buffer.from(secret.slice(w.secretPrefix.length), 'base64');
 	const want = createHmac('sha256', key).update(`${id}.${ts}.${raw}`).digest();
 	for (const part of sigs.split(' ')) {
 		const [version, sig] = part.split(',', 2);
