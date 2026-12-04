@@ -742,6 +742,7 @@ export const listOperations: string[] = [
 	'tiktok.playlists',
 	'tiktok.posts',
 	'tiktok.replies',
+	'tiktok.reposts',
 	'tiktok.search_ads',
 	'tiktok.search_hashtags',
 	'tiktok.search_posts',

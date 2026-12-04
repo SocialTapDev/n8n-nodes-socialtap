@@ -3295,6 +3295,21 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 50,
 		timeoutMs: 60000,
 	},
+	'tiktok.reposts': {
+		path: '/v1/tiktok/reposts',
+		params: {
+			handle: 'handle',
+			since: 'since',
+			until: 'until',
+			where: 'where',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 30,
+		timeoutMs: 60000,
+	},
 	'tiktok.search_ads': {
 		path: '/v1/tiktok/search_ads',
 		params: {
