@@ -174,111 +174,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get following',
 		},
 		{
-			name: 'Issue Comments',
-			value: 'github.issue_comments',
-			description: 'Issue and PR comments with reactions and roles',
-			action: 'Get issue comments',
-		},
-		{
-			name: 'Issue Search',
-			value: 'github.search_issues',
-			description: 'Issues and pull requests across GitHub by keyword',
-			action: 'Search issues',
-		},
-		{
-			name: 'Issues',
-			value: 'github.issues',
-			description: 'A repository\'s issues and pull requests',
-			action: 'Get issues',
-		},
-		{
-			name: 'Pinned Repositories',
-			value: 'github.pinned_repositories',
-			description: 'Repos a user or organization pinned, in order',
-			action: 'Get pinned repositories',
-		},
-		{
-			name: 'Pull Requests',
-			value: 'github.profile_pull_requests',
-			description: 'Pull requests a user opened, with merge state',
-			action: 'Get pull requests',
-		},
-		{
-			name: 'Releases',
-			value: 'github.releases',
-			description: 'Release notes, files and exact download counts',
-			action: 'Get releases',
-		},
-		{
-			name: 'Repositories',
-			value: 'github.repositories',
-			description: 'Every public repo of a user or org, with stars',
-			action: 'Get repositories',
-		},
-		{
-			name: 'Repository Search',
-			value: 'github.search_repositories',
-			description: 'Repos by keyword, with exact star and fork counts',
-			action: 'Search repositories',
-		},
-		{
-			name: 'Trending Developers',
-			value: 'github.trending_profiles',
-			description: 'Top developers by language, day, week or month',
-			action: 'Get trending developers',
-		},
-		{
-			name: 'Trending Repositories',
-			value: 'github.trending_repositories',
-			description: 'Repos ranked by stars gained, by language',
-			action: 'Get trending repositories',
-		},
-		{
-			name: 'User Search',
-			value: 'github.search_profiles',
-			description: 'Developers and organizations by keyword or location',
-			action: 'Search profiles',
-		},
-	],
-	default: 'github.activity',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['github'],
-		},
-	},
-	options: [
-		{
-			name: 'Activity',
-			value: 'github.activity',
-			description: 'Pushes, pull requests, issues, reviews, releases and stars',
-			action: 'Get activity',
-		},
-		{
-			name: 'Contributors',
-			value: 'github.repository_contributors',
-			description: 'Repository contributors with commit counts',
-			action: 'Get contributors',
-		},
-		{
-			name: 'Followers',
-			value: 'github.followers',
-			description: 'Followers of any user or organization, with IDs',
-			action: 'Get followers',
-		},
-		{
-			name: 'Following',
-			value: 'github.following',
-			description: 'Accounts a user follows, with permanent IDs',
-			action: 'Get following',
-		},
-		{
 			name: 'Issue',
 			value: 'github.issue',
 			description: 'Issue or pull request with state, branches and changes',
@@ -368,18 +263,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Pushes, pull requests, issues, reviews, releases and stars. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/activity/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.activity'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -433,18 +316,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A user\'s daily contribution counts for a year. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/contributions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.contributions'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -484,18 +355,6 @@ export const fields: INodeProperties[] = [
 				description: 'A calendar year: January 1 to December 31, or to today for the current year. Omit for the last twelve months as the profile shows them, from a Sunday a little over a year back.',
 			},
 		],
-	},
-	{
-		displayName: 'Followers of any user or organization, with IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/followers/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.followers'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -588,18 +447,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Accounts a user follows, with permanent IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/following/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.following'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -694,18 +541,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Issue or pull request with state, branches and changes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issue/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.issue'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -785,18 +620,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Issue and PR comments with reactions and roles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issue-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.issue_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -944,18 +767,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'A repository\'s issues and pull requests. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/issues/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.issues'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1126,18 +937,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Repos a user or organization pinned, in order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/pinned-repositories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.pinned_repositories'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1186,18 +985,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Bio, company, links and exact follower counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.profile'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1283,18 +1070,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Pull requests a user opened, with merge state. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/profile-pull-requests/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.profile_pull_requests'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1451,18 +1226,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A repository\'s README text, format and branch. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/readme/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.readme'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1474,18 +1237,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['github'],
 				operation: ['github.readme'],
-			},
-		},
-	},
-	{
-		displayName: 'Release notes, files and exact download counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/releases/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.releases'],
 			},
 		},
 	},
@@ -1541,18 +1292,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Every public repo of a user or org, with stars. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repositories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.repositories'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1663,18 +1402,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Stars, forks, watchers, open issues and license. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repository/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.repository'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1716,18 +1443,6 @@ export const fields: INodeProperties[] = [
 				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers maintenance_status.',
 			},
 		],
-	},
-	{
-		displayName: 'Repository contributors with commit counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/repository-contributors/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.repository_contributors'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1820,18 +1535,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Issues and pull requests across GitHub by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-issues/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.search_issues'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2013,18 +1716,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Developers and organizations by keyword or location. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.search_profiles'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2142,18 +1833,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Repos by keyword, with exact star and fork counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/search-repositories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.search_repositories'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2239,18 +1918,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Top developers by language, day, week or month. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/trending-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.trending_profiles'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',
@@ -2357,18 +2024,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Repos ranked by stars gained, by language. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/github/trending-repositories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['github'],
-				operation: ['github.trending_repositories'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',

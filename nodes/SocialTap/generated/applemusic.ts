@@ -90,63 +90,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Album Search',
-			value: 'applemusic.search_albums',
-			description: 'Albums, singles and EPs by keyword',
-			action: 'Search albums',
-		},
-		{
-			name: 'Artist Search',
-			value: 'applemusic.search_artists',
-			description: 'Artists by name, with bio and origin',
-			action: 'Search artists',
-		},
-		{
-			name: 'Playlist Search',
-			value: 'applemusic.search_playlists',
-			description: 'Playlists and radio stations by keyword',
-			action: 'Search playlists',
-		},
-		{
-			name: 'Top Albums',
-			value: 'applemusic.top_albums',
-			description: 'Most played albums chart by country',
-			action: 'Get top albums',
-		},
-		{
-			name: 'Top Playlists',
-			value: 'applemusic.top_playlists',
-			description: 'Most played playlists chart by country',
-			action: 'Get top playlists',
-		},
-		{
-			name: 'Top Tracks',
-			value: 'applemusic.top_tracks',
-			description: 'Most played songs and music videos by country',
-			action: 'Get top tracks',
-		},
-		{
-			name: 'Track Search',
-			value: 'applemusic.search_tracks',
-			description: 'Songs, music videos and radio episodes by keyword',
-			action: 'Search tracks',
-		},
-	],
-	default: 'applemusic.search_albums',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['applemusic'],
-		},
-	},
-	options: [
-		{
 			name: 'Album',
 			value: 'applemusic.album',
 			description: 'Tracklist with ISRCs, label and UPC',
@@ -212,18 +155,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Tracklist with ISRCs, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/album/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.album'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -268,18 +199,6 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Used where Apple offers it beside the store\'s own. Default: the link\'s l=, else the store\'s language. A request with lang fails when Apple\'s catalog API does, rather than answer in another language.',
 			},
 		],
-	},
-	{
-		displayName: 'Bio, origin, genres, top songs and albums. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/artist/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.artist'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -383,18 +302,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Albums, singles and EPs by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-albums/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.search_albums'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -446,18 +353,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Artists by name, with bio and origin. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-artists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.search_artists'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -568,18 +463,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists and radio stations by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-playlists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.search_playlists'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -648,18 +531,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Songs, music videos and radio episodes by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/search-tracks/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.search_tracks'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -850,18 +721,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Most played albums chart by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-albums/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.top_albums'],
-			},
-		},
-	},
-	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -916,18 +775,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Most played playlists chart by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-playlists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.top_playlists'],
-			},
-		},
-	},
-	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -964,18 +811,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Most played songs and music videos by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/top-tracks/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.top_tracks'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',
@@ -1161,18 +996,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Song with ISRC, composer and audio formats. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applemusic/track/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applemusic'],
-				operation: ['applemusic.track'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

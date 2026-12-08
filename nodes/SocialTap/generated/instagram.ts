@@ -204,123 +204,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Audio Reels',
-			value: 'instagram.sound_posts',
-			description: 'Reels that use a song or original audio',
-			action: 'Get audio reels',
-		},
-		{
-			name: 'Audio Search',
-			value: 'instagram.search_sounds',
-			description: 'Songs and original audio by name or artist',
-			action: 'Search web results',
-		},
-		{
-			name: 'Comments',
-			value: 'instagram.comments',
-			description: 'On a post or reel, newest first, with likes',
-			action: 'Get comments',
-		},
-		{
-			name: 'Hashtag Posts',
-			value: 'instagram.hashtag_posts',
-			description: 'Top reels that carry a hashtag',
-			action: 'Get hashtag posts',
-		},
-		{
-			name: 'Hashtag Search',
-			value: 'instagram.search_hashtags',
-			description: 'Hashtags that contain a word, with their links',
-			action: 'Search hashtags',
-		},
-		{
-			name: 'Highlight Stories',
-			value: 'instagram.playlist_stories',
-			description: 'Stories saved to a highlight, with media links',
-			action: 'Get highlight stories',
-		},
-		{
-			name: 'Highlights',
-			value: 'instagram.highlights',
-			description: 'Story highlights on a profile, with covers',
-			action: 'Get highlights',
-		},
-		{
-			name: 'Location Posts',
-			value: 'instagram.place_posts',
-			description: 'Recent or top posts tagged at a location',
-			action: 'Get location posts',
-		},
-		{
-			name: 'Location Search',
-			value: 'instagram.search_places',
-			description: 'Locations by name, kind of place or city',
-			action: 'Search web results',
-		},
-		{
-			name: 'Posts',
-			value: 'instagram.posts',
-			description: 'Posts, reels and carousels from a profile',
-			action: 'Get posts',
-		},
-		{
-			name: 'Reels',
-			value: 'instagram.reels',
-			description: 'Pinned then newest, with play counts',
-			action: 'Get reels',
-		},
-		{
-			name: 'Search',
-			value: 'instagram.search_posts',
-			description: 'Reels matching a keyword, with plays and likes',
-			action: 'Search posts',
-		},
-		{
-			name: 'Search Suggestions',
-			value: 'instagram.search_suggestions',
-			description: 'Accounts and hashtags matching a query',
-			action: 'Search suggestions',
-		},
-		{
-			name: 'Similar Accounts',
-			value: 'instagram.similar_profiles',
-			description: 'Lookalike accounts suggested for a profile',
-			action: 'Get similar accounts',
-		},
-		{
-			name: 'Trending Reels',
-			value: 'instagram.trending_posts',
-			description: 'Recommended reels, a fresh batch each time',
-			action: 'Get trending reels',
-		},
-		{
-			name: 'Trending Searches',
-			value: 'instagram.popular_trends',
-			description: 'Promoted searches with exact post counts',
-			action: 'Get trending searches',
-		},
-		{
-			name: 'User Search',
-			value: 'instagram.search_profiles',
-			description: 'Accounts by keyword, niche or place',
-			action: 'Search web results',
-		},
-	],
-	default: 'instagram.sound_posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['instagram'],
-		},
-	},
-	options: [
-		{
 			name: 'Audio',
 			value: 'instagram.sound',
 			description: 'Song or original audio with its reel count',
@@ -488,18 +371,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Text, exact likes and author, from its link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/comment/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.comment'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -630,18 +501,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'On a post or reel, newest first, with likes. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.comments'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -791,18 +650,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Embed code for a post, reel or profile. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/embed/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.embed'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -858,18 +705,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate over an account\'s latest posts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -885,18 +720,6 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Exact post count, tag ID and restricted status. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/hashtag/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.hashtag'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -908,18 +731,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['instagram'],
 				operation: ['instagram.hashtag'],
-			},
-		},
-	},
-	{
-		displayName: 'Top reels that carry a hashtag. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/hashtag-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.hashtag_posts'],
 			},
 		},
 	},
@@ -1095,18 +906,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Story highlights on a profile, with covers. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/highlights/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.highlights'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1144,18 +943,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Address, coordinates and exact post count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/place/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.place'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1167,18 +954,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['instagram'],
 				operation: ['instagram.place'],
-			},
-		},
-	},
-	{
-		displayName: 'Recent or top posts tagged at a location. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/place-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.place_posts'],
 			},
 		},
 	},
@@ -1371,18 +1146,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Stories saved to a highlight, with media links. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/playlist-stories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.playlist_stories'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1554,18 +1317,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Promoted searches with exact post counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/popular-trends/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.popular_trends'],
-			},
-		},
-	},
-	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -1623,18 +1374,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Post, reel or carousel with media, likes and views. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.post'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1783,18 +1522,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Posts, reels and carousels from a profile. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1964,18 +1691,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio and bio links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -2059,18 +1774,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Pinned then newest, with play counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/reels/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.reels'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -2244,18 +1947,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Hashtags that contain a word, with their links. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-hashtags/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_hashtags'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2291,18 +1982,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Locations by name, kind of place or city. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-places/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_places'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2586,18 +2265,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Reels matching a keyword, with plays and likes. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_posts'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2767,18 +2434,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Accounts by keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_profiles'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -3062,18 +2717,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Songs and original audio by name or artist. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-sounds/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_sounds'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -3355,18 +2998,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts and hashtags matching a query. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/search-suggestions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.search_suggestions'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -3402,18 +3033,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Lookalike accounts suggested for a profile. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/similar-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.similar_profiles'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -3508,18 +3127,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Song or original audio with its reel count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/sound/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.sound'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -3531,18 +3138,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['instagram'],
 				operation: ['instagram.sound'],
-			},
-		},
-	},
-	{
-		displayName: 'Reels that use a song or original audio. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/sound-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.sound_posts'],
 			},
 		},
 	},
@@ -3716,18 +3311,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Image or video file, from the story\'s link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/story/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.story'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -3878,18 +3461,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Generated summary, related searches and reel count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/topic/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.topic'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -3901,18 +3472,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['instagram'],
 				operation: ['instagram.topic'],
-			},
-		},
-	},
-	{
-		displayName: 'Timed transcript of a public reel or video. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.transcript'],
 			},
 		},
 	},
@@ -4040,18 +3599,6 @@ export const fields: INodeProperties[] = [
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only. Instagram shows no captions logged out, so false returns no_transcript.',
 			},
 		],
-	},
-	{
-		displayName: 'Recommended reels, a fresh batch each time. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/trending-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.trending_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',
@@ -4208,18 +3755,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Free or taken, with suggested alternatives. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/instagram/username/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['instagram.username'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',

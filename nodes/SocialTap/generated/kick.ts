@@ -30,7 +30,7 @@ export const operation: INodeProperties = {
 	default: 'kick.post',
 };
 
-export const monitorOperation: INodeProperties = {
+export const triggerOperation: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
 	type: 'options',
@@ -52,18 +52,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Exact views, channel and playback link. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kick/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['kick'],
-				operation: ['kick.post'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -207,18 +195,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of a clip, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kick/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['kick'],
-				operation: ['kick.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

@@ -45,40 +45,7 @@ export const triggerOperation: INodeProperties = {
 	default: 'yelp.search_businesses',
 };
 
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['yelp'],
-		},
-	},
-	options: [
-		{
-			name: 'Business Search',
-			value: 'yelp.search_businesses',
-			description: 'Businesses by kind or name, in any city',
-			action: 'Search web results',
-		},
-	],
-	default: 'yelp.search_businesses',
-};
-
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Businesses by kind or name, in any city. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/yelp/search-businesses/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['yelp'],
-				operation: ['yelp.search_businesses'],
-			},
-		},
-	},
 	{
 		displayName: 'Query',
 		name: 'query',

@@ -168,105 +168,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get employees',
 		},
 		{
-			name: 'Following',
-			value: 'linkedin.following',
-			description: 'Companies, schools, Top Voices a member follows',
-			action: 'Get following',
-		},
-		{
-			name: 'Job Search',
-			value: 'linkedin.search_jobs',
-			description: 'Job listings by keyword, place, company and date',
-			action: 'Search jobs',
-		},
-		{
-			name: 'Post Reactions',
-			value: 'linkedin.post_reactions',
-			description: 'Who reacted to a post, and how',
-			action: 'Get post reactions',
-		},
-		{
-			name: 'Post Search',
-			value: 'linkedin.search_posts',
-			description: 'Public posts by keyword or hashtag',
-			action: 'Search web results',
-		},
-		{
-			name: 'Posts',
-			value: 'linkedin.posts',
-			description: 'A company\'s or a person\'s posts, newest first',
-			action: 'Get posts',
-		},
-		{
-			name: 'Profile Comments',
-			value: 'linkedin.profile_comments',
-			description: 'Comments a member wrote, with the post each is on',
-			action: 'Get profile comments',
-		},
-		{
-			name: 'Profile Groups',
-			value: 'linkedin.profile_groups',
-			description: 'Groups a member joined, with exact member counts',
-			action: 'Get profile groups',
-		},
-		{
-			name: 'Reactions',
-			value: 'linkedin.liked_posts',
-			description: 'Posts a member liked or reacted to, latest first',
-			action: 'Get reactions',
-		},
-		{
-			name: 'Reposts',
-			value: 'linkedin.post_reposts',
-			description: 'Who reposted a post, with their commentary',
-			action: 'Get reposts',
-		},
-		{
-			name: 'Similar Jobs',
-			value: 'linkedin.job_related_jobs',
-			description: 'Similar and also-viewed jobs for any job posting',
-			action: 'Get similar jobs',
-		},
-	],
-	default: 'linkedin.comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['linkedin'],
-		},
-	},
-	options: [
-		{
-			name: 'Comments',
-			value: 'linkedin.comments',
-			description: 'Comments and replies on a post or article',
-			action: 'Get comments',
-		},
-		{
-			name: 'Company and People Search',
-			value: 'linkedin.search_profiles',
-			description: 'Companies, schools and people by keyword',
-			action: 'Search web results',
-		},
-		{
-			name: 'Company Jobs',
-			value: 'linkedin.jobs',
-			description: 'A company\'s open jobs on LinkedIn',
-			action: 'Get company jobs',
-		},
-		{
-			name: 'Employees',
-			value: 'linkedin.employees',
-			description: 'People who work at a company, with their headlines',
-			action: 'Get employees',
-		},
-		{
 			name: 'Engagement',
 			value: 'linkedin.engagement',
 			description: 'Engagement rate, cadence and top posts',
@@ -355,18 +256,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Comments and replies on a post or article. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -499,18 +388,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'People who work at a company, with their headlines. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/employees/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.employees'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -611,18 +488,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit (public page) or 15 credits (data partner) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -634,18 +499,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['linkedin'],
 				operation: ['linkedin.engagement'],
-			},
-		},
-	},
-	{
-		displayName: 'Companies, schools, Top Voices a member follows. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/following/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.following'],
 			},
 		},
 	},
@@ -767,18 +620,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Job posting with pay, applicants and hiring team. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/job/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.job'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -790,18 +631,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['linkedin'],
 				operation: ['linkedin.job'],
-			},
-		},
-	},
-	{
-		displayName: 'Similar and also-viewed jobs for any job posting. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/job-related-jobs/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.job_related_jobs'],
 			},
 		},
 	},
@@ -858,18 +687,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'A company\'s open jobs on LinkedIn. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/jobs/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.jobs'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -938,18 +755,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Posts a member liked or reacted to, latest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/liked-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.liked_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1123,18 +928,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post or article with exact reactions and comments. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1283,18 +1076,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Who reacted to a post, and how. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post-reactions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.post_reactions'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1438,18 +1219,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Who reposted a post, with their commentary. Price: 1 credit (public page) or 5 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/post-reposts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.post_reposts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1621,18 +1390,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'A company\'s or a person\'s posts, newest first. Price: 1 credit (public page) or 10 credits (data partner) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1823,18 +1580,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Company size and industry, or a member\'s career. Price: 1 credit (public page or web search) or 5 credits (data partner) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1918,18 +1663,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Comments a member wrote, with the post each is on. Price: 10 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.profile_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -2079,18 +1812,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Groups a member joined, with exact member counts. Price: 5 credits per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/profile-groups/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.profile_groups'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -2126,18 +1847,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Job listings by keyword, place, company and date. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-jobs/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.search_jobs'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2226,18 +1935,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Public posts by keyword or hashtag. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2519,18 +2216,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Companies, schools and people by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.search_profiles'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2837,18 +2522,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of any public video post. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['linkedin.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

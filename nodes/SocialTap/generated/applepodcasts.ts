@@ -26,18 +26,6 @@ export const operation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Timed transcript of a podcast episode. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/applepodcasts/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['applepodcasts'],
-				operation: ['applepodcasts.transcript'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',

@@ -138,75 +138,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
-			name: 'Community Posts',
-			value: 'x.community_posts',
-			description: 'Top posts and media with exact counts',
-			action: 'Get community posts',
-		},
-		{
-			name: 'Community Search',
-			value: 'x.search_communities',
-			description: 'Communities by topic, niche or name',
-			action: 'Search web results',
-		},
-		{
-			name: 'Hashtag Search',
-			value: 'x.search_hashtags',
-			description: 'Hashtags related to a keyword or topic',
-			action: 'Search web results',
-		},
-		{
-			name: 'List Followers',
-			value: 'x.list_followers',
-			description: 'Accounts that follow an X List, as full profiles',
-			action: 'Get list followers',
-		},
-		{
-			name: 'Mentions',
-			value: 'x.profile_mentions',
-			description: 'Posts by others that @mention an account',
-			action: 'Get mentions',
-		},
-		{
-			name: 'Post Search',
-			value: 'x.search_posts',
-			description: 'Posts by keyword, hashtag or @mention',
-			action: 'Search web results',
-		},
-		{
-			name: 'User Posts',
-			value: 'x.posts',
-			description: 'Latest or most liked posts with exact counts',
-			action: 'Get user posts',
-		},
-		{
-			name: 'User Search',
-			value: 'x.search_profiles',
-			description: 'Accounts by name, keyword, niche or place',
-			action: 'Search web results',
-		},
-	],
-	default: 'x.comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['x'],
-		},
-	},
-	options: [
-		{
-			name: 'Comments',
-			value: 'x.comments',
-			description: 'Top replies to a post, with exact counts',
-			action: 'Get comments',
-		},
-		{
 			name: 'Community',
 			value: 'x.community',
 			description: 'Rules, admin and exact member count',
@@ -301,18 +232,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Top replies to a post, with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -461,18 +380,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Rules, admin and exact member count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/community/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.community'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -484,18 +391,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['x'],
 				operation: ['x.community'],
-			},
-		},
-	},
-	{
-		displayName: 'Top posts and media with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/community-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.community_posts'],
 			},
 		},
 	},
@@ -692,18 +587,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, views per post and posting cadence. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -715,18 +598,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['x'],
 				operation: ['x.engagement'],
-			},
-		},
-	},
-	{
-		displayName: 'Does one account follow another, and back. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/friendship/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.friendship'],
 			},
 		},
 	},
@@ -761,18 +632,6 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'List name, owner, exact member and follower counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/list/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.list'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -784,18 +643,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['x'],
 				operation: ['x.list'],
-			},
-		},
-	},
-	{
-		displayName: 'Accounts that follow an X List, as full profiles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/list-followers/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.list_followers'],
 			},
 		},
 	},
@@ -890,18 +737,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Full text, media and exact view counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.post'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1050,18 +885,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Latest or most liked posts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1269,18 +1092,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio and verification. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1364,18 +1175,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Posts by others that @mention an account. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/profile-mentions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.profile_mentions'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1547,18 +1346,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Communities by topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-communities/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.search_communities'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1842,18 +1629,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Hashtags related to a keyword or topic. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-hashtags/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.search_hashtags'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2116,18 +1891,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Posts by keyword, hashtag or @mention. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2427,18 +2190,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Accounts by name, keyword, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.search_profiles'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2720,18 +2471,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Live audio room with host, listeners and replay. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/space/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.space'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -2767,18 +2506,6 @@ export const fields: INodeProperties[] = [
 				description: 'Whether to set streams: also return the HLS playlist, at the same price: in streams while live, in platform_specific.x.replay_url once over, when X keeps the recording. Without it, a live Space lists streams in unknown_fields.',
 			},
 		],
-	},
-	{
-		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/x/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['x'],
-				operation: ['x.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

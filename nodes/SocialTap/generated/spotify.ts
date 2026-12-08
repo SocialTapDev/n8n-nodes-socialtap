@@ -108,63 +108,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Album Search',
-			value: 'spotify.search_albums',
-			description: 'Albums by keyword, artist or UPC',
-			action: 'Search albums',
-		},
-		{
-			name: 'Artist Search',
-			value: 'spotify.search_artists',
-			description: 'Artists and listener accounts by name',
-			action: 'Search artists',
-		},
-		{
-			name: 'Playlist Search',
-			value: 'spotify.search_playlists',
-			description: 'Playlists and their curators by keyword',
-			action: 'Search playlists',
-		},
-		{
-			name: 'Playlist Tracks',
-			value: 'spotify.playlist_tracks',
-			description: 'Plays, BPM, Camelot key and date added',
-			action: 'Get playlist tracks',
-		},
-		{
-			name: 'Podcast Episodes',
-			value: 'spotify.podcast_episodes',
-			description: 'Full descriptions and exact release times',
-			action: 'Get podcast episodes',
-		},
-		{
-			name: 'Podcast Search',
-			value: 'spotify.search_podcasts',
-			description: 'Podcasts by keyword, publisher or topic',
-			action: 'Search podcasts',
-		},
-		{
-			name: 'Track Search',
-			value: 'spotify.search_tracks',
-			description: 'Tracks by keyword, artist or ISRC',
-			action: 'Search tracks',
-		},
-	],
-	default: 'spotify.search_albums',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['spotify'],
-		},
-	},
-	options: [
-		{
 			name: 'Album',
 			value: 'spotify.album',
 			description: 'Full tracklist with plays, label and UPC',
@@ -242,18 +185,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Full tracklist with plays, label and UPC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/album/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.album'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -265,18 +196,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['spotify'],
 				operation: ['spotify.album'],
-			},
-		},
-	},
-	{
-		displayName: 'Monthly listeners, top cities and releases. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/artist/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.artist'],
 			},
 		},
 	},
@@ -366,18 +285,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact followers, owner and last update. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/playlist/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.playlist'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -389,18 +296,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['spotify'],
 				operation: ['spotify.playlist'],
-			},
-		},
-	},
-	{
-		displayName: 'Plays, BPM, Camelot key and date added. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/playlist-tracks/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.playlist_tracks'],
 			},
 		},
 	},
@@ -556,18 +451,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact rating, episode count and topics. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/podcast/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.podcast'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -579,18 +462,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['spotify'],
 				operation: ['spotify.podcast'],
-			},
-		},
-	},
-	{
-		displayName: 'Full descriptions and exact release times. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/podcast-episodes/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.podcast_episodes'],
 			},
 		},
 	},
@@ -762,18 +633,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Albums by keyword, artist or UPC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-albums/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.search_albums'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -817,18 +676,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Artists and listener accounts by name. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-artists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.search_artists'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -948,18 +795,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists and their curators by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-playlists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.search_playlists'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -1005,18 +840,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Podcasts by keyword, publisher or topic. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-podcasts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.search_podcasts'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -1060,18 +883,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Tracks by keyword, artist or ISRC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/search-tracks/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.search_tracks'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1250,18 +1061,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Song with exact plays, ISRC and songwriter credits. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/track/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.track'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1404,18 +1203,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of a podcast episode. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/spotify/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['spotify'],
-				operation: ['spotify.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

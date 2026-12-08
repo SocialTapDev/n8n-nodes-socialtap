@@ -53,27 +53,6 @@ export const triggerOperation: INodeProperties = {
 			description: 'Spotlight comments and replies with like counts',
 			action: 'Get comments',
 		},
-	],
-	default: 'snapchat.comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['snapchat'],
-		},
-	},
-	options: [
-		{
-			name: 'Comments',
-			value: 'snapchat.comments',
-			description: 'Spotlight comments and replies with like counts',
-			action: 'Get comments',
-		},
 		{
 			name: 'Profile',
 			value: 'snapchat.profile',
@@ -91,18 +70,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Spotlight comments and replies with like counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['snapchat'],
-				operation: ['snapchat.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -259,18 +226,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Subscribers, bio, Story and Spotlights. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['snapchat'],
-				operation: ['snapchat.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -354,18 +309,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Video or image with exact views and likes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/snapchat/spotlight/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['snapchat'],
-				operation: ['snapchat.spotlight'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

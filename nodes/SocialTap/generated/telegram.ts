@@ -54,33 +54,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Channel Posts',
-			value: 'telegram.channel_posts',
-			description: 'Full history with views and reactions',
-			action: 'Get channel posts',
-		},
-		{
-			name: 'Channel Search',
-			value: 'telegram.search_channels',
-			description: 'Channels for any topic, niche or name',
-			action: 'Search web results',
-		},
-	],
-	default: 'telegram.channel_posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['telegram'],
-		},
-	},
-	options: [
-		{
 			name: 'Channel',
 			value: 'telegram.channel',
 			description: 'Subscribers, bio and links of channels and groups',
@@ -109,18 +82,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Subscribers, bio and links of channels and groups. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/channel/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['telegram'],
-				operation: ['telegram.channel'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',
@@ -205,18 +166,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Full history with views and reactions. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/channel-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['telegram'],
-				operation: ['telegram.channel_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -394,18 +343,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Views, reactions, media and forwards. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['telegram'],
-				operation: ['telegram.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -548,18 +485,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Channels for any topic, niche or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/telegram/search-channels/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['telegram'],
-				operation: ['telegram.search_channels'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

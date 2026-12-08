@@ -60,33 +60,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Schedule',
-			value: 'twitch.schedule',
-			description: 'Upcoming streams a channel has announced',
-			action: 'Get schedule',
-		},
-		{
-			name: 'Videos',
-			value: 'twitch.videos',
-			description: 'Past broadcasts, highlights and uploads of a channel',
-			action: 'Get videos',
-		},
-	],
-	default: 'twitch.schedule',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['twitch'],
-		},
-	},
-	options: [
-		{
 			name: 'Profile',
 			value: 'twitch.profile',
 			description: 'Channel with exact followers and live status',
@@ -115,18 +88,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Channel with exact followers and live status. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitch'],
-				operation: ['twitch.profile'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',
@@ -213,18 +174,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Upcoming streams a channel has announced. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/schedule/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitch'],
-				operation: ['twitch.schedule'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -260,18 +209,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Clip transcript with timestamps, from its audio. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitch'],
-				operation: ['twitch.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -405,18 +342,6 @@ export const fields: INodeProperties[] = [
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only. Twitch clips have no captions and last a minute at most, so every clip is transcribed unless you send false, which returns no_transcript.',
 			},
 		],
-	},
-	{
-		displayName: 'Video or clip with exact views and its video files. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/video/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitch'],
-				operation: ['twitch.video'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -561,18 +486,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Past broadcasts, highlights and uploads of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/twitch/videos/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitch'],
-				operation: ['twitch.videos'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',

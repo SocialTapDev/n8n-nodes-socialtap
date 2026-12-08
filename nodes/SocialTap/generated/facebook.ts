@@ -126,75 +126,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
-			name: 'Group Posts',
-			value: 'facebook.group_posts',
-			description: 'Public group posts with exact counts',
-			action: 'Get group posts',
-		},
-		{
-			name: 'Group Search',
-			value: 'facebook.search_groups',
-			description: 'Groups by topic, place or name',
-			action: 'Search web results',
-		},
-		{
-			name: 'Page and People Search',
-			value: 'facebook.search_profiles',
-			description: 'Pages and people by name, niche or place',
-			action: 'Search web results',
-		},
-		{
-			name: 'Post Search',
-			value: 'facebook.search_posts',
-			description: 'Public posts and videos by keyword',
-			action: 'Search web results',
-		},
-		{
-			name: 'Profile Photos',
-			value: 'facebook.photos',
-			description: 'Full-size photos, uploaded or tagged',
-			action: 'Get profile photos',
-		},
-		{
-			name: 'Profile Posts',
-			value: 'facebook.posts',
-			description: 'Newest first, with exact reactions and shares',
-			action: 'Get profile posts',
-		},
-		{
-			name: 'Reels',
-			value: 'facebook.reels',
-			description: 'Newest first, with views and video files',
-			action: 'Get reels',
-		},
-	],
-	default: 'facebook.replies',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['facebook'],
-		},
-	},
-	options: [
-		{
-			name: 'Comment Replies',
-			value: 'facebook.replies',
-			description: 'Thread under a comment, both levels',
-			action: 'Get comment replies',
-		},
-		{
-			name: 'Comments',
-			value: 'facebook.comments',
-			description: 'Top-level, with exact reactions and reply counts',
-			action: 'Get comments',
-		},
-		{
 			name: 'Engagement',
 			value: 'facebook.engagement',
 			description: 'Engagement rate, cadence and top posts',
@@ -265,18 +196,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Top-level, with exact reactions and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -442,18 +361,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate, cadence and top posts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -469,18 +376,6 @@ export const fields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Member count, rules, admins and activity. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/group/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.group'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -492,18 +387,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['facebook'],
 				operation: ['facebook.group'],
-			},
-		},
-	},
-	{
-		displayName: 'Public group posts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/group-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.group_posts'],
 			},
 		},
 	},
@@ -686,18 +569,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Full-size photos, uploaded or tagged. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/photos/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.photos'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -888,18 +759,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post, photo, video or reel with exact counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1046,18 +905,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Newest first, with exact reactions and shares. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1227,18 +1074,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower count, contact info and hours. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1322,18 +1157,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Newest first, with views and video files. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/reels/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.reels'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1507,18 +1330,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Thread under a comment, both levels. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/replies/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.replies'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1672,18 +1483,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Groups by topic, place or name. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-groups/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.search_groups'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1965,18 +1764,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Public posts and videos by keyword. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2289,18 +2076,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Pages and people by name, niche or place. Price: 1 credit + 1 per result filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.search_profiles'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2597,18 +2372,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of a video or reel. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook'],
-				operation: ['facebook.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

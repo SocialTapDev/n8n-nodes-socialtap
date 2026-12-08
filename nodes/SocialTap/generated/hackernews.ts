@@ -96,69 +96,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Comment Search',
-			value: 'hackernews.search_comments',
-			description: 'Comments by keyword, ranked or newest first',
-			action: 'Search comments',
-		},
-		{
-			name: 'Comments',
-			value: 'hackernews.comments',
-			description: 'Comments and replies on a story, in thread order',
-			action: 'Get comments',
-		},
-		{
-			name: 'Feed',
-			value: 'hackernews.feed_stories',
-			description: 'Front page, new, best, Ask HN, Show HN and jobs',
-			action: 'Get feed',
-		},
-		{
-			name: 'Search',
-			value: 'hackernews.search_stories',
-			description: 'Stories by keyword, ranked or newest first',
-			action: 'Search stories',
-		},
-		{
-			name: 'User Comments',
-			value: 'hackernews.user_comments',
-			description: 'Every comment a user wrote, newest first',
-			action: 'Get user comments',
-		},
-		{
-			name: 'User Favorites',
-			value: 'hackernews.user_favorites',
-			description: 'Stories a user saved, with points and comments',
-			action: 'Get user favorites',
-		},
-		{
-			name: 'User Stories',
-			value: 'hackernews.user_stories',
-			description: 'Every story a user posted, newest first',
-			action: 'Get user stories',
-		},
-		{
-			name: 'Who Is Hiring',
-			value: 'hackernews.whoishiring_jobs',
-			description: 'Jobs from a month\'s Who is hiring thread',
-			action: 'Get who is hiring',
-		},
-	],
-	default: 'hackernews.search_comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['hackernews'],
-		},
-	},
-	options: [
-		{
 			name: 'Comment',
 			value: 'hackernews.comment',
 			description: 'One comment with its story, parent and thread depth',
@@ -229,18 +166,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'One comment with its story, parent and thread depth. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/comment/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.comment'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -363,18 +288,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Comments and replies on a story, in thread order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.comments'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -542,18 +455,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Front page, new, best, Ask HN, Show HN and jobs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/feed-stories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.feed_stories'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',
@@ -739,18 +640,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Comments by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/search-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.search_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -948,18 +837,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Stories by keyword, ranked or newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/search-stories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.search_stories'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1247,18 +1124,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Story, job or poll with exact points and comment count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/story/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.story'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1402,18 +1267,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact karma, about text and submission count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.user'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1497,18 +1350,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Every comment a user wrote, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.user_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1656,18 +1497,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Stories a user saved, with points and comments. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-favorites/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.user_favorites'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1819,18 +1648,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Every story a user posted, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/user-stories/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.user_stories'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -2035,18 +1852,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Jobs from a month\'s Who is hiring thread. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/hackernews/whoishiring-jobs/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['hackernews'],
-				operation: ['hackernews.whoishiring_jobs'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',

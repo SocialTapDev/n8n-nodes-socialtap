@@ -54,39 +54,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Reviews',
-			value: 'tiktokshop.reviews',
-			description: 'Star ratings, text and photos for a product',
-			action: 'Get reviews',
-		},
-		{
-			name: 'Search',
-			value: 'tiktokshop.search_products',
-			description: 'Products by keyword, with price and units sold',
-			action: 'Search products',
-		},
-		{
-			name: 'Store Products',
-			value: 'tiktokshop.products',
-			description: 'Products a store sells, best sellers first',
-			action: 'Get store products',
-		},
-	],
-	default: 'tiktokshop.reviews',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['tiktokshop'],
-		},
-	},
-	options: [
-		{
 			name: 'Product',
 			value: 'tiktokshop.product',
 			description: 'Price, variants, stock and units sold',
@@ -116,18 +83,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Price, variants, stock and units sold. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/product/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktokshop'],
-				operation: ['tiktokshop.product'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -139,18 +94,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['tiktokshop'],
 				operation: ['tiktokshop.product'],
-			},
-		},
-	},
-	{
-		displayName: 'Products a store sells, best sellers first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/products/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktokshop'],
-				operation: ['tiktokshop.products'],
 			},
 		},
 	},
@@ -190,18 +133,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Star ratings, text and photos for a product. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/reviews/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktokshop'],
-				operation: ['tiktokshop.reviews'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -313,18 +244,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Products by keyword, with price and units sold. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktokshop/search-products/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktokshop'],
-				operation: ['tiktokshop.search_products'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

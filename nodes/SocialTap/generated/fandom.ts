@@ -108,63 +108,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get discussions replies',
 		},
 		{
-			name: 'Recent Changes',
-			value: 'fandom.wiki_activity',
-			description: 'A wiki\'s edits, new pages, uploads and log entries',
-			action: 'Get recent changes',
-		},
-		{
-			name: 'Wiki Activity Feed',
-			value: 'fandom.wiki_recent_posts',
-			description: 'New posts, replies, article comments, wall posts',
-			action: 'Get wiki activity feed',
-		},
-		{
-			name: 'Wiki Pages',
-			value: 'fandom.wiki_pages',
-			description: 'Every page of a wiki, or a category\'s members',
-			action: 'Get wiki pages',
-		},
-		{
-			name: 'Wiki Search',
-			value: 'fandom.search_wiki_pages',
-			description: 'Search one wiki\'s pages by keyword',
-			action: 'Search wiki pages',
-		},
-	],
-	default: 'fandom.wiki_page_comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['fandom'],
-		},
-	},
-	options: [
-		{
-			name: 'Article Comments',
-			value: 'fandom.wiki_page_comments',
-			description: 'Comments on a wiki page with replies and upvotes',
-			action: 'Get article comments',
-		},
-		{
-			name: 'Discussions',
-			value: 'fandom.wiki_posts',
-			description: 'Discussions threads with text, images, polls and replies',
-			action: 'Get discussions',
-		},
-		{
-			name: 'Discussions Replies',
-			value: 'fandom.comments',
-			description: 'Thread replies with text, author and upvotes',
-			action: 'Get discussions replies',
-		},
-		{
 			name: 'Post',
 			value: 'fandom.post',
 			description: 'Discussions thread with text, images, poll and upvotes',
@@ -211,18 +154,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Thread replies with text, author and upvotes. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -396,18 +327,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Discussions thread with text, images, poll and upvotes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -560,18 +479,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Search one wiki\'s pages by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/search-wiki-pages/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.search_wiki_pages'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -640,18 +547,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Wiki stats, admins, language and Discussions activity. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -688,18 +583,6 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -)',
 			},
 		],
-	},
-	{
-		displayName: 'A wiki\'s edits, new pages, uploads and log entries. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-activity/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_activity'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -817,18 +700,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Article text, wikitext and infoboxes as fields. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-page/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_page'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -872,18 +743,6 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -)',
 			},
 		],
-	},
-	{
-		displayName: 'Comments on a wiki page with replies and upvotes. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-page-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_page_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1041,18 +900,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Every page of a wiki, or a category\'s members. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-pages/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_pages'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1150,18 +997,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Discussions threads with text, images, polls and replies. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1366,18 +1201,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'New posts, replies, article comments, wall posts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/fandom/wiki-recent-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['fandom'],
-				operation: ['fandom.wiki_recent_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

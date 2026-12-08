@@ -66,39 +66,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Advertiser Ads',
-			value: 'facebook.ads',
-			description: 'Active and past ads of one Page',
-			action: 'Get advertiser ads',
-		},
-		{
-			name: 'Advertiser Search',
-			value: 'facebook.search_advertisers',
-			description: 'Advertisers by name, with Page IDs',
-			action: 'Search advertisers',
-		},
-		{
-			name: 'Search',
-			value: 'facebook.search_ads',
-			description: 'Ads by keyword, with creatives and run dates',
-			action: 'Search ads',
-		},
-	],
-	default: 'facebook.ads',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['facebook-ad-library'],
-		},
-	},
-	options: [
-		{
 			name: 'Ad',
 			value: 'facebook.ad',
 			description: 'Creatives, run dates, placements and EU reach',
@@ -133,18 +100,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Creatives, run dates, placements and EU reach. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ad/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.ad'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -232,18 +187,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of what a video ad says. Price: 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ad-transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.ad_transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -376,18 +319,6 @@ export const fields: INodeProperties[] = [
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only. Ad Library videos have no captions, so false always returns no_transcript. A video past the speech-to-text length limit returns no_transcript too.',
 			},
 		],
-	},
-	{
-		displayName: 'Active and past ads of one Page. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -585,18 +516,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertiser profile and linked Instagram. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/advertiser/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.advertiser'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -680,18 +599,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Ads by keyword, with creatives and run dates. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.search_ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -841,18 +748,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Advertisers by name, with Page IDs. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-advertisers/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-ad-library'],
-				operation: ['facebook.search_advertisers'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

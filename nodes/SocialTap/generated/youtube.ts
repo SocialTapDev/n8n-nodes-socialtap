@@ -156,111 +156,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Channel Playlists',
-			value: 'youtube.playlists',
-			description: 'Playlists, podcasts and shows of a channel',
-			action: 'Get channel playlists',
-		},
-		{
-			name: 'Channel Search',
-			value: 'youtube.search_profiles',
-			description: 'Channels by keyword, with subscribers and handles',
-			action: 'Search profiles',
-		},
-		{
-			name: 'Channel Videos',
-			value: 'youtube.posts',
-			description: 'Videos, shorts and live streams of a channel',
-			action: 'Get channel videos',
-		},
-		{
-			name: 'Comment Replies',
-			value: 'youtube.replies',
-			description: 'Replies under a comment, with likes and authors',
-			action: 'Get comment replies',
-		},
-		{
-			name: 'Comments',
-			value: 'youtube.comments',
-			description: 'Newest or top first, with likes and reply counts',
-			action: 'Get comments',
-		},
-		{
-			name: 'Community Posts',
-			value: 'youtube.channel_posts',
-			description: 'Community posts of a channel: text, images, polls',
-			action: 'Get community posts',
-		},
-		{
-			name: 'Hashtag Videos',
-			value: 'youtube.hashtag_posts',
-			description: 'Videos and shorts under a hashtag with exact views',
-			action: 'Get hashtag videos',
-		},
-		{
-			name: 'Playlist Search',
-			value: 'youtube.search_playlists',
-			description: 'Playlists, podcasts and courses by keyword',
-			action: 'Search playlists',
-		},
-		{
-			name: 'Playlist Videos',
-			value: 'youtube.playlist_posts',
-			description: 'Videos of any playlist with channel and views',
-			action: 'Get playlist videos',
-		},
-		{
-			name: 'Related Videos',
-			value: 'youtube.post_related_posts',
-			description: 'Videos YouTube recommends next, with views',
-			action: 'Get related videos',
-		},
-		{
-			name: 'Search',
-			value: 'youtube.search_posts',
-			description: 'Videos, shorts and live streams by keyword',
-			action: 'Search posts',
-		},
-		{
-			name: 'Search Suggestions',
-			value: 'youtube.search_suggestions',
-			description: 'Search box autocomplete for a partial query',
-			action: 'Search suggestions',
-		},
-		{
-			name: 'Sound Shorts',
-			value: 'youtube.sound_posts',
-			description: 'Shorts that use a sound, with views and channels',
-			action: 'Get sound shorts',
-		},
-		{
-			name: 'Trending Shorts',
-			value: 'youtube.trending_posts',
-			description: 'The Shorts feed a new visitor sees, by country',
-			action: 'Get trending shorts',
-		},
-		{
-			name: 'Trending Videos',
-			value: 'youtube.top_posts',
-			description: 'Trending and top music videos by country',
-			action: 'Get trending videos',
-		},
-	],
-	default: 'youtube.playlists',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['youtube'],
-		},
-	},
-	options: [
-		{
 			name: 'Channel',
 			value: 'youtube.profile',
 			description: 'Subscribers, exact view counts and social links',
@@ -379,18 +274,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Community posts of a channel: text, images, polls. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/channel-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.channel_posts'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',
@@ -563,18 +446,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Newest or top first, with likes and reply counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.comments'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -739,18 +610,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'MP4 and audio files of shorts and videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/download/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.download'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -762,18 +621,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['youtube'],
 				operation: ['youtube.download'],
-			},
-		},
-	},
-	{
-		displayName: 'Views per upload, cadence and outlier videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.engagement'],
 			},
 		},
 	},
@@ -823,18 +670,6 @@ export const fields: INodeProperties[] = [
 				description: 'The uploads the figures cover: the channel\'s latest videos or its latest shorts',
 			},
 		],
-	},
-	{
-		displayName: 'Videos and shorts under a hashtag with exact views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/hashtag-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.hashtag_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1025,18 +860,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Owner, video count and exact views of any playlist. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlist/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.playlist'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1048,18 +871,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['youtube'],
 				operation: ['youtube.playlist'],
-			},
-		},
-	},
-	{
-		displayName: 'Videos of any playlist with channel and views. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlist-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.playlist_posts'],
 			},
 		},
 	},
@@ -1219,18 +1030,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists, podcasts and shows of a channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/playlists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.playlists'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1283,18 +1082,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Video, short or community post with exact counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.post'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1451,18 +1238,6 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The title and description in this language, each one the uploader translated; otherwise the video\'s own. One of YouTube\'s languages (en, es, pt, ja, ko, zh-TW, …). language is set to it when the description comes back translated, and is null otherwise.',
 			},
 		],
-	},
-	{
-		displayName: 'Videos YouTube recommends next, with views. Price: 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/post-related-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.post_related_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1651,18 +1426,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Videos, shorts and live streams of a channel. Price: 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1891,18 +1654,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Subscribers, exact view counts and social links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -1986,18 +1737,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Replies under a comment, with likes and authors. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/replies/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.replies'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -2155,18 +1894,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Playlists, podcasts and courses by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-playlists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.search_playlists'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2227,18 +1954,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Videos, shorts and live streams by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -2483,18 +2198,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Channels by keyword, with subscribers and handles. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.search_profiles'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2587,18 +2290,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Search box autocomplete for a partial query. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/search-suggestions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.search_suggestions'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -2650,18 +2341,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Shorts that use a sound, with views and channels. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/sound-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.sound_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -2817,18 +2496,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Trending and top music videos by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/top-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.top_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',
@@ -3080,18 +2747,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Timed transcript from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.transcript'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -3223,18 +2878,6 @@ export const fields: INodeProperties[] = [
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only.',
 			},
 		],
-	},
-	{
-		displayName: 'The Shorts feed a new visitor sees, by country. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/youtube/trending-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['youtube'],
-				operation: ['youtube.trending_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',

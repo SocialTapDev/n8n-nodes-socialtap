@@ -48,33 +48,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Location Search',
-			value: 'facebook.search_places',
-			description: 'Location IDs for a city or postal code',
-			action: 'Search places',
-		},
-		{
-			name: 'Search',
-			value: 'facebook.search_listings',
-			description: 'Listings by keyword and location, with prices',
-			action: 'Search listings',
-		},
-	],
-	default: 'facebook.search_places',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['facebook-marketplace'],
-		},
-	},
-	options: [
-		{
 			name: 'Listing',
 			value: 'facebook.listing',
 			description: 'Item for sale with price, photos and seller',
@@ -98,18 +71,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Item for sale with price, photos and seller. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/listing/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-marketplace'],
-				operation: ['facebook.listing'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -121,18 +82,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['facebook-marketplace'],
 				operation: ['facebook.listing'],
-			},
-		},
-	},
-	{
-		displayName: 'Listings by keyword and location, with prices. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-listings/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-marketplace'],
-				operation: ['facebook.search_listings'],
 			},
 		},
 	},
@@ -339,18 +288,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Location IDs for a city or postal code. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-places/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-marketplace'],
-				operation: ['facebook.search_places'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

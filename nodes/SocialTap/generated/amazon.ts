@@ -108,63 +108,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get offers',
 		},
 		{
-			name: 'Product Search',
-			value: 'amazon.search_products',
-			description: 'Products by keyword with price, rating and sales',
-			action: 'Search products',
-		},
-		{
-			name: 'Reviews',
-			value: 'amazon.reviews',
-			description: 'Top customer reviews of a product, by marketplace',
-			action: 'Get reviews',
-		},
-		{
-			name: 'Shop Lists',
-			value: 'amazon.shop_lists',
-			description: 'Influencer idea lists with product counts and products',
-			action: 'Get shop lists',
-		},
-		{
-			name: 'Shop Posts',
-			value: 'amazon.shop_posts',
-			description: 'Storefront videos and photos with tagged products',
-			action: 'Get shop posts',
-		},
-	],
-	default: 'amazon.top_products',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['amazon'],
-		},
-	},
-	options: [
-		{
-			name: 'Best Sellers',
-			value: 'amazon.top_products',
-			description: 'Top 100 products of any category, ranked',
-			action: 'Get best sellers',
-		},
-		{
-			name: 'Deals',
-			value: 'amazon.deal_products',
-			description: 'Today\'s Deals with deal price, badge and end time',
-			action: 'Get deals',
-		},
-		{
-			name: 'Offers',
-			value: 'amazon.offers',
-			description: 'Every seller\'s price, condition and delivery for an ASIN',
-			action: 'Get offers',
-		},
-		{
 			name: 'Product',
 			value: 'amazon.product',
 			description: 'Price, rating, monthly sales and specs by ASIN',
@@ -212,18 +155,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Today\'s Deals with deal price, badge and end time. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/deal-products/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.deal_products'],
-			},
-		},
-	},
-	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -260,18 +191,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Every seller\'s price, condition and delivery for an ASIN. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/offers/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.offers'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -319,18 +238,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Price, rating, monthly sales and specs by ASIN. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/product/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.product'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -367,18 +274,6 @@ export const fields: INodeProperties[] = [
 				description: 'Region: an ISO 3166-1 alpha-2 country code such as US or BR (case-insensitive). The Amazon marketplace, by its country: US (amazon.com), GB (amazon.co.uk), DE, JP, IN, … Prices, stock and sellers are that marketplace\'s, in its currency. Default: the link\'s marketplace, else US.',
 			},
 		],
-	},
-	{
-		displayName: 'Top customer reviews of a product, by marketplace. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/reviews/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.reviews'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -516,18 +411,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Products by keyword with price, rating and sales. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/search-products/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.search_products'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -600,18 +483,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Seller ratings, feedback counts and business details. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/seller/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.seller'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -707,18 +578,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Influencer storefront profiles, curations and picks. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.shop'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -812,18 +671,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Influencer idea lists with product counts and products. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop-lists/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.shop_lists'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -867,18 +714,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Storefront videos and photos with tagged products. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/shop-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.shop_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1059,18 +894,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Top 100 products of any category, ranked. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/amazon/top-products/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['amazon'],
-				operation: ['amazon.top_products'],
-			},
-		},
 	},
 	{
 		displayName: 'Category',

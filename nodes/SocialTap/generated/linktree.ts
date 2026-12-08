@@ -24,7 +24,7 @@ export const operation: INodeProperties = {
 	default: 'linktree.profile',
 };
 
-export const monitorOperation: INodeProperties = {
+export const triggerOperation: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
 	type: 'options',
@@ -46,18 +46,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Every link on a page, with social icons and email. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linktree/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linktree'],
-				operation: ['linktree.profile'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',

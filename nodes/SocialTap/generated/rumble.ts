@@ -72,39 +72,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Channel Videos',
-			value: 'rumble.posts',
-			description: 'Videos, shorts and live streams of any channel',
-			action: 'Get channel videos',
-		},
-		{
-			name: 'Comments',
-			value: 'rumble.comments',
-			description: 'Comments and replies on a video or live stream',
-			action: 'Get comments',
-		},
-		{
-			name: 'Search',
-			value: 'rumble.search_posts',
-			description: 'Videos, shorts and live streams for any keyword',
-			action: 'Search posts',
-		},
-	],
-	default: 'rumble.posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['rumble'],
-		},
-	},
-	options: [
-		{
 			name: 'Channel',
 			value: 'rumble.profile',
 			description: 'Follower, video and view counts of channels and users',
@@ -145,18 +112,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Comments and replies on a video or live stream. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -322,18 +277,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Engagement rate from a channel\'s latest videos. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -383,18 +326,6 @@ export const fields: INodeProperties[] = [
 				description: 'The tab whose uploads the figures cover. live: the Livestreams tab, where many Rumble shows have most of their audience: past streams, plus the one on air and scheduled ones, whose counts are still growing.',
 			},
 		],
-	},
-	{
-		displayName: 'Video, short or stream with views, likes and dislikes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.post'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -543,18 +474,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Videos, shorts and live streams of any channel. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -779,18 +698,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Follower, video and view counts of channels and users. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -874,18 +781,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Videos, shorts and live streams for any keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1112,18 +1007,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Timed transcript of any video or past stream. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/rumble/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['rumble'],
-				operation: ['rumble.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

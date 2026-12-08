@@ -24,7 +24,7 @@ export const operation: INodeProperties = {
 	default: 'linkbio.profile',
 };
 
-export const monitorOperation: INodeProperties = {
+export const triggerOperation: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
 	type: 'options',
@@ -46,18 +46,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Link list, social icons, emails and phone numbers. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkbio/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkbio'],
-				operation: ['linkbio.profile'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',

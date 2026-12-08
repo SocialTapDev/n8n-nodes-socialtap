@@ -24,7 +24,7 @@ export const operation: INodeProperties = {
 	default: 'pillar.page',
 };
 
-export const monitorOperation: INodeProperties = {
+export const triggerOperation: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
 	type: 'options',
@@ -46,18 +46,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Links with click counts, products and audience. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/pillar/page/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['pillar'],
-				operation: ['pillar.page'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',

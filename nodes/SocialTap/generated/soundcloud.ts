@@ -48,27 +48,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Artist Tracks',
-			value: 'soundcloud.tracks',
-			description: 'Newest first, with exact plays and ISRC',
-			action: 'Get artist tracks',
-		},
-	],
-	default: 'soundcloud.tracks',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['soundcloud'],
-		},
-	},
-	options: [
-		{
 			name: 'Artist',
 			value: 'soundcloud.artist',
 			description: 'Exact followers, bio and social links',
@@ -91,18 +70,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Exact followers, bio and social links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/artist/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['soundcloud'],
-				operation: ['soundcloud.artist'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',
@@ -187,18 +154,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Exact plays, likes, reposts and ISRC. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/track/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['soundcloud'],
-				operation: ['soundcloud.track'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -343,18 +298,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Newest first, with exact plays and ISRC. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/soundcloud/tracks/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['soundcloud'],
-				operation: ['soundcloud.tracks'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',

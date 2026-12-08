@@ -24,7 +24,7 @@ export const operation: INodeProperties = {
 	default: 'komi.page',
 };
 
-export const monitorOperation: INodeProperties = {
+export const triggerOperation: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
 	type: 'options',
@@ -46,18 +46,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Products, discount codes, music, events and links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/komi/page/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['komi'],
-				operation: ['komi.page'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',

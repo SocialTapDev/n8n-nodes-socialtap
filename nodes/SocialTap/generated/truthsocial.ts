@@ -48,27 +48,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Posts',
-			value: 'truthsocial.posts',
-			description: 'Truths and ReTruths of any account, newest first',
-			action: 'Get posts',
-		},
-	],
-	default: 'truthsocial.posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['truthsocial'],
-		},
-	},
-	options: [
-		{
 			name: 'Post',
 			value: 'truthsocial.post',
 			description: 'Truth or ReTruth with exact reply and like counts',
@@ -91,18 +70,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Truth or ReTruth with exact reply and like counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['truthsocial'],
-				operation: ['truthsocial.post'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -250,18 +217,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Truths and ReTruths of any account, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['truthsocial'],
-				operation: ['truthsocial.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -429,18 +384,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Exact follower counts, bio, links and join date. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/truthsocial/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['truthsocial'],
-				operation: ['truthsocial.profile'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',

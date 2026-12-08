@@ -207,144 +207,8 @@ export const resources: INodePropertyOptions[] = [
 	},
 ];
 
-/** The resources that have a list to watch (the trigger's). */
+/** The resources that have an endpoint a monitor can watch (the trigger's). */
 export const triggerResources: INodePropertyOptions[] = [
-	{
-		name: 'Amazon',
-		value: 'amazon',
-	},
-	{
-		name: 'Apple Music',
-		value: 'applemusic',
-	},
-	{
-		name: 'Bluesky',
-		value: 'bluesky',
-	},
-	{
-		name: 'Cosmos',
-		value: 'cosmos',
-	},
-	{
-		name: 'Facebook',
-		value: 'facebook',
-	},
-	{
-		name: 'Facebook Ad Library',
-		value: 'facebook-ad-library',
-	},
-	{
-		name: 'Facebook Events',
-		value: 'facebook-events',
-	},
-	{
-		name: 'Facebook Marketplace',
-		value: 'facebook-marketplace',
-	},
-	{
-		name: 'Fandom',
-		value: 'fandom',
-	},
-	{
-		name: 'GitHub',
-		value: 'github',
-	},
-	{
-		name: 'Google Ads Transparency Center',
-		value: 'google-ads-transparency',
-	},
-	{
-		name: 'Google Maps',
-		value: 'googlemaps',
-	},
-	{
-		name: 'Hacker News',
-		value: 'hackernews',
-	},
-	{
-		name: 'Instagram',
-		value: 'instagram',
-	},
-	{
-		name: 'Kwai',
-		value: 'kwai',
-	},
-	{
-		name: 'LinkedIn',
-		value: 'linkedin',
-	},
-	{
-		name: 'LinkedIn Ad Library',
-		value: 'linkedin-ad-library',
-	},
-	{
-		name: 'Pinterest',
-		value: 'pinterest',
-	},
-	{
-		name: 'Reddit',
-		value: 'reddit',
-	},
-	{
-		name: 'Rumble',
-		value: 'rumble',
-	},
-	{
-		name: 'Snapchat',
-		value: 'snapchat',
-	},
-	{
-		name: 'SoundCloud',
-		value: 'soundcloud',
-	},
-	{
-		name: 'Spotify',
-		value: 'spotify',
-	},
-	{
-		name: 'Telegram',
-		value: 'telegram',
-	},
-	{
-		name: 'Threads',
-		value: 'threads',
-	},
-	{
-		name: 'TikTok',
-		value: 'tiktok',
-	},
-	{
-		name: 'TikTok Ad Library',
-		value: 'tiktok-ad-library',
-	},
-	{
-		name: 'TikTok Shop',
-		value: 'tiktokshop',
-	},
-	{
-		name: 'Truth Social',
-		value: 'truthsocial',
-	},
-	{
-		name: 'Twitch',
-		value: 'twitch',
-	},
-	{
-		name: 'X',
-		value: 'x',
-	},
-	{
-		name: 'Yelp',
-		value: 'yelp',
-	},
-	{
-		name: 'YouTube',
-		value: 'youtube',
-	},
-];
-
-/** The resources that have an endpoint a monitor can watch (the monitor trigger's). */
-export const monitorResources: INodePropertyOptions[] = [
 	{
 		name: 'Amazon',
 		value: 'amazon',
@@ -829,7 +693,7 @@ export const options: INodeProperties = {
 	],
 };
 
-/** The trigger's operation selectors (lists only) and fields, by resource. */
+/** The trigger's operation selectors (endpoints a monitor can watch) and fields, by resource. */
 export const triggerProperties: INodeProperties[] = [
 	amazon.triggerOperation,
 	...amazon.fields,
@@ -859,12 +723,24 @@ export const triggerProperties: INodeProperties[] = [
 	...hackernews.fields,
 	instagram.triggerOperation,
 	...instagram.fields,
+	kick.triggerOperation,
+	...kick.fields,
+	komi.triggerOperation,
+	...komi.fields,
 	kwai.triggerOperation,
 	...kwai.fields,
 	linkedin.triggerOperation,
 	...linkedin.fields,
 	linkedinAdLibrary.triggerOperation,
 	...linkedinAdLibrary.fields,
+	linkme.triggerOperation,
+	...linkme.fields,
+	linktree.triggerOperation,
+	...linktree.fields,
+	linkbio.triggerOperation,
+	...linkbio.fields,
+	pillar.triggerOperation,
+	...pillar.fields,
 	pinterest.triggerOperation,
 	...pinterest.fields,
 	reddit.triggerOperation,
@@ -899,89 +775,7 @@ export const triggerProperties: INodeProperties[] = [
 	...youtube.fields,
 ];
 
-/** The monitor trigger's operation selectors (endpoints a monitor can watch) and fields, by resource. */
-export const monitorProperties: INodeProperties[] = [
-	amazon.monitorOperation,
-	...amazon.fields,
-	applemusic.monitorOperation,
-	...applemusic.fields,
-	bluesky.monitorOperation,
-	...bluesky.fields,
-	cosmos.monitorOperation,
-	...cosmos.fields,
-	facebook.monitorOperation,
-	...facebook.fields,
-	facebookAdLibrary.monitorOperation,
-	...facebookAdLibrary.fields,
-	facebookEvents.monitorOperation,
-	...facebookEvents.fields,
-	facebookMarketplace.monitorOperation,
-	...facebookMarketplace.fields,
-	fandom.monitorOperation,
-	...fandom.fields,
-	github.monitorOperation,
-	...github.fields,
-	googleAdsTransparency.monitorOperation,
-	...googleAdsTransparency.fields,
-	googlemaps.monitorOperation,
-	...googlemaps.fields,
-	hackernews.monitorOperation,
-	...hackernews.fields,
-	instagram.monitorOperation,
-	...instagram.fields,
-	kick.monitorOperation,
-	...kick.fields,
-	komi.monitorOperation,
-	...komi.fields,
-	kwai.monitorOperation,
-	...kwai.fields,
-	linkedin.monitorOperation,
-	...linkedin.fields,
-	linkedinAdLibrary.monitorOperation,
-	...linkedinAdLibrary.fields,
-	linkme.monitorOperation,
-	...linkme.fields,
-	linktree.monitorOperation,
-	...linktree.fields,
-	linkbio.monitorOperation,
-	...linkbio.fields,
-	pillar.monitorOperation,
-	...pillar.fields,
-	pinterest.monitorOperation,
-	...pinterest.fields,
-	reddit.monitorOperation,
-	...reddit.fields,
-	rumble.monitorOperation,
-	...rumble.fields,
-	snapchat.monitorOperation,
-	...snapchat.fields,
-	soundcloud.monitorOperation,
-	...soundcloud.fields,
-	spotify.monitorOperation,
-	...spotify.fields,
-	telegram.monitorOperation,
-	...telegram.fields,
-	threads.monitorOperation,
-	...threads.fields,
-	tiktok.monitorOperation,
-	...tiktok.fields,
-	tiktokAdLibrary.monitorOperation,
-	...tiktokAdLibrary.fields,
-	tiktokshop.monitorOperation,
-	...tiktokshop.fields,
-	truthsocial.monitorOperation,
-	...truthsocial.fields,
-	twitch.monitorOperation,
-	...twitch.fields,
-	x.monitorOperation,
-	...x.fields,
-	yelp.monitorOperation,
-	...yelp.fields,
-	youtube.monitorOperation,
-	...youtube.fields,
-];
-
-/** The monitor trigger's interval, its bounds and default from the catalog. */
+/** The trigger's interval, its bounds and default from the catalog. */
 export const intervalProperty: INodeProperties = {
 	displayName: 'Check Every (Minutes)',
 	name: 'intervalMinutes',
@@ -992,5 +786,5 @@ export const intervalProperty: INodeProperties = {
 		numberPrecision: 0,
 	},
 	default: 60,
-	description: 'Minutes between checks, from 5 (60 until your account has paid) to 43200. Each check is charged as one request of the endpoint per page it reads; failed checks are free.',
+	description: 'Minutes between checks, from 5 (60 until your account has paid) to 43200',
 };

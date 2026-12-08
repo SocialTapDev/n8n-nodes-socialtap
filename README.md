@@ -4,8 +4,7 @@
 The [SocialTap](https://socialtap.dev/?ref=gh-n8n-nodes-socialtap) node for [n8n](https://n8n.io): public social media data from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 34 more platforms, in one schema. Send a public link, a handle or a search; get profiles, posts, comments, transcripts, ads and more back as n8n items. Failed requests are free.
 
 - **SocialTap** node: 323 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
-- **SocialTap Trigger** node: polls any list (an account's posts, a post's comments, a search) and starts the workflow for each new item.
-- **SocialTap Monitor Trigger** node: starts the workflow as soon as a SocialTap monitor finds a new item in a list or a change to a field you watch (a follower count, a view count). Activating the workflow creates the monitor, and deactivating it deletes the monitor.
+- **SocialTap Trigger** node: starts the workflow when a list has a new item (an account's posts, a post's comments, a search) or a field you watch changes (a follower count, a view count). It runs on a SocialTap monitor: activating the workflow creates the monitor, and deactivating it deletes the monitor.
 
 ## Install
 
@@ -18,7 +17,53 @@ In n8n, open **Settings → Community nodes → Install**, enter `n8n-nodes-soci
 
 ## Credits
 
-Each operation shows its price. A list is charged per page; Return All walks at most 100 pages. Failed requests are free, and with **Options → Max Age** a cached answer is free too. Set **Options → Max Credits** to cap what one request may cost. Prices: [socialtap.dev/pricing/](https://socialtap.dev/pricing/?ref=gh-n8n-nodes-socialtap).
+Each successful request is charged in credits, and failed requests are free. A list is charged per page, and Return All walks at most 100 pages. Each trigger check is charged like one request of its endpoint per page it reads (**Options → Pages Per Check** sets the most); failed checks are free. With **Options → Max Age**, a cached answer is free. **Options → Max Credits** caps what one request may cost. Every price: [socialtap.dev/pricing/](https://socialtap.dev/pricing/?ref=gh-n8n-nodes-socialtap).
+
+Most operations cost 1 credit per request, or per page of a list. These cost more:
+
+- TikTok [Audience](https://socialtap.dev/docs/reference/tiktok/audience/?ref=gh-n8n-nodes-socialtap): 5 credits per request
+- TikTok [Hashtag Search](https://socialtap.dev/docs/reference/tiktok/search-hashtags/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- TikTok [User Search](https://socialtap.dev/docs/reference/tiktok/search-profiles/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- TikTok [Sound Search](https://socialtap.dev/docs/reference/tiktok/search-sounds/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- TikTok [Top Search](https://socialtap.dev/docs/reference/tiktok/search-top/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- TikTok [Transcript](https://socialtap.dev/docs/reference/tiktok/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Instagram [Location Search](https://socialtap.dev/docs/reference/instagram/search-places/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Instagram [User Search](https://socialtap.dev/docs/reference/instagram/search-profiles/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Instagram [Audio Search](https://socialtap.dev/docs/reference/instagram/search-sounds/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Instagram [Reels Transcript](https://socialtap.dev/docs/reference/instagram/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Facebook [Group Search](https://socialtap.dev/docs/reference/facebook/search-groups/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Facebook [Post Search](https://socialtap.dev/docs/reference/facebook/search-posts/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Facebook [Page and People Search](https://socialtap.dev/docs/reference/facebook/search-profiles/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Facebook [Video Transcript](https://socialtap.dev/docs/reference/facebook/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Facebook Ad Library [Ad Transcript](https://socialtap.dev/docs/reference/facebook/ad-transcript/?ref=gh-n8n-nodes-socialtap): 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- YouTube [Related Videos](https://socialtap.dev/docs/reference/youtube/post-related-posts/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page
+- YouTube [Channel Videos](https://socialtap.dev/docs/reference/youtube/posts/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per started group of 15 videos filled in (with fill=true) per page
+- YouTube [Transcript](https://socialtap.dev/docs/reference/youtube/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Reddit [Video Transcript](https://socialtap.dev/docs/reference/reddit/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Apple Podcasts [Transcript](https://socialtap.dev/docs/reference/applepodcasts/transcript/?ref=gh-n8n-nodes-socialtap): 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Kick [Clip Transcript](https://socialtap.dev/docs/reference/kick/transcript/?ref=gh-n8n-nodes-socialtap): 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- LinkedIn [Comments](https://socialtap.dev/docs/reference/linkedin/comments/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 5 credits (data partner) per page
+- LinkedIn [Employees](https://socialtap.dev/docs/reference/linkedin/employees/?ref=gh-n8n-nodes-socialtap): 5 credits per page
+- LinkedIn [Engagement](https://socialtap.dev/docs/reference/linkedin/engagement/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 15 credits (data partner) per request
+- LinkedIn [Following](https://socialtap.dev/docs/reference/linkedin/following/?ref=gh-n8n-nodes-socialtap): 5 credits per page
+- LinkedIn [Reactions](https://socialtap.dev/docs/reference/linkedin/liked-posts/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 10 credits (data partner) per page
+- LinkedIn [Post Reactions](https://socialtap.dev/docs/reference/linkedin/post-reactions/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 5 credits (data partner) per page
+- LinkedIn [Reposts](https://socialtap.dev/docs/reference/linkedin/post-reposts/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 5 credits (data partner) per page
+- LinkedIn [Posts](https://socialtap.dev/docs/reference/linkedin/posts/?ref=gh-n8n-nodes-socialtap): 1 credit (public page) or 10 credits (data partner) per page
+- LinkedIn [Profile](https://socialtap.dev/docs/reference/linkedin/profile/?ref=gh-n8n-nodes-socialtap): 1 credit (public page or web search) or 5 credits (data partner) per request
+- LinkedIn [Profile Comments](https://socialtap.dev/docs/reference/linkedin/profile-comments/?ref=gh-n8n-nodes-socialtap): 10 credits per page
+- LinkedIn [Profile Groups](https://socialtap.dev/docs/reference/linkedin/profile-groups/?ref=gh-n8n-nodes-socialtap): 5 credits per page
+- LinkedIn [Post Search](https://socialtap.dev/docs/reference/linkedin/search-posts/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- LinkedIn [Company and People Search](https://socialtap.dev/docs/reference/linkedin/search-profiles/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- LinkedIn [Video Transcript](https://socialtap.dev/docs/reference/linkedin/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Rumble [Transcript](https://socialtap.dev/docs/reference/rumble/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Spotify [Podcast Transcript](https://socialtap.dev/docs/reference/spotify/transcript/?ref=gh-n8n-nodes-socialtap): 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- Telegram [Channel Search](https://socialtap.dev/docs/reference/telegram/search-channels/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- Twitch [Clip Transcript](https://socialtap.dev/docs/reference/twitch/transcript/?ref=gh-n8n-nodes-socialtap): 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
+- X [Community Search](https://socialtap.dev/docs/reference/x/search-communities/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- X [Post Search](https://socialtap.dev/docs/reference/x/search-posts/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- X [User Search](https://socialtap.dev/docs/reference/x/search-profiles/?ref=gh-n8n-nodes-socialtap): 1 credit + 1 per result filled in (with fill=true) per page
+- X [Video Transcript](https://socialtap.dev/docs/reference/x/transcript/?ref=gh-n8n-nodes-socialtap): 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request
 
 ## Examples
 
@@ -53,19 +98,22 @@ Choose *Posts* instead and each post is an item of its own, newest first. Turn o
 
 ### Start a workflow for each new TikTok post
 
-1. Add the **SocialTap Trigger** node and set **Poll Times** to *Every Hour*.
-2. Set **Resource** to *TikTok*, **Operation** to *Posts* and **Handle** to `@khaby.lame`.
-3. Click **Fetch Test Event** to see the newest post, then activate the workflow.
+1. Add the **SocialTap Trigger** node, set **Resource** to *TikTok*, **Operation** to *Posts*, **Handle** to `@khaby.lame` and **Check Every (Minutes)** to `60`.
+2. Activate the workflow. That creates the monitor, and deactivating the workflow deletes it.
 
-The first poll only remembers the posts already there. After that, each poll that finds new ones starts the workflow with one item per new post, in the same fields as the *Posts* operation. Each poll reads the first page and costs 1 credit.
+The first check only remembers the posts already there (turn on **Options → Report Existing Items** to get them too). After that, each check that finds new ones starts the workflow with one item per new post on the **Changes** output: `kind` is `new` and `item` is the post, in the same fields as the *Posts* operation. Each check costs 1 credit per page it reads.
 
 ### Hear when a TikTok profile's numbers move
 
-1. Add the **SocialTap Monitor Trigger** node, set **Resource** to *TikTok*, **Operation** to *Profile*, **Handle** to `nasa` and **Check Every (Minutes)** to `60`.
+1. Add the **SocialTap Trigger** node, set **Resource** to *TikTok*, **Operation** to *Profile*, **Handle** to `nasa` and **Check Every (Minutes)** to `60`.
 2. Under **Fields To Watch**, add `metrics.follower_count` with **Report When** set to *Moves By At Least (Percent)* and **Value** `1`.
-3. Activate the workflow. That creates the monitor, and deactivating the workflow deletes it.
+3. Activate the workflow.
 
 When a check finds the change, the **Changes** output gets one item per change: `kind` is `changed`, `item` is the profile as the endpoint returned it, and `fields` lists each watched field with its `before` and `after` values. Each check costs 1 credit.
+
+### When SocialTap can't reach your n8n
+
+The trigger's monitor calls the workflow's webhook, so n8n must be reachable from the internet: n8n Cloud is, and a self-hosted n8n is once its `WEBHOOK_URL` is a public address. Without one, poll instead: a **Schedule Trigger**, the **SocialTap** node on the list, then **Remove Duplicates** set to remove items processed in previous executions.
 
 ## Operations
 
@@ -153,4 +201,4 @@ When a check finds the change, the **Changes** output gets one item per change: 
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.693.65); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.693.66); its source is published here, issues are welcome.

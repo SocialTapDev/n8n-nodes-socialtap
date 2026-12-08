@@ -48,33 +48,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Search',
-			value: 'tiktok.search_ads',
-			description: 'Ads by keyword or advertiser, with reach',
-			action: 'Search ads',
-		},
-		{
-			name: 'Top Ads',
-			value: 'tiktok.top_ads',
-			description: 'Best-performing ads by country, period and industry',
-			action: 'Get top ads',
-		},
-	],
-	default: 'tiktok.search_ads',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['tiktok-ad-library'],
-		},
-	},
-	options: [
-		{
 			name: 'Ad',
 			value: 'tiktok.ad',
 			description: 'Targeting, reach by country and takedowns',
@@ -97,18 +70,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Targeting, reach by country and takedowns. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/ad/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktok-ad-library'],
-				operation: ['tiktok.ad'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -197,18 +158,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Ads by keyword or advertiser, with reach. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/search-ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktok-ad-library'],
-				operation: ['tiktok.search_ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -400,18 +349,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Best-performing ads by country, period and industry. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/tiktok/top-ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktok-ad-library'],
-				operation: ['tiktok.top_ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Additional Fields',

@@ -72,45 +72,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
-			name: 'Posts',
-			value: 'threads.posts',
-			description: 'Pinned first, with exact likes, replies and reposts',
-			action: 'Get posts',
-		},
-		{
-			name: 'Search',
-			value: 'threads.search_posts',
-			description: 'Public posts by keyword, best match or newest',
-			action: 'Search posts',
-		},
-		{
-			name: 'User Search',
-			value: 'threads.search_profiles',
-			description: 'Accounts by name or username, with bios',
-			action: 'Search profiles',
-		},
-	],
-	default: 'threads.comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['threads'],
-		},
-	},
-	options: [
-		{
-			name: 'Comments',
-			value: 'threads.comments',
-			description: 'Replies to a public post, newest first',
-			action: 'Get comments',
-		},
-		{
 			name: 'Post',
 			value: 'threads.post',
 			description: 'Post or reply with exact likes and reposts',
@@ -145,18 +106,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Replies to a public post, newest first. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -305,18 +254,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Post or reply with exact likes and reposts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -463,18 +400,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Pinned first, with exact likes, replies and reposts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -644,18 +569,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower count, bio and bio links. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -739,18 +652,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Public posts by keyword, best match or newest. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -939,18 +840,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Accounts by name or username, with bios. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/threads/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['threads'],
-				operation: ['threads.search_profiles'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

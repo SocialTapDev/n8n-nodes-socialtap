@@ -60,39 +60,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get city events',
 		},
 		{
-			name: 'Event Search',
-			value: 'facebook.search_events',
-			description: 'Events by keyword, anywhere or in one city',
-			action: 'Search events',
-		},
-		{
-			name: 'Page Events',
-			value: 'facebook.events',
-			description: 'Upcoming and past events a Page or person hosts',
-			action: 'Get page events',
-		},
-	],
-	default: 'facebook.place_events',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['facebook-events'],
-		},
-	},
-	options: [
-		{
-			name: 'City Events',
-			value: 'facebook.place_events',
-			description: 'By date window, with going and interested counts',
-			action: 'Get city events',
-		},
-		{
 			name: 'Event',
 			value: 'facebook.event',
 			description: 'Date, venue, hosts and exact RSVP counts',
@@ -116,18 +83,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Date, venue, hosts and exact RSVP counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/event/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-events'],
-				operation: ['facebook.event'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -139,18 +94,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['facebook-events'],
 				operation: ['facebook.event'],
-			},
-		},
-	},
-	{
-		displayName: 'Upcoming and past events a Page or person hosts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/events/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-events'],
-				operation: ['facebook.events'],
 			},
 		},
 	},
@@ -223,18 +166,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'By date window, with going and interested counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/place-events/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-events'],
-				operation: ['facebook.place_events'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -317,18 +248,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Events by keyword, anywhere or in one city. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/facebook/search-events/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['facebook-events'],
-				operation: ['facebook.search_events'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

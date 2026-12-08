@@ -78,51 +78,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Contributor Reviews',
-			value: 'googlemaps.contributor_reviews',
-			description: 'A reviewer\'s latest reviews with each place',
-			action: 'Get contributor reviews',
-		},
-		{
-			name: 'Photos',
-			value: 'googlemaps.place_photos',
-			description: 'Place photos and videos at full size, with dates',
-			action: 'Get photos',
-		},
-		{
-			name: 'Reviews',
-			value: 'googlemaps.place_reviews',
-			description: 'Place reviews with exact dates, photos and replies',
-			action: 'Get reviews',
-		},
-		{
-			name: 'Search',
-			value: 'googlemaps.search_places',
-			description: 'Businesses by keyword and location, with ratings',
-			action: 'Search places',
-		},
-		{
-			name: 'Updates',
-			value: 'googlemaps.place_posts',
-			description: 'A business\'s owner posts, events and offers',
-			action: 'Get updates',
-		},
-	],
-	default: 'googlemaps.contributor_reviews',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['googlemaps'],
-		},
-	},
-	options: [
-		{
 			name: 'Contributor',
 			value: 'googlemaps.contributor',
 			description: 'Reviewer profile with Local Guide level and points',
@@ -175,18 +130,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Reviewer profile with Local Guide level and points. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/contributor/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.contributor'],
-			},
-		},
-	},
 	{
 		displayName: 'Handle',
 		name: 'handle',
@@ -271,18 +214,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'A reviewer\'s latest reviews with each place. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/contributor-reviews/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.contributor_reviews'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -420,18 +351,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Business details, rating, hours and star counts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.place'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -493,18 +412,6 @@ export const fields: INodeProperties[] = [
 				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The language of the place\'s categories, hours, description and attributes: a BCP-47 tag such as en, de or pt-BR (Google\'s hl). Default: en.',
 			},
 		],
-	},
-	{
-		displayName: 'Place photos and videos at full size, with dates. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-photos/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.place_photos'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -656,18 +563,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'A business\'s owner posts, events and offers. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.place_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -819,18 +714,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Place reviews with exact dates, photos and replies. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/place-reviews/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.place_reviews'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -1009,18 +892,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'A place photo or video with its uploader. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1163,18 +1034,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Businesses by keyword and location, with ratings. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/googlemaps/search-places/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['googlemaps'],
-				operation: ['googlemaps.search_places'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

@@ -42,27 +42,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Search',
-			value: 'linkedin.search_ads',
-			description: 'Ads by keyword, advertiser or payer',
-			action: 'Search ads',
-		},
-	],
-	default: 'linkedin.search_ads',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['linkedin-ad-library'],
-		},
-	},
-	options: [
-		{
 			name: 'Ad',
 			value: 'linkedin.ad',
 			description: 'Creative, payer and EU targeting, in any format',
@@ -79,18 +58,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Creative, payer and EU targeting, in any format. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/ad/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin-ad-library'],
-				operation: ['linkedin.ad'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -179,18 +146,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Ads by keyword, advertiser or payer. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/linkedin/search-ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['linkedin-ad-library'],
-				operation: ['linkedin.search_ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

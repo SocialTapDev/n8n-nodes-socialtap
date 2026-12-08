@@ -120,69 +120,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
-			name: 'Search',
-			value: 'reddit.search_posts',
-			description: 'Posts by keyword, with Reddit\'s search operators',
-			action: 'Search posts',
-		},
-		{
-			name: 'Subreddit Posts',
-			value: 'reddit.subreddit_posts',
-			description: 'Hot, New, Top or Rising, with exact scores',
-			action: 'Get subreddit posts',
-		},
-		{
-			name: 'Subreddit Search',
-			value: 'reddit.search_subreddits',
-			description: 'Subreddits by keyword, with weekly visitors',
-			action: 'Search subreddits',
-		},
-		{
-			name: 'User Comments',
-			value: 'reddit.profile_comments',
-			description: 'Comment history of a user, sorted New or Top',
-			action: 'Get user comments',
-		},
-		{
-			name: 'User Posts',
-			value: 'reddit.posts',
-			description: 'Submissions sorted New, Top or Hot, with scores',
-			action: 'Get user posts',
-		},
-		{
-			name: 'User Search',
-			value: 'reddit.search_profiles',
-			description: 'Users by name, with karma and avatar',
-			action: 'Search profiles',
-		},
-	],
-	default: 'reddit.search_comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['reddit'],
-		},
-	},
-	options: [
-		{
-			name: 'Comment Search',
-			value: 'reddit.search_comments',
-			description: 'Comments by keyword, sitewide or in a subreddit',
-			action: 'Search comments',
-		},
-		{
-			name: 'Comments',
-			value: 'reddit.comments',
-			description: 'Post comments and replies, in thread order',
-			action: 'Get comments',
-		},
-		{
 			name: 'Engagement',
 			value: 'reddit.engagement',
 			description: 'Upvotes per post, posting cadence and top posts',
@@ -247,18 +184,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Post comments and replies, in thread order. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -457,18 +382,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Upvotes per post, posting cadence and top posts. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/engagement/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.engagement'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -480,18 +393,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['reddit'],
 				operation: ['reddit.engagement'],
-			},
-		},
-	},
-	{
-		displayName: 'Upvotes, comment count, media and flair. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.post'],
 			},
 		},
 	},
@@ -642,18 +543,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Submissions sorted New, Top or Hot, with scores. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -848,18 +737,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Karma, cake day, trophies and moderated subreddits. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -943,18 +820,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Comment history of a user, sorted New or Top. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/profile-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.profile_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -1127,18 +992,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Comments by keyword, sitewide or in a subreddit. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.search_comments'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1315,18 +1168,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Posts by keyword, with Reddit\'s search operators. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -1565,18 +1406,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Users by name, with karma and avatar. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-profiles/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.search_profiles'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -1669,18 +1498,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Subreddits by keyword, with weekly visitors. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/search-subreddits/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.search_subreddits'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -1718,18 +1535,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Rules, description and weekly visitors. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/subreddit/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.subreddit'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -1741,18 +1546,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['reddit'],
 				operation: ['reddit.subreddit'],
-			},
-		},
-	},
-	{
-		displayName: 'Hot, New, Top or Rising, with exact scores. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/subreddit-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.subreddit_posts'],
 			},
 		},
 	},
@@ -1959,18 +1752,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Video post transcript, from captions or audio. Price: 1 credit (captions) or 2 credits + 2 per started minute of media (speech-to-text, automatic up to 3 minutes, longer with transcribe_audio=true) per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/reddit/transcript/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['reddit'],
-				operation: ['reddit.transcript'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',

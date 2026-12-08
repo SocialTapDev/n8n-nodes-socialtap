@@ -66,45 +66,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Ads by Website',
-			value: 'google.search_ads',
-			description: 'Ads that link to a website',
-			action: 'Search ads',
-		},
-		{
-			name: 'Advertiser Ads',
-			value: 'google.ads',
-			description: 'Ads by format and date range',
-			action: 'Get advertiser ads',
-		},
-		{
-			name: 'Advertiser Search',
-			value: 'google.search_advertisers',
-			description: 'Advertisers by name',
-			action: 'Search advertisers',
-		},
-		{
-			name: 'Search Suggestions',
-			value: 'google.search_suggestions',
-			description: 'Advertiser autocomplete',
-			action: 'Search suggestions',
-		},
-	],
-	default: 'google.search_ads',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['google-ads-transparency'],
-		},
-	},
-	options: [
-		{
 			name: 'Ad',
 			value: 'google.ad',
 			description: 'Creative, advertiser, regions and dates',
@@ -145,18 +106,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Creative, advertiser, regions and dates. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/ad/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.ad'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -245,18 +194,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Ads by format and date range. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -471,18 +408,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Name, verification and ad count. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/advertiser/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.advertiser'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -574,18 +499,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Ads that link to a website. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-ads/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.search_ads'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
@@ -800,18 +713,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Advertisers by name. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-advertisers/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.search_advertisers'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -927,18 +828,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Advertiser autocomplete. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/google/search-suggestions/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['google-ads-transparency'],
-				operation: ['google.search_suggestions'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

@@ -48,27 +48,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'User Posts',
-			value: 'kwai.posts',
-			description: 'User videos with exact views, likes and shares',
-			action: 'Get user posts',
-		},
-	],
-	default: 'kwai.posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['kwai'],
-		},
-	},
-	options: [
-		{
 			name: 'Post',
 			value: 'kwai.post',
 			description: 'Short video file with exact views and likes',
@@ -91,18 +70,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Short video file with exact views and likes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['kwai'],
-				operation: ['kwai.post'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -250,18 +217,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'User videos with exact views, likes and shares. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['kwai'],
-				operation: ['kwai.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -429,18 +384,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Exact follower, like and post counts, and bio. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/kwai/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['kwai'],
-				operation: ['kwai.profile'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',

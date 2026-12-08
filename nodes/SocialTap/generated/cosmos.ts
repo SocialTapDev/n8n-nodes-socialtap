@@ -78,51 +78,6 @@ export const triggerOperation: INodeProperties = {
 	},
 	options: [
 		{
-			name: 'Collection Posts',
-			value: 'cosmos.collection_posts',
-			description: 'Elements in a collection with files and sources',
-			action: 'Get collection posts',
-		},
-		{
-			name: 'Collection Search',
-			value: 'cosmos.search_collections',
-			description: 'Collections by keyword with exact counts',
-			action: 'Search collections',
-		},
-		{
-			name: 'Collections',
-			value: 'cosmos.collections',
-			description: 'Every public collection of an account',
-			action: 'Get collections',
-		},
-		{
-			name: 'Posts',
-			value: 'cosmos.posts',
-			description: 'Every saved image, video and link of an account',
-			action: 'Get posts',
-		},
-		{
-			name: 'Search',
-			value: 'cosmos.search_posts',
-			description: 'Saved pictures, videos and products by keyword',
-			action: 'Search posts',
-		},
-	],
-	default: 'cosmos.collection_posts',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['cosmos'],
-		},
-	},
-	options: [
-		{
 			name: 'Collection',
 			value: 'cosmos.collection',
 			description: 'Collection with exact elements and followers',
@@ -176,18 +131,6 @@ export const monitorOperation: INodeProperties = {
 
 export const fields: INodeProperties[] = [
 	{
-		displayName: 'Collection with exact elements and followers. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/collection/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.collection'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -199,18 +142,6 @@ export const fields: INodeProperties[] = [
 			show: {
 				resource: ['cosmos'],
 				operation: ['cosmos.collection'],
-			},
-		},
-	},
-	{
-		displayName: 'Elements in a collection with files and sources. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/collection-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.collection_posts'],
 			},
 		},
 	},
@@ -370,18 +301,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Every public collection of an account. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/collections/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.collections'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -417,18 +336,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Saved element with every file, source and saves. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.post'],
-			},
-		},
 	},
 	{
 		displayName: 'URL',
@@ -577,18 +484,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Every saved image, video and link of an account. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -758,18 +653,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact followers, elements and collections. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -855,18 +738,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Collections by keyword with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/search-collections/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.search_collections'],
-			},
-		},
-	},
-	{
 		displayName: 'Query',
 		name: 'query',
 		type: 'string',
@@ -902,18 +773,6 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
-	},
-	{
-		displayName: 'Saved pictures, videos and products by keyword. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/cosmos/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['cosmos'],
-				operation: ['cosmos.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',

@@ -66,39 +66,6 @@ export const triggerOperation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
-			name: 'Post Search',
-			value: 'bluesky.search_posts',
-			description: 'Posts by keyword, hashtag, author or link',
-			action: 'Search posts',
-		},
-		{
-			name: 'User Posts',
-			value: 'bluesky.posts',
-			description: 'Posts and reposts with exact counts',
-			action: 'Get user posts',
-		},
-	],
-	default: 'bluesky.comments',
-};
-
-export const monitorOperation: INodeProperties = {
-	displayName: 'Operation',
-	name: 'operation',
-	type: 'options',
-	noDataExpression: true,
-	displayOptions: {
-		show: {
-			resource: ['bluesky'],
-		},
-	},
-	options: [
-		{
-			name: 'Comments',
-			value: 'bluesky.comments',
-			description: 'Replies to a post, nested ones included',
-			action: 'Get comments',
-		},
-		{
 			name: 'Post',
 			value: 'bluesky.post',
 			description: 'Exact likes, replies, reposts and quotes',
@@ -127,18 +94,6 @@ export const monitorOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
-	{
-		displayName: 'Replies to a post, nested ones included. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/comments/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['bluesky'],
-				operation: ['bluesky.comments'],
-			},
-		},
-	},
 	{
 		displayName: 'URL',
 		name: 'url',
@@ -308,18 +263,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact likes, replies, reposts and quotes. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/post/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['bluesky'],
-				operation: ['bluesky.post'],
-			},
-		},
-	},
-	{
 		displayName: 'URL',
 		name: 'url',
 		type: 'string',
@@ -466,18 +409,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Posts and reposts with exact counts. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['bluesky'],
-				operation: ['bluesky.posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Handle',
@@ -672,18 +603,6 @@ export const fields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Exact follower counts, bio, links and DID. Price: 1 credit per request; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/profile/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['bluesky'],
-				operation: ['bluesky.profile'],
-			},
-		},
-	},
-	{
 		displayName: 'Handle',
 		name: 'handle',
 		type: 'string',
@@ -767,18 +686,6 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
-	},
-	{
-		displayName: 'Posts by keyword, hashtag, author or link. Price: 1 credit per page; failed requests are free. Docs: https://socialtap.dev/docs/reference/bluesky/search-posts/',
-		name: 'notice',
-		type: 'notice',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['bluesky'],
-				operation: ['bluesky.search_posts'],
-			},
-		},
 	},
 	{
 		displayName: 'Query',
