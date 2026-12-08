@@ -2619,7 +2619,7 @@ export const fields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
-				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). X captions a video only in its spoken language, so another lang still returns that track; language says which. Without captions, the language speech-to-text listens for, detected when omitted.',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). X captions a video only in its spoken language: another lang returns no_transcript listing it. Without captions, the language speech-to-text listens for, detected when omitted.',
 			},
 			{
 				displayName: 'Transcribe Audio',

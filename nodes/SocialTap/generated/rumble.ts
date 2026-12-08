@@ -1120,7 +1120,7 @@ export const fields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
-				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The caption track\'s language: an uploaded track in it, else Rumble\'s automatic one. A language the video lacks returns its default track, named in language. Omit for an uploaded track in the spoken language.',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). The caption track\'s language: an uploaded track in it, else Rumble\'s automatic one. A language the video lacks returns no_transcript listing those it has. Omit for an uploaded track in the spoken language.',
 			},
 			{
 				displayName: 'Transcribe Audio',

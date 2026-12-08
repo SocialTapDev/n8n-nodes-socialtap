@@ -4637,7 +4637,7 @@ export const fields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				placeholder: 'e.g. en',
-				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks the caption track in this language, or TikTok\'s translation into it. Without one: the video\'s original language, then any track. TikTok\'s own codes (eng-US) work too.',
+				description: 'Preferred language: a BCP-47 tag such as en or pt-BR (case-insensitive; _ is read as -). Picks the caption track in this language, or TikTok\'s translation into it. One the video lacks returns no_transcript listing those it has. Without captions, the language speech-to-text listens for. Omit for the video\'s original language, then any track. TikTok\'s own codes (eng-US) work too.',
 			},
 			{
 				displayName: 'Transcribe Audio',
