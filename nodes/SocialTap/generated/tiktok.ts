@@ -4530,7 +4530,7 @@ export const fields: INodeProperties[] = [
 		name: 'url',
 		type: 'string',
 		default: '',
-		placeholder: 'e.g. https://www.tiktok.com/@scout2015/video/6718335390845095173',
+		placeholder: 'e.g. https://www.tiktok.com/@niinoclock/video/7673108027645414678',
 		required: true,
 		description: 'A TikTok video or photo post link (tiktok.com/@user/video/&lt;&#105;d&gt;, /@user/photo/&lt;&#105;d&gt;, m.tiktok.com/v/&lt;&#105;d&gt;.html, an embed or player link, vm.tiktok.com/&lt;code&gt;, vt.tiktok.com/&lt;code&gt;, tiktok.com/t/&lt;code&gt;) or a numeric post ID',
 		displayOptions: {
