@@ -8,7 +8,7 @@ The [SocialTap](https://socialtap.dev/?ref=gh-n8n-nodes-socialtap) node for [n8n
 
 ## Install
 
-In n8n, open **Settings → Community nodes → Install**, enter `n8n-nodes-socialtap` and install. On n8n Cloud, search for SocialTap in the nodes panel once the node is verified.
+The node is verified by n8n, so it installs on n8n Cloud and self-hosted n8n: press **N** on the canvas, search for **SocialTap** and choose **Install**. A self-hosted n8n can also install it from npm: open **Settings → Community nodes → Install** and enter `n8n-nodes-socialtap`.
 
 ## Credentials
 
@@ -201,4 +201,4 @@ The trigger's monitor calls the workflow's webhook, so n8n must be reachable fro
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.697.66); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.698.66); its source is published here, issues are welcome.
