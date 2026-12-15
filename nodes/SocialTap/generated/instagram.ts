@@ -45,6 +45,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'instagram.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Embed',
 			value: 'instagram.embed',
 			description: 'Embed code for a post, reel or profile',
@@ -648,6 +654,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. natgeo',
+		required: true,
+		description: 'A username or @username, a user ID, or a profile link (instagram.com/&lt;username&gt;/ with any tab or query, /_u/&lt;username&gt;, /stories/&lt;username&gt;/; m.instagram.com, instagr.am). Digits are a user ID unless no account has it; @digits is a username.',
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['instagram.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

@@ -564,6 +564,7 @@ export const listOperations: string[] = [
 	'linkedin.search_jobs',
 	'linkedin.search_posts',
 	'linkedin.search_profiles',
+	'linktree.search_profiles',
 	'pinterest.board_pins',
 	'pinterest.boards',
 	'pinterest.pins',

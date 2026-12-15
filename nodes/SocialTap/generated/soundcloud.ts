@@ -27,6 +27,12 @@ export const operation: INodeProperties = {
 			action: 'Get artist tracks',
 		},
 		{
+			name: 'Email Finder',
+			value: 'soundcloud.contact',
+			description: 'Booking emails and phones an artist published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Track',
 			value: 'soundcloud.track',
 			description: 'Exact plays, likes, reposts and ISRC',
@@ -154,6 +160,21 @@ export const fields: INodeProperties[] = [
 				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. dariussyrossian',
+		required: true,
+		description: 'An account: its name (forss or @forss, any case; @123 is a name, 123 an ID), its link (soundcloud.com/&lt;name&gt;, soundcloud.com/&lt;name&gt;/&lt;tab&gt;, also on m.soundcloud.com), api.soundcloud.com/users/&lt;&#105;d&gt;, a URN (soundcloud:users:&lt;ID&gt;) or a numeric ID. Not a share link (on.soundcloud.com/&lt;code&gt;): send the link it opens.',
+		displayOptions: {
+			show: {
+				resource: ['soundcloud'],
+				operation: ['soundcloud.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

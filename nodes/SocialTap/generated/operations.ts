@@ -295,6 +295,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 1000,
 		timeoutMs: 60000,
 	},
+	'bluesky.contact': {
+		path: '/v1/bluesky/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'bluesky.post': {
 		path: '/v1/bluesky/post',
 		params: {
@@ -520,6 +528,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 10,
+		timeoutMs: 60000,
+	},
+	'facebook.contact': {
+		path: '/v1/facebook/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'facebook.engagement': {
@@ -965,6 +981,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			where: 'where',
 		},
 		pageMax: 100,
+		timeoutMs: 60000,
+	},
+	'github.contact': {
+		path: '/v1/github/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'github.contributions': {
@@ -1588,6 +1612,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 24,
 		timeoutMs: 60000,
 	},
+	'instagram.contact': {
+		path: '/v1/instagram/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'instagram.embed': {
 		path: '/v1/instagram/embed',
 		params: {
@@ -2018,6 +2050,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 200,
 		timeoutMs: 60000,
 	},
+	'linkedin.contact': {
+		path: '/v1/linkedin/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'linkedin.employees': {
 		path: '/v1/linkedin/employees',
 		params: {
@@ -2289,6 +2329,21 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'linktree.search_profiles': {
+		path: '/v1/linktree/search_profiles',
+		params: {
+			query: 'query',
+			fill: 'fill',
+			country: 'country',
+			where: 'where',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 50,
+		timeoutMs: 60000,
+	},
 	'pillar.page': {
 		path: '/v1/pillar/page',
 		params: {
@@ -2328,6 +2383,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			where: 'where',
 		},
 		pageMax: 50,
+		timeoutMs: 60000,
+	},
+	'pinterest.contact': {
+		path: '/v1/pinterest/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'pinterest.pin': {
@@ -2428,6 +2491,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 200,
+		timeoutMs: 60000,
+	},
+	'reddit.contact': {
+		path: '/v1/reddit/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'reddit.engagement': {
@@ -2702,6 +2773,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 26,
 		timeoutMs: 60000,
 	},
+	'snapchat.contact': {
+		path: '/v1/snapchat/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'snapchat.profile': {
 		path: '/v1/snapchat/profile',
 		params: {
@@ -2732,6 +2811,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			analysis: 'analysis',
 			labels: 'labels',
 			criteria: 'criteria',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
+	'soundcloud.contact': {
+		path: '/v1/soundcloud/contact',
+		params: {
+			handle: 'handle',
 		},
 		pageMax: null,
 		timeoutMs: 60000,
@@ -2938,6 +3025,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 20,
 		timeoutMs: 60000,
 	},
+	'telegram.contact': {
+		path: '/v1/telegram/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'telegram.post': {
 		path: '/v1/telegram/post',
 		params: {
@@ -2980,6 +3075,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 50,
+		timeoutMs: 60000,
+	},
+	'threads.contact': {
+		path: '/v1/threads/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'threads.post': {
@@ -3093,6 +3196,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 50,
+		timeoutMs: 60000,
+	},
+	'tiktok.contact': {
+		path: '/v1/tiktok/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'tiktok.download': {
@@ -3605,6 +3716,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'twitch.contact': {
+		path: '/v1/twitch/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'twitch.profile': {
 		path: '/v1/twitch/profile',
 		params: {
@@ -3705,6 +3824,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 30,
+		timeoutMs: 60000,
+	},
+	'x.contact': {
+		path: '/v1/x/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'x.engagement': {
@@ -3927,6 +4054,14 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 20,
+		timeoutMs: 60000,
+	},
+	'youtube.contact': {
+		path: '/v1/youtube/contact',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
 		timeoutMs: 60000,
 	},
 	'youtube.download': {

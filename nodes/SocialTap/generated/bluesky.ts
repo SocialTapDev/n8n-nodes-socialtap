@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'bluesky.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Post',
 			value: 'bluesky.post',
 			description: 'Exact likes, replies, reposts and quotes',
@@ -261,6 +267,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. gracezhuart.com',
+		required: true,
+		description: 'A Bluesky account: its handle, with or without the @ (alice.bsky.social, espn.com), its DID (did:plc:…, did:web:…), or bsky.app/profile/&lt;handle or DID&gt; with any tab after it. A bare word isn\'t a handle: send alice.bsky.social, not alice.',
+		displayOptions: {
+			show: {
+				resource: ['bluesky'],
+				operation: ['bluesky.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

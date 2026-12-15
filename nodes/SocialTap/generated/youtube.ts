@@ -63,6 +63,12 @@ export const operation: INodeProperties = {
 			action: 'Get download',
 		},
 		{
+			name: 'Email Finder',
+			value: 'youtube.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Engagement',
 			value: 'youtube.engagement',
 			description: 'Views per upload, cadence and outlier videos',
@@ -608,6 +614,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. @NASA',
+		required: true,
+		description: 'A YouTube channel: a handle (NASA, @NASA, any case), a channel link on any tab (youtube.com/@NASA/about, /channel/UC…, legacy /c/&lt;name&gt;, /user/&lt;name&gt;, /&lt;name&gt;; m. and music. hosts), a UC… channel ID, or c/&lt;name&gt;, user/&lt;name&gt;, vanity/&lt;name&gt;. A bare string is a handle, even one shaped like a video ID.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

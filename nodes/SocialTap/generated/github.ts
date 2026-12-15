@@ -33,6 +33,12 @@ export const operation: INodeProperties = {
 			action: 'Get contributors',
 		},
 		{
+			name: 'Email Finder',
+			value: 'github.contact',
+			description: 'Emails and links a developer published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Followers',
 			value: 'github.followers',
 			description: 'Followers of any user or organization, with IDs',
@@ -314,6 +320,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. wesbos',
+		required: true,
+		description: 'A username, with or without @ (an all-digit username needs it), a bot\'s login (dependabot[bot]), a numeric account ID, or a link: github.com/&lt;username&gt; with any tab, github.com/orgs/&lt;org&gt;, /apps/&lt;app&gt;, /sponsors/&lt;username&gt;, gist.github.com/&lt;username&gt;, api.github.com/users/&lt;username&gt; or /user/&lt;&#105;d&gt;',
+		displayOptions: {
+			show: {
+				resource: ['github'],
+				operation: ['github.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',

@@ -57,6 +57,12 @@ export const operation: INodeProperties = {
 			action: 'Get effect posts',
 		},
 		{
+			name: 'Email Finder',
+			value: 'tiktok.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Engagement',
 			value: 'tiktok.engagement',
 			description: 'Engagement rate, views per post and posting cadence',
@@ -723,6 +729,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. mussbefitt',
+		required: true,
+		description: 'A TikTok username, with or without the @, a profile link (tiktok.com/@&lt;username&gt;, tiktok.com/share/user/&lt;&#105;d&gt;), a numeric user ID or a secUid (MS4wLjABAAAA…). Not a vm.tiktok.com share link.',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['tiktok.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

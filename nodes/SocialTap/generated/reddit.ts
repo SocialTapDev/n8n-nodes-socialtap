@@ -27,6 +27,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'reddit.contact',
+			description: 'Emails and phones a Reddit user published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Engagement',
 			value: 'reddit.engagement',
 			description: 'Upvotes per post, posting cadence and top posts',
@@ -380,6 +386,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. natassa_i',
+		required: true,
+		description: 'A Reddit username, with or without u/, in any case (spez, u/spez), or a profile link with any tab on any reddit.com host: /user/&lt;name&gt;, /u/&lt;name&gt;, /u/&lt;name&gt;/s/&lt;code&gt;, /r/u_&lt;name&gt;. Not a t2_ ID or a subreddit.',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['reddit.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',

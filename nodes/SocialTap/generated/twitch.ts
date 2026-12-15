@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get clip transcript',
 		},
 		{
+			name: 'Email Finder',
+			value: 'twitch.contact',
+			description: 'Emails and phones a streamer published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Profile',
 			value: 'twitch.profile',
 			description: 'Channel with exact followers and live status',
@@ -88,6 +94,21 @@ export const triggerOperation: INodeProperties = {
 };
 
 export const fields: INodeProperties[] = [
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. pokimane',
+		required: true,
+		description: 'A Twitch channel: its login, with or without the @ (ninja), twitch.tv/&lt;login&gt;, or its numeric ID (19571641). A bare number is read as the ID: write an all-digit login with its @ (@12345).',
+		displayOptions: {
+			show: {
+				resource: ['twitch'],
+				operation: ['twitch.contact'],
+			},
+		},
+	},
 	{
 		displayName: 'Handle',
 		name: 'handle',

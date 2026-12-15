@@ -39,6 +39,12 @@ export const operation: INodeProperties = {
 			action: 'Search web results',
 		},
 		{
+			name: 'Email Finder',
+			value: 'x.contact',
+			description: 'Emails and phones an account published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Engagement',
 			value: 'x.engagement',
 			description: 'Engagement rate, views per post and posting cadence',
@@ -585,6 +591,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. fitnessista',
+		required: true,
+		description: 'An X account: a username (@ optional, any case), a user ID, or a profile link: x.com/&lt;username&gt; with any tab, twitter.com/&lt;username&gt;, mobile.twitter.com/&lt;username&gt;, x.com/i/user/&lt;&#105;d&gt;, x.com/intent/user or /intent/follow with ?screen_name=&lt;name&gt; or ?user_id=&lt;&#105;d&gt;. A number is a user ID unless no account has it; @123 is a username.',
+		displayOptions: {
+			show: {
+				resource: ['x'],
+				operation: ['x.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',

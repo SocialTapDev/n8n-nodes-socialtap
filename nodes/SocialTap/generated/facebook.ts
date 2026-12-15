@@ -27,6 +27,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'facebook.contact',
+			description: 'Emails and phones a Page or creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Engagement',
 			value: 'facebook.engagement',
 			description: 'Engagement rate, cadence and top posts',
@@ -359,6 +365,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. mantraindianfolsom',
+		required: true,
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;)',
+		displayOptions: {
+			show: {
+				resource: ['facebook'],
+				operation: ['facebook.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',

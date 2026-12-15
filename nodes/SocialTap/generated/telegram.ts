@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get channel',
 		},
 		{
+			name: 'Channel Email Finder',
+			value: 'telegram.contact',
+			description: 'Emails and phones a channel published',
+			action: 'Get channel email finder',
+		},
+		{
 			name: 'Channel Posts',
 			value: 'telegram.channel_posts',
 			description: 'Full history with views and reactions',
@@ -341,6 +347,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. breakingmash',
+		required: true,
+		description: 'A Telegram channel, group, user or bot: its username, with or without the @, in any case, or a link (t.me/&lt;name&gt;, t.me/s/&lt;name&gt;, t.me/boost/&lt;name&gt;, &lt;name&gt;.t.me; telegram.me and telegram.dog too)',
+		displayOptions: {
+			show: {
+				resource: ['telegram'],
+				operation: ['telegram.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

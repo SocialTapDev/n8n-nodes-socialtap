@@ -33,6 +33,12 @@ export const operation: INodeProperties = {
 			action: 'Get boards',
 		},
 		{
+			name: 'Email Finder',
+			value: 'pinterest.contact',
+			description: 'Emails and phones an account published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Pin',
 			value: 'pinterest.pin',
 			description: 'Pin with saves, reactions, media and its link',
@@ -356,6 +362,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. sugarandcharm',
+		required: true,
+		description: 'The Pinterest account: its username (any case, @ optional), a link to its profile or a tab of it (pinterest.com/&lt;username&gt;/, /&lt;username&gt;/_created/, /&lt;username&gt;/_saved/) on any country\'s site (uk.pinterest.com, pinterest.co.uk), or its numeric ID',
+		displayOptions: {
+			show: {
+				resource: ['pinterest'],
+				operation: ['pinterest.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

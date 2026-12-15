@@ -33,6 +33,12 @@ export const operation: INodeProperties = {
 			action: 'Get company jobs',
 		},
 		{
+			name: 'Email Finder',
+			value: 'linkedin.contact',
+			description: 'Emails and phones a company or member published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Employees',
 			value: 'linkedin.employees',
 			description: 'People who work at a company, with their headlines',
@@ -386,6 +392,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. https://www.linkedin.com/company/37signals/',
+		required: true,
+		description: 'A LinkedIn account: linkedin.com/company/&lt;name&gt;, /school/&lt;name&gt;, /showcase/&lt;name&gt; (any tab) or /in/&lt;name&gt;, its name with that prefix (company/google, in/williamhgates) or domain/&lt;website&gt;. A bare name is a company\'s, or the school or showcase Page it redirects to. No numeric IDs: they need a login.',
+		displayOptions: {
+			show: {
+				resource: ['linkedin'],
+				operation: ['linkedin.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',

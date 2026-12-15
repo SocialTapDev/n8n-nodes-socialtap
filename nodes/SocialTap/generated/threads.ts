@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'threads.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Post',
 			value: 'threads.post',
 			description: 'Post or reply with exact likes and reposts',
@@ -252,6 +258,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. zuck',
+		required: true,
+		description: 'A username or @username, a numeric account ID, or a profile link (threads.com/@&lt;username&gt; with /replies, /reposts or /media and any query; threads.net too). 5 or more digits are an account ID; @digits is a username.',
+		displayOptions: {
+			show: {
+				resource: ['threads'],
+				operation: ['threads.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'URL',

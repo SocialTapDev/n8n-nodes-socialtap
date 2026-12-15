@@ -21,6 +21,12 @@ export const operation: INodeProperties = {
 			action: 'Get comments',
 		},
 		{
+			name: 'Email Finder',
+			value: 'snapchat.contact',
+			description: 'Emails and phones a creator published',
+			action: 'Get email finder',
+		},
+		{
 			name: 'Profile',
 			value: 'snapchat.profile',
 			description: 'Subscribers, bio, Story and Spotlights',
@@ -224,6 +230,21 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. josh.kreuger',
+		required: true,
+		description: 'An account: its username (mrbeast or @mrbeast) or its link (snapchat.com/@&lt;name&gt;, /add/&lt;name&gt;, /s/&lt;name&gt;, on any tab such as /spotlight or a saved Story\'s /highlight/&lt;uuid&gt;, app.snapchat.com/web/deeplink/snapcode?username=&lt;name&gt;)',
+		displayOptions: {
+			show: {
+				resource: ['snapchat'],
+				operation: ['snapchat.contact'],
+			},
+		},
 	},
 	{
 		displayName: 'Handle',
