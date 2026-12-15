@@ -475,7 +475,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, comment_kind, criteria, entities, labels, language, near_duplicate_of, relevance, safety_labels, sentiment, themes, topics, toxicity.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, comment_kind, criteria, entities, labels, language, near_duplicate_of, relevance, safety_labels, sentiment, themes, topics, toxicity.',
 			},
 			{
 				displayName: 'Brand',
@@ -607,7 +607,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, comment_kind, criteria, entities, labels, language, near_duplicate_of, relevance, safety_labels, sentiment, themes, topics, toxicity.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, comment_kind, criteria, entities, labels, language, near_duplicate_of, relevance, safety_labels, sentiment, themes, topics, toxicity.',
 			},
 			{
 				displayName: 'Brand',
@@ -878,7 +878,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -1101,7 +1101,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -1289,7 +1289,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -1519,7 +1519,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -1663,7 +1663,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -1778,7 +1778,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
 			},
 			{
 				displayName: 'Criteria',
@@ -1919,7 +1919,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -2075,7 +2075,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
 			},
 			{
 				displayName: 'Brand',
@@ -2408,7 +2408,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -2527,7 +2527,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
 			},
 			{
 				displayName: 'Brand',
@@ -2808,7 +2808,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, criteria, entities, labels, language, near_duplicate_of, relevance, sentiment, topics.',
 			},
 			{
 				displayName: 'Brand',
@@ -3122,7 +3122,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers account_kind, criteria, entities, labels, language, near_duplicate_of, niches, topics.',
 			},
 			{
 				displayName: 'Criteria',
@@ -3285,7 +3285,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -3456,7 +3456,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',
@@ -3579,7 +3579,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, brand_safety, criteria, disclosure, entities, labels, language, near_duplicate_of, promotion_type, segments, sentiment, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, brand_safety, criteria, disclosure, entities, labels, language, near_duplicate_of, promotion_type, segments, sentiment, topics.',
 			},
 			{
 				displayName: 'Brand',
@@ -3729,7 +3729,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
 			},
 			{
 				displayName: 'Brand',

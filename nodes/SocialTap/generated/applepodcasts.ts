@@ -108,7 +108,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: [],
-				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add a flat extra per page, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, brand_safety, criteria, disclosure, entities, labels, language, near_duplicate_of, promotion_type, segments, sentiment, topics.',
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers brand_mentions, brand_safety, criteria, disclosure, entities, labels, language, near_duplicate_of, promotion_type, segments, sentiment, topics.',
 			},
 			{
 				displayName: 'Brand',
