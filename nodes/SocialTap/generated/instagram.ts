@@ -3152,7 +3152,7 @@ export const fields: INodeProperties[] = [
 		name: 'url',
 		type: 'string',
 		default: '',
-		placeholder: 'e.g. https://www.instagram.com/reels/audio/822282777968975/',
+		placeholder: 'e.g. https://www.instagram.com/reels/audio/1584203999231664/',
 		required: true,
 		description: 'An Instagram audio link (instagram.com/reels/audio/&lt;&#105;d&gt;/) or its numeric ID: a song\'s audio cluster or asset ID, or an original audio\'s ID',
 		displayOptions: {
@@ -3167,7 +3167,7 @@ export const fields: INodeProperties[] = [
 		name: 'url',
 		type: 'string',
 		default: '',
-		placeholder: 'e.g. https://www.instagram.com/reels/audio/822282777968975/',
+		placeholder: 'e.g. https://www.instagram.com/reels/audio/1584203999231664/',
 		required: true,
 		description: 'An Instagram audio link (instagram.com/reels/audio/&lt;&#105;d&gt;/) or its numeric ID: a song\'s audio cluster or asset ID, or an original audio\'s ID',
 		displayOptions: {
