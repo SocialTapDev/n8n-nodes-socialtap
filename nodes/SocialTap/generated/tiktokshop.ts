@@ -252,7 +252,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. ashwagandha',
 		required: true,
-		description: 'Keywords, matched against product titles, brands and shops, in any case. Accented and non-Latin words (café, 口红) match nothing, so they return an empty page.',
+		description: 'Keywords, matched against product titles, brands and shops, in any case. TikTok Shop fills a search that matches nothing with loosely related products.',
 		displayOptions: {
 			show: {
 				resource: ['tiktokshop'],
