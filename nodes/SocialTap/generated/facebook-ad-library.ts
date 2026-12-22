@@ -316,7 +316,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: 'false',
-				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only. Ad Library videos have no captions, so false always returns no_transcript. A video past the speech-to-text length limit returns no_transcript too.',
+				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only, as when max_credits is below the speech-to-text price and this is omitted. Ad Library videos have no captions, so false always returns no_transcript. A video past the speech-to-text length limit returns no_transcript too.',
 			},
 		],
 	},
