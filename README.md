@@ -217,4 +217,4 @@ The trigger's monitor calls the workflow's webhook, so n8n must be reachable fro
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.725.67); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.726.67); its source is published here, issues are welcome.
