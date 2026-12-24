@@ -459,6 +459,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 50,
 		timeoutMs: 60000,
 	},
+	'discord.username': {
+		path: '/v1/discord/username',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'facebook.ad': {
 		path: '/v1/facebook/ad',
 		params: {
@@ -2659,6 +2667,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 300000,
 	},
+	'roblox.username': {
+		path: '/v1/roblox/username',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'rumble.comments': {
 		path: '/v1/rumble/comments',
 		params: {
@@ -3639,6 +3655,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 30,
 		timeoutMs: 60000,
 	},
+	'tiktok.username': {
+		path: '/v1/tiktok/username',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'tiktokshop.product': {
 		path: '/v1/tiktokshop/product',
 		params: {
@@ -4009,6 +4033,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		},
 		pageMax: null,
 		timeoutMs: 300000,
+	},
+	'x.username': {
+		path: '/v1/x/username',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
 	},
 	'yelp.search_businesses': {
 		path: '/v1/yelp/search_businesses',

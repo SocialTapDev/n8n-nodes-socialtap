@@ -7,6 +7,7 @@ import * as applemusic from './applemusic';
 import * as applepodcasts from './applepodcasts';
 import * as bluesky from './bluesky';
 import * as cosmos from './cosmos';
+import * as discord from './discord';
 import * as facebook from './facebook';
 import * as facebookAdLibrary from './facebook-ad-library';
 import * as facebookEvents from './facebook-events';
@@ -28,6 +29,7 @@ import * as linkbio from './linkbio';
 import * as pillar from './pillar';
 import * as pinterest from './pinterest';
 import * as reddit from './reddit';
+import * as roblox from './roblox';
 import * as rumble from './rumble';
 import * as snapchat from './snapchat';
 import * as soundcloud from './soundcloud';
@@ -64,6 +66,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Cosmos',
 		value: 'cosmos',
+	},
+	{
+		name: 'Discord',
+		value: 'discord',
 	},
 	{
 		name: 'Facebook',
@@ -148,6 +154,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Reddit',
 		value: 'reddit',
+	},
+	{
+		name: 'Roblox',
+		value: 'roblox',
 	},
 	{
 		name: 'Rumble',
@@ -226,6 +236,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'cosmos',
 	},
 	{
+		name: 'Discord',
+		value: 'discord',
+	},
+	{
 		name: 'Facebook',
 		value: 'facebook',
 	},
@@ -310,6 +324,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'reddit',
 	},
 	{
+		name: 'Roblox',
+		value: 'roblox',
+	},
+	{
 		name: 'Rumble',
 		value: 'rumble',
 	},
@@ -379,6 +397,8 @@ export const properties: INodeProperties[] = [
 	...bluesky.fields,
 	cosmos.operation,
 	...cosmos.fields,
+	discord.operation,
+	...discord.fields,
 	facebook.operation,
 	...facebook.fields,
 	facebookAdLibrary.operation,
@@ -421,6 +441,8 @@ export const properties: INodeProperties[] = [
 	...pinterest.fields,
 	reddit.operation,
 	...reddit.fields,
+	roblox.operation,
+	...roblox.fields,
 	rumble.operation,
 	...rumble.fields,
 	snapchat.operation,
@@ -704,6 +726,8 @@ export const triggerProperties: INodeProperties[] = [
 	...bluesky.fields,
 	cosmos.triggerOperation,
 	...cosmos.fields,
+	discord.triggerOperation,
+	...discord.fields,
 	facebook.triggerOperation,
 	...facebook.fields,
 	facebookAdLibrary.triggerOperation,
@@ -746,6 +770,8 @@ export const triggerProperties: INodeProperties[] = [
 	...pinterest.fields,
 	reddit.triggerOperation,
 	...reddit.fields,
+	roblox.triggerOperation,
+	...roblox.fields,
 	rumble.triggerOperation,
 	...rumble.fields,
 	snapchat.triggerOperation,

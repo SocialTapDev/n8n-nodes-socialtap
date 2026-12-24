@@ -117,6 +117,12 @@ export const operation: INodeProperties = {
 			action: 'Search web results',
 		},
 		{
+			name: 'Username Availability',
+			value: 'x.username',
+			description: 'Free, taken or reserved, and why',
+			action: 'Get username availability',
+		},
+		{
 			name: 'Video Transcript',
 			value: 'x.transcript',
 			description: 'Video post transcript, from captions or audio',
@@ -2660,5 +2666,20 @@ export const fields: INodeProperties[] = [
 				description: 'Speech-to-text for media without captions, at the speech-to-text price. Omitted: media up to 3 minutes is transcribed; longer media returns no_transcript, free, with details.reason transcribe_audio and the price. true: longer media too, up to the speech-to-text limit. false: captions only, as when max_credits is below the speech-to-text price and this is omitted.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. nasagoddard',
+		required: true,
+		description: 'The username to check: with or without the @, any case, or a profile link (x.com/&lt;username&gt; with any tab, twitter.com/&lt;username&gt;, mobile.twitter.com/&lt;username&gt;, x.com/intent/user or /intent/follow with ?screen_name=&lt;name&gt;). A number is checked as a username, never read as a user ID.',
+		displayOptions: {
+			show: {
+				resource: ['x'],
+				operation: ['x.username'],
+			},
+		},
 	},
 ];

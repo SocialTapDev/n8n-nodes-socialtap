@@ -224,6 +224,12 @@ export const operation: INodeProperties = {
 			description: 'Accounts by keyword, niche or place',
 			action: 'Search web results',
 		},
+		{
+			name: 'Username Availability',
+			value: 'tiktok.username',
+			description: 'Free, taken or reserved, and why',
+			action: 'Get username availability',
+		},
 	],
 	default: 'tiktok.audience',
 };
@@ -430,6 +436,12 @@ export const triggerOperation: INodeProperties = {
 			value: 'tiktok.search_profiles',
 			description: 'Accounts by keyword, niche or place',
 			action: 'Search web results',
+		},
+		{
+			name: 'Username Availability',
+			value: 'tiktok.username',
+			description: 'Free, taken or reserved, and why',
+			action: 'Get username availability',
 		},
 	],
 	default: 'tiktok.audience',
@@ -5043,5 +5055,20 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. khaby.lame',
+		required: true,
+		description: 'The username to check, with or without the @, or a profile link (tiktok.com/@&lt;username&gt;). The lowercase name is checked.',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['tiktok.username'],
+			},
+		},
 	},
 ];
