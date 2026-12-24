@@ -53,7 +53,7 @@ export const operation: INodeProperties = {
 		{
 			name: 'Group Search',
 			value: 'facebook.search_groups',
-			description: 'Groups by topic, place or name',
+			description: 'Groups by keyword, place or name',
 			action: 'Search web results',
 		},
 		{
@@ -152,7 +152,7 @@ export const triggerOperation: INodeProperties = {
 		{
 			name: 'Group Search',
 			value: 'facebook.search_groups',
-			description: 'Groups by topic, place or name',
+			description: 'Groups by keyword, place or name',
 			action: 'Search web results',
 		},
 		{
