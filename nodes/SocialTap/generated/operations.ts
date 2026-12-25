@@ -3078,6 +3078,14 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 50,
 		timeoutMs: 60000,
 	},
+	'telegram.username': {
+		path: '/v1/telegram/username',
+		params: {
+			handle: 'handle',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'threads.comments': {
 		path: '/v1/threads/comments',
 		params: {

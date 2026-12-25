@@ -3,7 +3,7 @@
 
 The [SocialTap](https://socialtap.dev/?ref=gh-n8n-nodes-socialtap) node for [n8n](https://n8n.io): public social media data from TikTok, TikTok Ad Library, Instagram, Facebook, Facebook Ad Library, Facebook Marketplace and 36 more platforms, in one schema. Send a public link, a handle or a search; get profiles, posts, comments, transcripts, ads and more back as n8n items. Failed requests are free.
 
-- **SocialTap** node: 343 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
+- **SocialTap** node: 344 operations, one per endpoint, grouped by platform. Lists page for you (Return All, or a Limit). It works as an AI Agent's tool.
 - **SocialTap Trigger** node: starts the workflow when a list has a new item (an account's posts, a post's comments, a search) or a field you watch changes (a follower count, a view count). It runs on a SocialTap monitor: activating the workflow creates the monitor, and deactivating it deletes the monitor.
 
 ## Install
@@ -205,7 +205,7 @@ The trigger's monitor calls the workflow's webhook, so n8n must be reachable fro
 
 **Spotify:** [Album](https://socialtap.dev/docs/reference/spotify/album/?ref=gh-n8n-nodes-socialtap), [Artist](https://socialtap.dev/docs/reference/spotify/artist/?ref=gh-n8n-nodes-socialtap), [Playlist](https://socialtap.dev/docs/reference/spotify/playlist/?ref=gh-n8n-nodes-socialtap), [Playlist Tracks](https://socialtap.dev/docs/reference/spotify/playlist-tracks/?ref=gh-n8n-nodes-socialtap), [Podcast](https://socialtap.dev/docs/reference/spotify/podcast/?ref=gh-n8n-nodes-socialtap), [Podcast Episodes](https://socialtap.dev/docs/reference/spotify/podcast-episodes/?ref=gh-n8n-nodes-socialtap), [Album Search](https://socialtap.dev/docs/reference/spotify/search-albums/?ref=gh-n8n-nodes-socialtap), [Artist Search](https://socialtap.dev/docs/reference/spotify/search-artists/?ref=gh-n8n-nodes-socialtap), [Playlist Search](https://socialtap.dev/docs/reference/spotify/search-playlists/?ref=gh-n8n-nodes-socialtap), [Podcast Search](https://socialtap.dev/docs/reference/spotify/search-podcasts/?ref=gh-n8n-nodes-socialtap), [Track Search](https://socialtap.dev/docs/reference/spotify/search-tracks/?ref=gh-n8n-nodes-socialtap), [Track](https://socialtap.dev/docs/reference/spotify/track/?ref=gh-n8n-nodes-socialtap), [Podcast Transcript](https://socialtap.dev/docs/reference/spotify/transcript/?ref=gh-n8n-nodes-socialtap)
 
-**Telegram:** [Channel](https://socialtap.dev/docs/reference/telegram/channel/?ref=gh-n8n-nodes-socialtap), [Channel Posts](https://socialtap.dev/docs/reference/telegram/channel-posts/?ref=gh-n8n-nodes-socialtap), [Channel Email Finder](https://socialtap.dev/docs/reference/telegram/contact/?ref=gh-n8n-nodes-socialtap), [Post](https://socialtap.dev/docs/reference/telegram/post/?ref=gh-n8n-nodes-socialtap), [Channel Search](https://socialtap.dev/docs/reference/telegram/search-channels/?ref=gh-n8n-nodes-socialtap)
+**Telegram:** [Channel](https://socialtap.dev/docs/reference/telegram/channel/?ref=gh-n8n-nodes-socialtap), [Channel Posts](https://socialtap.dev/docs/reference/telegram/channel-posts/?ref=gh-n8n-nodes-socialtap), [Channel Email Finder](https://socialtap.dev/docs/reference/telegram/contact/?ref=gh-n8n-nodes-socialtap), [Post](https://socialtap.dev/docs/reference/telegram/post/?ref=gh-n8n-nodes-socialtap), [Channel Search](https://socialtap.dev/docs/reference/telegram/search-channels/?ref=gh-n8n-nodes-socialtap), [Username Availability](https://socialtap.dev/docs/reference/telegram/username/?ref=gh-n8n-nodes-socialtap)
 
 **TikTok Shop:** [Product](https://socialtap.dev/docs/reference/tiktokshop/product/?ref=gh-n8n-nodes-socialtap), [Store Products](https://socialtap.dev/docs/reference/tiktokshop/products/?ref=gh-n8n-nodes-socialtap), [Reviews](https://socialtap.dev/docs/reference/tiktokshop/reviews/?ref=gh-n8n-nodes-socialtap), [Search](https://socialtap.dev/docs/reference/tiktokshop/search-products/?ref=gh-n8n-nodes-socialtap)
 
@@ -221,4 +221,4 @@ The trigger's monitor calls the workflow's webhook, so n8n must be reachable fro
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.732.67); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.733.67); its source is published here, issues are welcome.

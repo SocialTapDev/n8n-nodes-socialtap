@@ -44,6 +44,12 @@ export const operation: INodeProperties = {
 			description: 'Views, reactions, media and forwards',
 			action: 'Get post',
 		},
+		{
+			name: 'Username Availability',
+			value: 'telegram.username',
+			description: 'Free, taken or for sale, and the price',
+			action: 'Get username availability',
+		},
 	],
 	default: 'telegram.channel',
 };
@@ -82,6 +88,12 @@ export const triggerOperation: INodeProperties = {
 			value: 'telegram.post',
 			description: 'Views, reactions, media and forwards',
 			action: 'Get post',
+		},
+		{
+			name: 'Username Availability',
+			value: 'telegram.username',
+			description: 'Free, taken or for sale, and the price',
+			action: 'Get username availability',
 		},
 	],
 	default: 'telegram.channel',
@@ -803,5 +815,20 @@ export const fields: INodeProperties[] = [
 				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
 			},
 		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. games',
+		required: true,
+		description: 'The username to check, with or without the @, or its link (t.me/&lt;username&gt;, &lt;username&gt;.t.me)',
+		displayOptions: {
+			show: {
+				resource: ['telegram'],
+				operation: ['telegram.username'],
+			},
+		},
 	},
 ];
