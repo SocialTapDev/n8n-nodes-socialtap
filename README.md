@@ -12,8 +12,9 @@ The node is verified by n8n, so it installs on n8n Cloud and self-hosted n8n: pr
 
 ## Credentials
 
-1. Create an account at [socialtap.dev/signup/](https://socialtap.dev/signup/?ref=gh-n8n-nodes-socialtap) (it comes with free credits) and an API key in the dashboard (https://socialtap.dev/dashboard/). Keys start with `st_live_`.
-2. In n8n, add a **SocialTap API** credential and paste the key. n8n tests it with a free call.
+**OAuth2 (recommended):** Add a **SocialTap OAuth2 API** credential and click **Connect my account** to sign in and approve access. A [new account](https://socialtap.dev/signup/?ref=gh-n8n-nodes-socialtap) comes with free credits.
+
+**API Key:** Switch **Authentication** to *API Key*, create a key in [the dashboard](https://socialtap.dev/dashboard/?ref=gh-n8n-nodes-socialtap) (keys start with `st_live_`), and paste it into a **SocialTap API** credential. n8n tests it with a free call.
 
 ## Credits
 
@@ -221,4 +222,4 @@ The trigger's monitor calls the workflow's webhook, so n8n must be reachable fro
 
 Docs: [socialtap.dev/docs/integrations/](https://socialtap.dev/docs/integrations/?ref=gh-n8n-nodes-socialtap). Questions: support@socialtap.dev.
 
-This package is generated from the SocialTap catalog (version 1.734.69); its source is published here, issues are welcome.
+This package is generated from the SocialTap catalog (version 1.735.70); its source is published here, issues are welcome.

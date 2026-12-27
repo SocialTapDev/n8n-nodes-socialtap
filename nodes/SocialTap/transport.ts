@@ -23,9 +23,22 @@ import { apiPath, parseChanges } from './monitor';
 
 type Context = IExecuteFunctions;
 type TriggerContext = IHookFunctions | IWebhookFunctions;
+type CredentialName = 'socialTapOAuth2Api' | 'socialTapApi';
 
-/** The credential's API URL: the one origin a request with the key goes to. */
-async function baseOf(ctx: Context | TriggerContext): Promise<string> {
+/** Which credential type this node uses (defaults to API key for v1 workflows saved before OAuth2 existed). */
+function credentialOf(ctx: Context, itemIndex: number): CredentialName;
+function credentialOf(ctx: TriggerContext): CredentialName;
+function credentialOf(ctx: Context | TriggerContext, itemIndex?: number): CredentialName {
+	const auth =
+		typeof itemIndex === 'number'
+			? (ctx as Context).getNodeParameter('authentication', itemIndex, 'apiKey')
+			: (ctx as TriggerContext).getNodeParameter('authentication', 'apiKey');
+	return auth === 'oAuth2' ? 'socialTapOAuth2Api' : 'socialTapApi';
+}
+
+/** The credential's API URL: the one origin a request with the credential goes to. */
+async function baseOf(ctx: Context | TriggerContext, credential: CredentialName): Promise<string> {
+	if (credential === 'socialTapOAuth2Api') return API_URL;
 	const credentials = await ctx.getCredentials('socialTapApi');
 	return String(credentials.baseUrl || API_URL).replace(/\/+$/, '');
 }
@@ -76,9 +89,10 @@ export function query(param: Param, op: Operation, withOptions: boolean): IDataO
 
 /** One request, retried when the failure says a retry may succeed and asks for a short wait. */
 export async function request(ctx: Context, op: Operation, qs: IDataObject, itemIndex: number): Promise<Envelope> {
+	const credential = credentialOf(ctx, itemIndex);
 	const options: IHttpRequestOptions = {
 		method: 'GET',
-		baseURL: await baseOf(ctx),
+		baseURL: await baseOf(ctx, credential),
 		url: op.path,
 		qs,
 		json: true,
@@ -90,7 +104,7 @@ export async function request(ctx: Context, op: Operation, qs: IDataObject, item
 	for (let attempt = 0; ; attempt++) {
 		let response: { statusCode: number; body: unknown; headers: IDataObject };
 		try {
-			response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, 'socialTapApi', options);
+			response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, credential, options);
 		} catch (cause) {
 			throw new NodeApiError(ctx.getNode(), cause as JsonObject, { itemIndex });
 		}
@@ -179,9 +193,10 @@ export async function api(
 	if (!path.startsWith('/') || path.startsWith('//')) {
 		throw new NodeOperationError(ctx.getNode(), `Refused to send the API key with ${path}: not a path on the SocialTap API`);
 	}
+	const credential = credentialOf(ctx);
 	const request: IHttpRequestOptions = {
 		method,
-		url: `${await baseOf(ctx)}${path}`,
+		url: `${await baseOf(ctx, credential)}${path}`,
 		qs: options.qs,
 		body: options.body,
 		json: true,
@@ -191,7 +206,7 @@ export async function api(
 	};
 	let response: { statusCode: number; body: unknown };
 	try {
-		response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, 'socialTapApi', request);
+		response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, credential, request);
 	} catch (cause) {
 		throw new NodeApiError(ctx.getNode(), cause as JsonObject);
 	}
@@ -229,7 +244,7 @@ export async function readChanges(ctx: IWebhookFunctions, event: IDataObject): P
 	}
 	let path: string;
 	try {
-		path = apiPath(await baseOf(ctx), String(data.url));
+		path = apiPath(await baseOf(ctx, credentialOf(ctx)), String(data.url));
 	} catch (error) {
 		throw new NodeOperationError(ctx.getNode(), error as Error);
 	}

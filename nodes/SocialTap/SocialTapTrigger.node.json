@@ -125,7 +125,7 @@
 	],
 	"codexVersion": "1.0",
 	"node": "n8n-nodes-socialtap.socialTapTrigger",
-	"nodeVersion": "1.0",
+	"nodeVersion": "2.0",
 	"resources": {
 		"credentialDocumentation": [
 			{
