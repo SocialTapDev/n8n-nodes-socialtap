@@ -2167,7 +2167,7 @@ export const fields: INodeProperties[] = [
 					},
 				],
 				default: 'all',
-				description: 'All: YouTube\'s result list without its shelves, such as rows of shorts (use short for those). video: YouTube\'s Videos filter. short: shorts, with rounded view counts and no verification badge. live: streams on air now. platform_type tells results apart.',
+				description: 'All: YouTube\'s result list without its shelves, such as rows of shorts (use short for those). video: YouTube\'s Videos filter. short: shorts, with no verification badge for single channels. live: streams on air now. platform_type tells results apart.',
 			},
 			{
 				displayName: 'Labels',
