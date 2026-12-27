@@ -20,7 +20,7 @@ import {
 	type JsonObject,
 } from 'n8n-workflow';
 
-import { MONITOR } from './generated/constants';
+import { CODEX, MONITOR, TRIGGER_DESCRIPTION } from './generated/constants';
 import { intervalProperty, triggerProperties, triggerResources } from './generated/index';
 import { OPERATIONS } from './generated/operations';
 import { monitorPath, newSecret, pausedMessage, verifyDelivery, watchRules, type WatchEntry } from './monitor';
@@ -40,7 +40,8 @@ export class SocialTapTrigger implements INodeType {
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: "Starts the workflow when a list has new items (an account's posts, a post's comments, a search) or a field you watch changes",
+		description: TRIGGER_DESCRIPTION,
+		codex: CODEX,
 		defaults: { name: 'SocialTap Trigger' },
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main, NodeConnectionTypes.Main],

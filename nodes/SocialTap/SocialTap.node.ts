@@ -10,6 +10,7 @@ import {
 	type INodeTypeDescription,
 } from 'n8n-workflow';
 
+import { CODEX, DESCRIPTION } from './generated/constants';
 import { listOperations, options, properties, resources } from './generated/index';
 import { OPERATIONS } from './generated/operations';
 import { itemsOf, operationOf, pages, query, request, type Envelope } from './transport';
@@ -22,7 +23,8 @@ export class SocialTap implements INodeType {
 		group: ['input'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Get public social media data: profiles, posts, comments, transcripts, ads and more',
+		description: DESCRIPTION,
+		codex: CODEX,
 		defaults: { name: 'SocialTap' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],

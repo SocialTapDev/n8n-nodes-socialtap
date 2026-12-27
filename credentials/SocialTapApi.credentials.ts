@@ -9,7 +9,7 @@ export class SocialTapApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:socialtap.svg', dark: 'file:socialtap.dark.svg' };
 
-	documentationUrl = 'https://socialtap.dev/docs/integrations/#n8n';
+	documentationUrl = 'https://socialtap.dev/docs/integrations/?ref=n8n#n8n';
 
 	properties: INodeProperties[] = [
 		{
@@ -22,7 +22,7 @@ export class SocialTapApi implements ICredentialType {
 			required: true,
 			default: '',
 			placeholder: 'e.g. st_live_…',
-			description: 'Your SocialTap API key (it starts with st_live_). Create one in the dashboard at https://socialtap.dev/dashboard/; a new account at https://socialtap.dev/signup/ gets free credits.',
+			description: 'Your SocialTap API key (it starts with st_live_). Create one in the dashboard at https://socialtap.dev/dashboard/; a new account at https://socialtap.dev/signup/?ref=n8n gets free credits.',
 		},
 		{
 			displayName: 'API URL',
