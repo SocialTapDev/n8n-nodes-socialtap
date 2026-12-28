@@ -327,7 +327,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.facebook.com/ads/library/?view_all_page_id=20531316728&search_type=page',
 		required: true,
-		description: 'The advertiser: its Ad Library link (facebook.com/ads/library/?view_all_page_id=&lt;&#105;d&gt;, whose filters are ignored), its Page\'s link or name, or its Page ID. For a facebook.com/&lt;digits&gt; link, send the digits.',
+		description: 'The advertiser: its Ad Library link (facebook.com/ads/library/?view_all_page_id=&lt;&#105;d&gt;, whose filters are ignored), its Page\'s link or name, or its Page ID',
 		displayOptions: {
 			show: {
 				resource: ['facebook-ad-library'],
@@ -522,7 +522,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://www.facebook.com/ads/library/?view_all_page_id=54971236771&search_type=page',
 		required: true,
-		description: 'The advertiser: its Ad Library link (facebook.com/ads/library/?view_all_page_id=&lt;&#105;d&gt;, whose filters are ignored), its Page\'s link or name, or its Page ID. For a facebook.com/&lt;digits&gt; link, send the digits.',
+		description: 'The advertiser: its Ad Library link (facebook.com/ads/library/?view_all_page_id=&lt;&#105;d&gt;, whose filters are ignored), its Page\'s link or name, or its Page ID',
 		displayOptions: {
 			show: {
 				resource: ['facebook-ad-library'],
