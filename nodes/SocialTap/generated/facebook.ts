@@ -373,7 +373,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. mantraindianfolsom',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;)',
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],
@@ -388,7 +388,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. NASA',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;)',
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],
@@ -598,7 +598,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. NASA',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;)',
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],
@@ -934,7 +934,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. NASA',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;)',
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],
@@ -1101,7 +1101,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. NASA',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;)',
+		description: 'A Page\'s or person\'s vanity name (NASA, any case), numeric profile ID, Page ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /pages/category/…, fb.me/&lt;name&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],
@@ -1186,7 +1186,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. natgeo',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (natgeo, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;)',
+		description: 'A Page\'s or person\'s vanity name (natgeo, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /share/&lt;code&gt;)',
 		displayOptions: {
 			show: {
 				resource: ['facebook'],

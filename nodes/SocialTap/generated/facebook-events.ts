@@ -104,7 +104,7 @@ export const fields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. jannuslive',
 		required: true,
-		description: 'A Page\'s or person\'s vanity name (jannuslive, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;). Send the name to get the profile\'s name, picture and badge in hosts.',
+		description: 'A Page\'s or person\'s vanity name (jannuslive, any case), numeric profile ID or link (facebook.com/&lt;name&gt; with any tab, profile.php?&#105;d=&lt;&#105;d&gt;, /people/&lt;name&gt;/&lt;&#105;d&gt;, /p/&lt;name&gt;-&lt;&#105;d&gt;, /share/&lt;code&gt;). Send the name to get the profile\'s name, picture and badge in hosts.',
 		displayOptions: {
 			show: {
 				resource: ['facebook-events'],
