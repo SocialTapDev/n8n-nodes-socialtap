@@ -4,6 +4,8 @@
 // and the changes a delivery announces. Each is built from the credential's API URL and a path, so the key never goes
 // to another host. It holds no endpoint knowledge: generated/ is rendered from the catalog.
 
+import { randomUUID } from 'node:crypto';
+
 import {
 	NodeApiError,
 	NodeOperationError,
@@ -17,7 +19,7 @@ import {
 	type JsonObject,
 } from 'n8n-workflow';
 
-import { API_URL, MAX_PAGES, MAX_RETRIES, MAX_RETRY_WAIT_S, USER_AGENT } from './generated/constants';
+import { API_URL, IDEMPOTENCY_HEADER, MAX_PAGES, MAX_RETRIES, MAX_RETRY_WAIT_S, USER_AGENT } from './generated/constants';
 import { COMMON, type Operation } from './generated/operations';
 import { apiPath, parseChanges } from './monitor';
 
@@ -87,33 +89,106 @@ export function query(param: Param, op: Operation, withOptions: boolean): IDataO
 	return qs;
 }
 
-/** One request, retried when the failure says a retry may succeed and asks for a short wait. */
+/** Timeout (ms) for gateway monitor route requests made by the trigger. */
+const API_TIMEOUT_MS = 30_000;
+
+/** Seconds a Retry-After value asks for (delta-seconds or an HTTP date; past dates are 0), null when absent or unreadable. */
+export function parseRetryAfterS(value: unknown): number | null {
+	if (Array.isArray(value)) value = value[0];
+	if (typeof value === 'number') return Number.isFinite(value) ? Math.max(0, value) : null;
+	if (typeof value !== 'string') return null;
+	const trimmed = value.trim();
+	if (trimmed === '') return null;
+	const num = Number(trimmed);
+	if (Number.isFinite(num)) return Math.max(0, num);
+	const parsed = Date.parse(trimmed);
+	if (Number.isFinite(parsed)) return Math.max(0, (parsed - Date.now()) / 1000);
+	return null;
+}
+
+function headerOf(headers: IDataObject | undefined, name: string): unknown {
+	if (!headers) return undefined;
+	const lower = name.toLowerCase();
+	for (const [k, v] of Object.entries(headers)) {
+		if (k.toLowerCase() === lower) return v;
+	}
+	return undefined;
+}
+
+function errorStatusOf(cause: unknown): number | null {
+	if (!cause || typeof cause !== 'object') return null;
+	const c = cause as { statusCode?: unknown; httpCode?: unknown; response?: { status?: unknown; statusCode?: unknown } };
+	for (const v of [c.statusCode, c.response?.status, c.response?.statusCode, c.httpCode]) {
+		const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+		if (Number.isFinite(n) && n >= 100 && n < 600) return n;
+	}
+	return null;
+}
+
+function isTransientError(cause: unknown): boolean {
+	if (cause instanceof NodeOperationError) return false;
+	const status = errorStatusOf(cause);
+	if (status !== null) return status === 408 || status === 429 || (status >= 500 && status !== 501);
+	return true;
+}
+
+function isRetryableStatus(statusCode: number, failure: ApiFailure): boolean {
+	if (typeof failure.retryable === 'boolean') return failure.retryable;
+	return statusCode === 408 || statusCode === 429 || (statusCode >= 500 && statusCode !== 501);
+}
+
+/** Delay (ms) before the next retry, or null when Retry-After exceeds MAX_RETRY_WAIT_S. */
+function retryDelayMs(attempt: number, retryAfterS: number | null): number | null {
+	if (retryAfterS !== null) {
+		if (retryAfterS > MAX_RETRY_WAIT_S) return null;
+		return Math.max(0, retryAfterS) * 1000;
+	}
+	const base = Math.min(8000, 500 * 2 ** attempt);
+	return Math.round(base * (1 - 0.25 * Math.random()));
+}
+
+/** One request, retried on transient network errors/timeouts and retryable status codes (sending max_age on retries). */
 export async function request(ctx: Context, op: Operation, qs: IDataObject, itemIndex: number): Promise<Envelope> {
 	const credential = credentialOf(ctx, itemIndex);
-	const options: IHttpRequestOptions = {
-		method: 'GET',
-		baseURL: await baseOf(ctx, credential),
-		url: op.path,
-		qs,
-		json: true,
-		timeout: op.timeoutMs,
-		headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
-		returnFullResponse: true,
-		ignoreHttpStatusErrors: true,
-	};
+	const baseURL = await baseOf(ctx, credential);
+	const started = Date.now();
+	const rawMaxAge = qs.max_age;
+	const parsedMaxAge =
+		typeof rawMaxAge === 'number' ? rawMaxAge : typeof rawMaxAge === 'string' && rawMaxAge.trim() !== '' ? Number(rawMaxAge) : NaN;
+	const baseMaxAge = Number.isFinite(parsedMaxAge) ? parsedMaxAge : 0;
 	for (let attempt = 0; ; attempt++) {
-		let response: { statusCode: number; body: unknown; headers: IDataObject };
+		const attemptQs: IDataObject =
+			attempt > 0 ? { ...qs, max_age: Math.max(baseMaxAge, Math.ceil((Date.now() - started) / 1000)) } : qs;
+		const options: IHttpRequestOptions = {
+			method: 'GET',
+			baseURL,
+			url: op.path,
+			qs: attemptQs,
+			json: true,
+			timeout: op.timeoutMs,
+			headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+			returnFullResponse: true,
+			ignoreHttpStatusErrors: true,
+		};
+		let response: { statusCode: number; body: unknown; headers?: IDataObject };
 		try {
 			response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, credential, options);
 		} catch (cause) {
+			if (isTransientError(cause) && attempt < MAX_RETRIES) {
+				await sleep(retryDelayMs(attempt, null)!);
+				continue;
+			}
 			throw new NodeApiError(ctx.getNode(), cause as JsonObject, { itemIndex });
 		}
 		if (response.statusCode < 400) return response.body as Envelope;
 		const failure = failureOf(response.body);
-		const wait = Number(failure.details?.retry_after ?? response.headers['retry-after'] ?? 1);
-		if (failure.retryable && attempt < MAX_RETRIES && wait <= MAX_RETRY_WAIT_S) {
-			await sleep(Math.max(wait, 1) * 1000);
-			continue;
+		const wait = parseRetryAfterS(failure.details?.retry_after ?? headerOf(response.headers, 'retry-after'));
+		if (isRetryableStatus(response.statusCode, failure) && attempt < MAX_RETRIES) {
+			const delay = retryDelayMs(attempt, wait);
+			if (delay !== null) {
+				await sleep(delay);
+				continue;
+			}
 		}
 		throw new NodeApiError(ctx.getNode(), (response.body ?? {}) as JsonObject, {
 			itemIndex,
@@ -182,42 +257,66 @@ export function operationOf(ctx: Context, operations: Record<string, Operation>,
 
 /**
  * One request of the monitor routes with the credential: path is the API's own (a generated route, or the path apiPath
- * read from an event's link), always sent to the credential's API URL.
+ * read from an event's link), always sent to the credential's API URL, with timeout and bounded retries.
  */
 export async function api(
 	ctx: TriggerContext,
 	method: IHttpRequestMethods,
 	path: string,
-	options: { body?: IDataObject; qs?: IDataObject; allow404?: boolean } = {},
+	options: { body?: IDataObject; qs?: IDataObject; allow404?: boolean; timeoutMs?: number } = {},
 ): Promise<IDataObject | null> {
 	if (!path.startsWith('/') || path.startsWith('//')) {
 		throw new NodeOperationError(ctx.getNode(), `Refused to send the API key with ${path}: not a path on the SocialTap API`);
 	}
 	const credential = credentialOf(ctx);
-	const request: IHttpRequestOptions = {
+	const url = `${await baseOf(ctx, credential)}${path}`;
+	const upper = method.toUpperCase();
+	const idempotencyKey = upper === 'POST' ? randomUUID() : undefined;
+	const retriable = upper === 'GET' || upper === 'HEAD' || upper === 'DELETE' || upper === 'PUT' || idempotencyKey !== undefined;
+	const headers: IDataObject = {
+		Accept: 'application/json',
+		'User-Agent': USER_AGENT,
+		...(idempotencyKey ? { [IDEMPOTENCY_HEADER]: idempotencyKey } : {}),
+	};
+	const reqOptions: IHttpRequestOptions = {
 		method,
-		url: `${await baseOf(ctx, credential)}${path}`,
+		url,
 		qs: options.qs,
 		body: options.body,
 		json: true,
-		headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+		timeout: options.timeoutMs ?? API_TIMEOUT_MS,
+		headers,
 		returnFullResponse: true,
 		ignoreHttpStatusErrors: true,
 	};
-	let response: { statusCode: number; body: unknown };
-	try {
-		response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, credential, request);
-	} catch (cause) {
-		throw new NodeApiError(ctx.getNode(), cause as JsonObject);
+	for (let attempt = 0; ; attempt++) {
+		let response: { statusCode: number; body: unknown; headers?: IDataObject };
+		try {
+			response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, credential, reqOptions);
+		} catch (cause) {
+			if (retriable && isTransientError(cause) && attempt < MAX_RETRIES) {
+				await sleep(retryDelayMs(attempt, null)!);
+				continue;
+			}
+			throw new NodeApiError(ctx.getNode(), cause as JsonObject);
+		}
+		if (response.statusCode === 404 && options.allow404) return null;
+		if (response.statusCode < 400) return response.body as IDataObject;
+		const failure = failureOf(response.body);
+		const wait = parseRetryAfterS(failure.details?.retry_after ?? headerOf(response.headers, 'retry-after'));
+		if (retriable && isRetryableStatus(response.statusCode, failure) && attempt < MAX_RETRIES) {
+			const delay = retryDelayMs(attempt, wait);
+			if (delay !== null) {
+				await sleep(delay);
+				continue;
+			}
+		}
+		throw new NodeApiError(ctx.getNode(), (response.body ?? {}) as JsonObject, {
+			httpCode: String(response.statusCode),
+			message: failure.message ?? `The API answered ${response.statusCode}`,
+			description: [failure.remediation, failure.doc_url ? `Docs: ${failure.doc_url}` : ''].filter(Boolean).join(' '),
+		});
 	}
-	if (response.statusCode === 404 && options.allow404) return null;
-	if (response.statusCode < 400) return response.body as IDataObject;
-	const failure = failureOf(response.body);
-	throw new NodeApiError(ctx.getNode(), (response.body ?? {}) as JsonObject, {
-		httpCode: String(response.statusCode),
-		message: failure.message ?? `The API answered ${response.statusCode}`,
-		description: [failure.remediation, failure.doc_url ? `Docs: ${failure.doc_url}` : ''].filter(Boolean).join(' '),
-	});
 }
 
 /** How many pages a delivery reads when changes_url has expired and its run's changes are paged with the key. */
@@ -235,6 +334,7 @@ export async function readChanges(ctx: IWebhookFunctions, event: IDataObject): P
 				url: data.changes_url,
 				json: false,
 				encoding: 'text',
+				timeout: API_TIMEOUT_MS,
 				headers: { 'User-Agent': USER_AGENT },
 			})) as string;
 			return parseChanges(String(text));
