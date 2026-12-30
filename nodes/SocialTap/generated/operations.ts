@@ -825,6 +825,20 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: 50,
 		timeoutMs: 60000,
 	},
+	'facebook.search_videos': {
+		path: '/v1/facebook/search_videos',
+		params: {
+			query: 'query',
+			sort: 'sort',
+			where: 'where',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 10,
+		timeoutMs: 60000,
+	},
 	'facebook.transcript': {
 		path: '/v1/facebook/transcript',
 		params: {
@@ -2484,6 +2498,17 @@ export const OPERATIONS: Record<string, Operation> = {
 		pageMax: null,
 		timeoutMs: 60000,
 	},
+	'reddit.ad': {
+		path: '/v1/reddit/ad',
+		params: {
+			url: 'url',
+			analysis: 'analysis',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: null,
+		timeoutMs: 60000,
+	},
 	'reddit.comments': {
 		path: '/v1/reddit/comments',
 		params: {
@@ -2570,6 +2595,22 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 25,
+		timeoutMs: 60000,
+	},
+	'reddit.search_ads': {
+		path: '/v1/reddit/search_ads',
+		params: {
+			query: 'query',
+			country: 'country',
+			targeting: 'targeting',
+			since: 'since',
+			until: 'until',
+			where: 'where',
+			analysis: 'analysis',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 20,
 		timeoutMs: 60000,
 	},
 	'reddit.search_comments': {
@@ -4078,6 +4119,22 @@ export const OPERATIONS: Record<string, Operation> = {
 			criteria: 'criteria',
 		},
 		pageMax: 10,
+		timeoutMs: 60000,
+	},
+	'youtube.channel_search': {
+		path: '/v1/youtube/channel_search',
+		params: {
+			handle: 'handle',
+			contains: 'contains',
+			since: 'since',
+			until: 'until',
+			where: 'where',
+			analysis: 'analysis',
+			brand: 'brand',
+			labels: 'labels',
+			criteria: 'criteria',
+		},
+		pageMax: 30,
 		timeoutMs: 60000,
 	},
 	'youtube.comments': {

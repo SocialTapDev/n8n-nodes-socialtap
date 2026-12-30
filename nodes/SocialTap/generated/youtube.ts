@@ -33,6 +33,12 @@ export const operation: INodeProperties = {
 			action: 'Search profiles',
 		},
 		{
+			name: 'Channel Video Search',
+			value: 'youtube.channel_search',
+			description: 'Videos, shorts and streams in one channel',
+			action: 'Get channel video search',
+		},
+		{
 			name: 'Channel Videos',
 			value: 'youtube.posts',
 			description: 'Videos, shorts and live streams of a channel',
@@ -178,6 +184,12 @@ export const triggerOperation: INodeProperties = {
 			value: 'youtube.search_profiles',
 			description: 'Channels by keyword, with subscribers and handles',
 			action: 'Search profiles',
+		},
+		{
+			name: 'Channel Video Search',
+			value: 'youtube.channel_search',
+			description: 'Videos, shorts and streams in one channel',
+			action: 'Get channel video search',
 		},
 		{
 			name: 'Channel Videos',
@@ -433,6 +445,192 @@ export const fields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. 2026-10-01',
 				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. published_at comes from a relative label ("3 weeks ago"), so it is compared by day: send a date. Posts up to one label unit older can come back.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-08',
+				description: 'Only items before this time (exclusive): RFC 3339 or a date (midnight UTC)',
+			},
+			{
+				displayName: 'Where',
+				name: 'where',
+				type: 'string',
+				default: '',
+				description: 'Items to keep: comma-separated &lt;path&gt;&lt;op&gt;&lt;value&gt; conditions over field paths, with &gt;=, &lt;=, =, != or ~ (contains): analysis.buying_intent&gt;=0.7. A null never passes. A page may hold fewer than limit; every item fetched is charged.',
+			},
+		],
+	},
+	{
+		displayName: 'Handle',
+		name: 'handle',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. @MrBeast',
+		required: true,
+		description: 'A YouTube channel: a handle (MrBeast, @MrBeast, in any case), a channel link on any tab (youtube.com/@MrBeast/search, /channel/UC…, legacy /c/&lt;name&gt;, /user/&lt;name&gt;, /&lt;name&gt;; m. and music. hosts), a UC… channel ID, or c/&lt;name&gt;, user/&lt;name&gt;, vanity/&lt;name&gt;. A merged channel\'s old ID searches the channel it became.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_search'],
+			},
+		},
+	},
+	{
+		displayName: 'Contains',
+		name: 'contains',
+		type: 'string',
+		default: '',
+		placeholder: 'e.g. squid game',
+		required: true,
+		description: 'Words or a phrase to search inside the channel, in any language. YouTube\'s operators pass through: "exact phrase", intitle:word, -word, #hashtag.',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_search'],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['youtube.channel_search'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Analysis',
+				name: 'analysis',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attack Target',
+						value: 'attack_target',
+					},
+					{
+						name: 'Brand Mentions',
+						value: 'brand_mentions',
+					},
+					{
+						name: 'Brand Safety',
+						value: 'brand_safety',
+					},
+					{
+						name: 'Buying Intent',
+						value: 'buying_intent',
+					},
+					{
+						name: 'Criteria',
+						value: 'criteria',
+					},
+					{
+						name: 'Disclosure',
+						value: 'disclosure',
+					},
+					{
+						name: 'Entities',
+						value: 'entities',
+					},
+					{
+						name: 'Format',
+						value: 'format',
+					},
+					{
+						name: 'Image Safety Labels',
+						value: 'image_safety_labels',
+					},
+					{
+						name: 'Labels',
+						value: 'labels',
+					},
+					{
+						name: 'Language',
+						value: 'language',
+					},
+					{
+						name: 'Near Duplicate Of',
+						value: 'near_duplicate_of',
+					},
+					{
+						name: 'Outlier Score',
+						value: 'outlier_score',
+					},
+					{
+						name: 'Promotion Type',
+						value: 'promotion_type',
+					},
+					{
+						name: 'Relevance',
+						value: 'relevance',
+					},
+					{
+						name: 'Safety Labels',
+						value: 'safety_labels',
+					},
+					{
+						name: 'Sentiment',
+						value: 'sentiment',
+					},
+					{
+						name: 'Themes',
+						value: 'themes',
+					},
+					{
+						name: 'Topics',
+						value: 'topics',
+					},
+					{
+						name: 'Toxicity',
+						value: 'toxicity',
+					},
+					{
+						name: 'Video Brand Safety',
+						value: 'video_brand_safety',
+					},
+					{
+						name: 'Video Safety Labels',
+						value: 'video_safety_labels',
+					},
+				],
+				default: [],
+				description: 'Analyses to add to each item, comma-separated (sentiment,buying_intent): each answers under data.analysis.&lt;name&gt;, with &lt;name&gt;_probability beside a classification. Priced by what they read: text analyses add one extra per page, in proportion to the items judged, image analyses per image, video analyses per video. Omit for none. This endpoint offers attack_target, brand_mentions, brand_safety, buying_intent, criteria, disclosure, entities, format, image_safety_labels, labels, language, near_duplicate_of, outlier_score, promotion_type, relevance, safety_labels, sentiment, themes, topics, toxicity, video_brand_safety, video_safety_labels.',
+			},
+			{
+				displayName: 'Brand',
+				name: 'brand',
+				type: 'string',
+				default: '',
+				description: 'Brands for brand_mentions: names, comma-separated (Notion,Linear), or a JSON array of names or {"name", "aliases", "handles", "domains"} objects',
+			},
+			{
+				displayName: 'Criteria',
+				name: 'criteria',
+				type: 'string',
+				default: '',
+				description: 'Your yes/no questions for the criteria analysis, as a JSON array of strings (["asks for a refund?"]): each item gets true or false per question, with its probability',
+			},
+			{
+				displayName: 'Labels',
+				name: 'labels',
+				type: 'string',
+				default: '',
+				description: 'Your own categories for the labels analysis, comma-separated or a JSON array: each item gets the ones that fit',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-10-01',
+				description: 'Only items at or after this time: RFC 3339 (2026-10-01T12:00:00Z) or a date (2026-10-01, midnight UTC). A newest-first list stops there, so older pages aren\'t fetched or charged; a list in another order filters each page. published_at comes from a relative upload label ("3 weeks ago"), so it filters each page by label range. Streams on air are kept.',
 			},
 			{
 				displayName: 'Until',

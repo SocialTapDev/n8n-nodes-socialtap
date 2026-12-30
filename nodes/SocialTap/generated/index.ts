@@ -29,6 +29,7 @@ import * as linkbio from './linkbio';
 import * as pillar from './pillar';
 import * as pinterest from './pinterest';
 import * as reddit from './reddit';
+import * as redditAdLibrary from './reddit-ad-library';
 import * as roblox from './roblox';
 import * as rumble from './rumble';
 import * as snapchat from './snapchat';
@@ -154,6 +155,10 @@ export const resources: INodePropertyOptions[] = [
 	{
 		name: 'Reddit',
 		value: 'reddit',
+	},
+	{
+		name: 'Reddit Ads Library',
+		value: 'reddit-ad-library',
 	},
 	{
 		name: 'Roblox',
@@ -324,6 +329,10 @@ export const triggerResources: INodePropertyOptions[] = [
 		value: 'reddit',
 	},
 	{
+		name: 'Reddit Ads Library',
+		value: 'reddit-ad-library',
+	},
+	{
 		name: 'Roblox',
 		value: 'roblox',
 	},
@@ -441,6 +450,8 @@ export const properties: INodeProperties[] = [
 	...pinterest.fields,
 	reddit.operation,
 	...reddit.fields,
+	redditAdLibrary.operation,
+	...redditAdLibrary.fields,
 	roblox.operation,
 	...roblox.fields,
 	rumble.operation,
@@ -514,6 +525,7 @@ export const listOperations: string[] = [
 	'facebook.search_places',
 	'facebook.search_posts',
 	'facebook.search_profiles',
+	'facebook.search_videos',
 	'fandom.comments',
 	'fandom.search_wiki_pages',
 	'fandom.wiki_activity',
@@ -595,6 +607,7 @@ export const listOperations: string[] = [
 	'reddit.comments',
 	'reddit.posts',
 	'reddit.profile_comments',
+	'reddit.search_ads',
 	'reddit.search_comments',
 	'reddit.search_posts',
 	'reddit.search_profiles',
@@ -660,6 +673,7 @@ export const listOperations: string[] = [
 	'x.search_profiles',
 	'yelp.search_businesses',
 	'youtube.channel_posts',
+	'youtube.channel_search',
 	'youtube.comments',
 	'youtube.hashtag_posts',
 	'youtube.playlist_posts',
@@ -770,6 +784,8 @@ export const triggerProperties: INodeProperties[] = [
 	...pinterest.fields,
 	reddit.triggerOperation,
 	...reddit.fields,
+	redditAdLibrary.triggerOperation,
+	...redditAdLibrary.fields,
 	roblox.triggerOperation,
 	...roblox.fields,
 	rumble.triggerOperation,
